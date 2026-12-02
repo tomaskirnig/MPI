@@ -7,9 +7,9 @@ import sys
 from pathlib import Path
 from typing import Optional, List, Union
 
-# Usage: python3 run-tests.py [<path-to-binary> | <DU2.csproj> | <Program.cs>] [--exact]
+# Usage: python3 run-tests.py [<main.py> | <path-to-binary> | <DU2.csproj> | <Program.cs>] [--exact]
 # Example: python3 run-tests.py
-# Example: python3 run-tests.py ./DU2.csproj
+# Example: python3 run-tests.py ./main.py
 
 CURRENT_DIR = Path(__file__).absolute().parent
 
@@ -223,19 +223,24 @@ exact_mode = "--exact" in sys.argv
 non_flag_args = [a for a in sys.argv[1:] if a != "--exact"]
 
 if not non_flag_args:
-    # Auto-detect C# project
-    csproj_files = list(CURRENT_DIR.glob("*.csproj"))
-    if csproj_files:
-        binary_cmd = ["dotnet", "run", "--project", str(csproj_files[0].resolve()), "--"]
-    elif (CURRENT_DIR / "Program.cs").exists():
-        binary_cmd = ["dotnet", "run", "--project", str(CURRENT_DIR.resolve()), "--"]
+    # Auto-detect Python or C# project
+    if (CURRENT_DIR / "main.py").exists():
+        binary_cmd = [sys.executable, str((CURRENT_DIR / "main.py").resolve())]
     else:
-        print("Usage: python3 run-tests.py [<path-to-binary> | <DU2.csproj> | <Program.cs>] [--exact]")
-        sys.exit(1)
+        csproj_files = list(CURRENT_DIR.glob("*.csproj"))
+        if csproj_files:
+            binary_cmd = ["dotnet", "run", "--project", str(csproj_files[0].resolve()), "--"]
+        elif (CURRENT_DIR / "Program.cs").exists():
+            binary_cmd = ["dotnet", "run", "--project", str(CURRENT_DIR.resolve()), "--"]
+        else:
+            print("Usage: python3 run-tests.py [<main.py> | <path-to-binary> | <DU2.csproj> | <Program.cs>] [--exact]")
+            sys.exit(1)
 else:
     target = non_flag_args[0]
     p = Path(target).resolve()
-    if target.endswith(".csproj") or (p.is_dir() and list(p.glob("*.csproj"))):
+    if target.endswith(".py"):
+        binary_cmd = [sys.executable, str(p)]
+    elif target.endswith(".csproj") or (p.is_dir() and list(p.glob("*.csproj"))):
         binary_cmd = ["dotnet", "run", "--project", str(p), "--"]
     elif target.endswith(".cs"):
         binary_cmd = ["dotnet", "run", "--project", str(p.parent), "--"]
