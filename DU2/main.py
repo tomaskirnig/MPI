@@ -4,278 +4,324 @@ import random
 import sys
 
 
-def compute_rho(Z):
-    n = len(Z)
-    d = len(Z[0]) if n else 0
-    rho = [[0.0] * n for _ in range(n)]
-    for i in range(n):
-        zi = Z[i]
-        for j in range(i + 1, n):
-            zj = Z[j]
-            s = 0.0
-            for k in range(d):
-                diff = zi[k] - zj[k]
-                s += diff * diff
-            dist = math.sqrt(s)
-            rho[i][j] = dist
-            rho[j][i] = dist
-    return rho
+def compute_distances(points):
+    num_points = len(points)
+    num_dims = len(points[0]) if num_points else 0
+    distances = [[0.0] * num_points for row_idx in range(num_points)]
+
+    for row_a in range(num_points):
+        for row_b in range(row_a + 1, num_points):
+            sq_sum = 0.0
+            for coord in range(num_dims):
+                diff = points[row_a][coord] - points[row_b][coord]
+                sq_sum += diff * diff
+            dist = math.sqrt(sq_sum)
+            distances[row_a][row_b] = dist
+            distances[row_b][row_a] = dist
+
+    return distances
 
 
-def raw_stress(rho, delta):
-    n = len(rho)
-    f = 0.0
-    for i in range(n):
-        ri = rho[i]
-        di = delta[i]
-        for j in range(i + 1, n):
-            diff = di[j] - ri[j]
-            f += diff * diff
-    return f
+def compute_raw_stress(current_distances, target_distances):
+    num_points = len(current_distances)
+    stress_sum = 0.0
+
+    for row_a in range(num_points):
+        for row_b in range(row_a + 1, num_points):
+            diff = target_distances[row_a][row_b] - current_distances[row_a][row_b]
+            stress_sum += diff * diff
+
+    return stress_sum
 
 
-def concentration_k(rho):
-    n = len(rho)
-    min_d = math.inf
-    max_d = 0.0
-    for i in range(n):
-        ri = rho[i]
-        for j in range(i + 1, n):
-            dist = ri[j]
-            if dist < min_d:
-                min_d = dist
-            if dist > max_d:
-                max_d = dist
-    if max_d == 0.0:
+def compute_concentration(distances):
+    num_points = len(distances)
+    min_dist = math.inf
+    max_dist = 0.0
+
+    for row_a in range(num_points):
+        for row_b in range(row_a + 1, num_points):
+            dist = distances[row_a][row_b]
+            if dist < min_dist:
+                min_dist = dist
+            if dist > max_dist:
+                max_dist = dist
+
+    if max_dist == 0.0:
         return -1.0
-    if min_d == 0.0:
+    if min_dist == 0.0:
         return 0.0
-    return min_d / max_d
+    return min_dist / max_dist
 
 
-def jacobi_eigen(G):
-    D = len(G)
-    H = [row[:] for row in G]
-    V = [[1.0 if i == j else 0.0 for j in range(D)] for i in range(D)]
-    eta = 1e-12 * max(G[p][p] for p in range(D))
+def jacobi_eigen(gram_matrix):
+    num_attrs = len(gram_matrix)
+    work_matrix = [row[:] for row in gram_matrix]
+    eigenvectors = [
+        [1.0 if row == col else 0.0 for col in range(num_attrs)]
+        for row in range(num_attrs)
+    ]
+    max_diag = max(gram_matrix[idx][idx] for idx in range(num_attrs))
+    tolerance = 1e-12 * max_diag
 
-    for _ in range(50):
+    for sweep in range(50):
         rotated = False
-        for p in range(D - 1):
-            for q_col in range(p + 1, D):
-                if abs(H[p][q_col]) <= eta:
+        for pivot_p in range(num_attrs - 1):
+            for pivot_q in range(pivot_p + 1, num_attrs):
+                off_diag = work_matrix[pivot_p][pivot_q]
+                if abs(off_diag) <= tolerance:
                     continue
                 rotated = True
 
-                a = H[p][p]
-                b = H[p][q_col]
-                e = H[q_col][q_col]
-                tau = (e - a) / (2.0 * b)
-                sgn = 1.0 if tau >= 0.0 else -1.0
-                t = sgn / (abs(tau) + math.sqrt(1.0 + tau * tau))
-                c = 1.0 / math.sqrt(1.0 + t * t)
-                s = t * c
+                diag_p = work_matrix[pivot_p][pivot_p]
+                diag_q = work_matrix[pivot_q][pivot_q]
+                tau = (diag_q - diag_p) / (2.0 * off_diag)
+                sign = 1.0 if tau >= 0.0 else -1.0
+                tangent = sign / (abs(tau) + math.sqrt(1.0 + tau * tau))
+                cosine = 1.0 / math.sqrt(1.0 + tangent * tangent)
+                sine = tangent * cosine
 
-                for k in range(D):
-                    if k != p and k != q_col:
-                        u = H[k][p]
-                        v = H[k][q_col]
-                        hp = c * u - s * v
-                        hq = s * u + c * v
-                        H[k][p] = H[p][k] = hp
-                        H[k][q_col] = H[q_col][k] = hq
+                for idx in range(num_attrs):
+                    if idx != pivot_p and idx != pivot_q:
+                        val_p = work_matrix[idx][pivot_p]
+                        val_q = work_matrix[idx][pivot_q]
+                        new_p = cosine * val_p - sine * val_q
+                        new_q = sine * val_p + cosine * val_q
+                        work_matrix[idx][pivot_p] = work_matrix[pivot_p][idx] = new_p
+                        work_matrix[idx][pivot_q] = work_matrix[pivot_q][idx] = new_q
 
-                H[p][p] = a - t * b
-                H[q_col][q_col] = e + t * b
-                H[p][q_col] = H[q_col][p] = 0.0
+                work_matrix[pivot_p][pivot_p] = diag_p - tangent * off_diag
+                work_matrix[pivot_q][pivot_q] = diag_q + tangent * off_diag
+                work_matrix[pivot_p][pivot_q] = 0.0
+                work_matrix[pivot_q][pivot_p] = 0.0
 
-                for k in range(D):
-                    u = V[k][p]
-                    v = V[k][q_col]
-                    V[k][p] = c * u - s * v
-                    V[k][q_col] = s * u + c * v
+                for idx in range(num_attrs):
+                    vec_p = eigenvectors[idx][pivot_p]
+                    vec_q = eigenvectors[idx][pivot_q]
+                    eigenvectors[idx][pivot_p] = cosine * vec_p - sine * vec_q
+                    eigenvectors[idx][pivot_q] = sine * vec_p + cosine * vec_q
 
         if not rotated:
             break
 
-    lambdas = [0.0 if H[i][i] <= eta else H[i][i] for i in range(D)]
-    order = sorted(range(D), key=lambda i: (-lambdas[i], i))
-    sorted_lambdas = [lambdas[i] for i in order]
-    sorted_V = [[V[r][i] for i in order] for r in range(D)]
-    return sorted_lambdas, sorted_V
+    eigenvalues = [
+        0.0 if work_matrix[idx][idx] <= tolerance else work_matrix[idx][idx]
+        for idx in range(num_attrs)
+    ]
+    order = sorted(range(num_attrs), key=lambda idx: (-eigenvalues[idx], idx))
+    sorted_eigenvalues = [eigenvalues[idx] for idx in order]
+    sorted_eigenvectors = [
+        [eigenvectors[row][idx] for idx in order] for row in range(num_attrs)
+    ]
+    return sorted_eigenvalues, sorted_eigenvectors
 
 
-def run_smacof(Y_init, rho_init, f_init, delta):
-    n = len(Y_init)
-    d = len(Y_init[0])
-    Y_mds = [row[:] for row in Y_init]
-    rho_curr = rho_init
-    f_prev = f_init
+def run_mds_smacof(initial_coords, initial_distances, initial_stress, target_distances):
+    num_points = len(initial_coords)
+    num_dims = len(initial_coords[0])
+    coords = [row[:] for row in initial_coords]
+    current_distances = initial_distances
+    prev_stress = initial_stress
 
-    for update in range(1, 501):
-        U = [[0.0] * d for _ in range(n)]
-        for i in range(n):
-            yi = Y_mds[i]
-            ui = U[i]
-            ri = rho_curr[i]
-            di = delta[i]
-            for j in range(i + 1, n):
-                dist = ri[j]
+    for step in range(1, 501):
+        accum = [[0.0] * num_dims for row in range(num_points)]
+        for row_a in range(num_points):
+            for row_b in range(row_a + 1, num_points):
+                dist = current_distances[row_a][row_b]
                 if dist > 0.0:
-                    r = di[j] / dist
-                    yj = Y_mds[j]
-                    uj = U[j]
-                    for k in range(d):
-                        diff = r * (yi[k] - yj[k])
-                        ui[k] += diff
-                        uj[k] -= diff
+                    ratio = target_distances[row_a][row_b] / dist
+                    for coord in range(num_dims):
+                        delta_val = ratio * (coords[row_a][coord] - coords[row_b][coord])
+                        accum[row_a][coord] += delta_val
+                        accum[row_b][coord] -= delta_val
 
-        Y_next = [[U[i][k] / n for k in range(d)] for i in range(n)]
-        rho_next = compute_rho(Y_next)
+        next_coords = [
+            [accum[row][coord] / num_points for coord in range(num_dims)]
+            for row in range(num_points)
+        ]
+        next_distances = compute_distances(next_coords)
 
-        Q = 0.0
-        for i in range(n):
-            rn = rho_next[i]
-            for j in range(i + 1, n):
-                dist = rn[j]
-                Q += dist * dist
+        total_sq_dist = 0.0
+        for row_a in range(num_points):
+            for row_b in range(row_a + 1, num_points):
+                dist = next_distances[row_a][row_b]
+                total_sq_dist += dist * dist
 
-        if Q == 0.0:
-            rho_curr = rho_next
+        if total_sq_dist == 0.0:
+            current_distances = next_distances
             break
 
-        f_next = raw_stress(rho_next, delta)
-        if update >= 2 and (f_prev - f_next) / Q < 1e-6:
-            rho_curr = rho_next
+        next_stress = compute_raw_stress(next_distances, target_distances)
+        if step >= 2 and (prev_stress - next_stress) / total_sq_dist < 1e-6:
+            current_distances = next_distances
             break
 
-        Y_mds = Y_next
-        rho_curr = rho_next
-        f_prev = f_next
+        coords = next_coords
+        current_distances = next_distances
+        prev_stress = next_stress
 
-    return rho_curr
+    return current_distances
 
 
-def run_random_projection(X, delta, sum_delta_sq, d, R):
-    N = len(X)
-    D = len(X[0])
-    scale = math.sqrt(3.0 / d)
+def run_random_projection(
+    data_matrix, target_distances, sum_target_sq, target_dim, num_repeats
+):
+    num_points = len(data_matrix)
+    num_attrs = len(data_matrix[0])
+    scale = math.sqrt(3.0 / target_dim)
     choices = (-1.0, 0.0, 0.0, 0.0, 0.0, 1.0)
-    sum_s = 0.0
-    sum_k = 0.0
-    has_minus_one = False
+    total_stress = 0.0
+    total_concentration = 0.0
+    has_invalid_concentration = False
 
-    for _ in range(R):
-        A = [[random.choice(choices) for _ in range(d)] for _ in range(D)]
-        Z = [[0.0] * d for _ in range(N)]
-        for i in range(N):
-            xi = X[i]
-            zi = Z[i]
-            for p in range(D):
-                xp = xi[p]
-                ap = A[p]
-                for c in range(d):
-                    apc = ap[c]
-                    if apc != 0.0:
-                        zi[c] += xp * apc
-            for c in range(d):
-                zi[c] *= scale
+    for rep in range(num_repeats):
+        proj_matrix = [
+            [random.choice(choices) for col in range(target_dim)]
+            for attr in range(num_attrs)
+        ]
+        projected = [[0.0] * target_dim for row in range(num_points)]
 
-        rho_z = compute_rho(Z)
-        s_z = math.sqrt(raw_stress(rho_z, delta) / sum_delta_sq)
-        k_z = concentration_k(rho_z)
+        for row in range(num_points):
+            for attr in range(num_attrs):
+                weight = data_matrix[row][attr]
+                for col in range(target_dim):
+                    if proj_matrix[attr][col] != 0.0:
+                        projected[row][col] += weight * proj_matrix[attr][col]
+            for col in range(target_dim):
+                projected[row][col] *= scale
 
-        sum_s += s_z
-        if k_z == -1.0:
-            has_minus_one = True
-        sum_k += k_z
+        proj_distances = compute_distances(projected)
+        stress_val = math.sqrt(
+            compute_raw_stress(proj_distances, target_distances) / sum_target_sq
+        )
+        conc_val = compute_concentration(proj_distances)
 
-    mean_s = sum_s / R
-    mean_k = -1.0 if has_minus_one else sum_k / R
-    return mean_s, mean_k
+        total_stress += stress_val
+        if conc_val == -1.0:
+            has_invalid_concentration = True
+        total_concentration += conc_val
+
+    mean_stress = total_stress / num_repeats
+    mean_concentration = (
+        -1.0 if has_invalid_concentration else total_concentration / num_repeats
+    )
+    return mean_stress, mean_concentration
 
 
 def solve():
-    tokens = sys.stdin.read().split()
-    if not tokens:
+    lines = [line.strip() for line in sys.stdin if line.strip()]
+    if not lines:
         return
-    it = iter(tokens)
-    T = int(next(it))
 
-    for case_idx in range(1, T + 1):
-        N = int(next(it))
-        D = int(next(it))
-        m = int(next(it))
-        R = int(next(it))
+    line_idx = 0
+    num_cases = int(lines[line_idx])
+    line_idx += 1
 
-        X = [[float(next(it)) for _ in range(D)] for _ in range(N)]
-        dims = [int(next(it)) for _ in range(m)]
-        q = float(next(it))
-        eps_mds = float(next(it))
-        eps_rp = float(next(it))
+    for case_idx in range(1, num_cases + 1):
+        header = lines[line_idx].split()
+        num_points = int(header[0])
+        num_attrs = int(header[1])
+        num_dims = int(header[2])
+        num_repeats = int(header[3])
+        line_idx += 1
 
-        delta = compute_rho(X)
-        sum_delta_sq = 0.0
-        for i in range(N):
-            di = delta[i]
-            for j in range(i + 1, N):
-                sum_delta_sq += di[j] * di[j]
+        data_matrix = []
+        for row in range(num_points):
+            data_matrix.append([float(val) for val in lines[line_idx].split()])
+            line_idx += 1
 
-        means = [sum(X[i][j] for i in range(N)) / N for j in range(D)]
-        Xc = [[X[i][j] - means[j] for j in range(D)] for i in range(N)]
+        requested_dims = [int(val) for val in lines[line_idx].split()]
+        line_idx += 1
 
-        G = [[0.0] * D for _ in range(D)]
-        for p in range(D):
-            for q_col in range(p, D):
-                s = 0.0
-                for i in range(N):
-                    s += Xc[i][p] * Xc[i][q_col]
-                G[p][q_col] = G[q_col][p] = s
+        thresholds = lines[line_idx].split()
+        pca_threshold = float(thresholds[0])
+        mds_threshold = float(thresholds[1])
+        rp_threshold = float(thresholds[2])
+        line_idx += 1
 
-        sorted_lambdas, sorted_V = jacobi_eigen(G)
-        total_lambda = sum(sorted_lambdas)
+        target_distances = compute_distances(data_matrix)
+        sum_target_sq = 0.0
+        for row_a in range(num_points):
+            for row_b in range(row_a + 1, num_points):
+                dist = target_distances[row_a][row_b]
+                sum_target_sq += dist * dist
+
+        col_means = [
+            sum(data_matrix[row][col] for row in range(num_points)) / num_points
+            for col in range(num_attrs)
+        ]
+        centered_matrix = [
+            [data_matrix[row][col] - col_means[col] for col in range(num_attrs)]
+            for row in range(num_points)
+        ]
+
+        gram_matrix = [[0.0] * num_attrs for row in range(num_attrs)]
+        for attr_a in range(num_attrs):
+            for attr_b in range(attr_a, num_attrs):
+                dot_sum = 0.0
+                for row in range(num_points):
+                    dot_sum += centered_matrix[row][attr_a] * centered_matrix[row][attr_b]
+                gram_matrix[attr_a][attr_b] = dot_sum
+                gram_matrix[attr_b][attr_a] = dot_sum
+
+        eigenvalues, eigenvectors = jacobi_eigen(gram_matrix)
+        total_variance = sum(eigenvalues)
 
         print(f"Case {case_idx}:")
         min_pca = -1
         min_mds = -1
         min_rp = -1
 
-        for d in dims:
-            Y_pca = [[0.0] * d for _ in range(N)]
-            for j in range(d):
-                if sorted_lambdas[j] == 0.0:
+        for target_dim in requested_dims:
+            pca_coords = [[0.0] * target_dim for row in range(num_points)]
+            for col in range(target_dim):
+                if eigenvalues[col] == 0.0:
                     continue
-                for i in range(N):
-                    xi = Xc[i]
-                    s = 0.0
-                    for k in range(D):
-                        s += xi[k] * sorted_V[k][j]
-                    Y_pca[i][j] = s
+                for row in range(num_points):
+                    dot_sum = 0.0
+                    for attr in range(num_attrs):
+                        dot_sum += centered_matrix[row][attr] * eigenvectors[attr][col]
+                    pca_coords[row][col] = dot_sum
 
-            all_pos = (d >= D) or (sorted_lambdas[d] == 0.0) or (total_lambda == 0.0)
-            cevr = 1.0 if all_pos else sum(sorted_lambdas[:d]) / total_lambda
+            includes_all_positive = (
+                (target_dim >= num_attrs)
+                or (eigenvalues[target_dim] == 0.0)
+                or (total_variance == 0.0)
+            )
+            cevr = (
+                1.0
+                if includes_all_positive
+                else sum(eigenvalues[:target_dim]) / total_variance
+            )
 
-            rho_pca = compute_rho(Y_pca)
-            f_pca = raw_stress(rho_pca, delta)
-            s_pca = math.sqrt(f_pca / sum_delta_sq)
-            k_pca = concentration_k(rho_pca)
+            pca_distances = compute_distances(pca_coords)
+            pca_raw_stress = compute_raw_stress(pca_distances, target_distances)
+            pca_stress = math.sqrt(pca_raw_stress / sum_target_sq)
+            pca_concentration = compute_concentration(pca_distances)
 
-            rho_mds = run_smacof(Y_pca, rho_pca, f_pca, delta)
-            s_mds = math.sqrt(raw_stress(rho_mds, delta) / sum_delta_sq)
-            k_mds = concentration_k(rho_mds)
+            mds_distances = run_mds_smacof(
+                pca_coords, pca_distances, pca_raw_stress, target_distances
+            )
+            mds_stress = math.sqrt(
+                compute_raw_stress(mds_distances, target_distances) / sum_target_sq
+            )
+            mds_concentration = compute_concentration(mds_distances)
 
-            mean_s_rp, mean_k_rp = run_random_projection(X, delta, sum_delta_sq, d, R)
+            rp_mean_stress, rp_mean_concentration = run_random_projection(
+                data_matrix, target_distances, sum_target_sq, target_dim, num_repeats
+            )
 
-            if min_pca == -1 and cevr >= q:
-                min_pca = d
-            if min_mds == -1 and s_mds <= eps_mds:
-                min_mds = d
-            if min_rp == -1 and mean_s_rp <= eps_rp:
-                min_rp = d
+            if min_pca == -1 and cevr >= pca_threshold:
+                min_pca = target_dim
+            if min_mds == -1 and mds_stress <= mds_threshold:
+                min_mds = target_dim
+            if min_rp == -1 and rp_mean_stress <= rp_threshold:
+                min_rp = target_dim
 
             print(
-                f"{d} {cevr:.4f} {s_pca:.4f} {k_pca:.4f} "
-                f"{s_mds:.4f} {k_mds:.4f} {mean_s_rp:.4f} {mean_k_rp:.4f}"
+                f"{target_dim} {cevr:.4f} {pca_stress:.4f} {pca_concentration:.4f} "
+                f"{mds_stress:.4f} {mds_concentration:.4f} "
+                f"{rp_mean_stress:.4f} {rp_mean_concentration:.4f}"
             )
 
         print(f"Minima PCA={min_pca} MDS={min_mds} RP={min_rp}")
