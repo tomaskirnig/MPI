@@ -1,0 +1,1507 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedrun MI 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,500;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F6;--sheet:#FFFFFF;--grid:#E3E8F1;--ink:#17203A;--muted:#596279;--blue:#2340B0;--on-blue:#FFFFFF;
+  --red:#BE302B;--green:#1E7646;--line:#C9D1DF;--hl:#E1E8FF;--card:#F7F8FB;
+  --serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1117;--sheet:#151A23;--grid:#1C2330;--ink:#E3E7F0;--muted:#9AA3B7;--blue:#93A9FF;--on-blue:#0E1117;
+  --red:#FF8B84;--green:#72D098;--line:#2C3445;--hl:#1D2849;--card:#121722;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0E1117;--sheet:#151A23;--grid:#1C2330;--ink:#E3E7F0;--muted:#9AA3B7;--blue:#93A9FF;--on-blue:#0E1117;
+  --red:#FF8B84;--green:#72D098;--line:#2C3445;--hl:#1D2849;--card:#121722;color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--serif)}
+#app{max-width:880px;margin:0 auto;padding:0 18px 64px}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:1.4em 0 .5em}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.32rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:.5em 0}
+ul,ol{padding-left:1.4em;margin:.5em 0}
+li{margin:.25em 0}
+b{font-weight:700}
+.dim{color:var(--muted);font-size:.93em}
+.ok{color:var(--green);font-weight:600}.no{color:var(--red);font-weight:600}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+/* nav */
+.nav{display:flex;gap:4px;padding:14px 0 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.nv{font:600 15px var(--sans);background:none;border:0;padding:.45em .8em;border-radius:7px;cursor:pointer;color:var(--muted)}
+.nv:hover{color:var(--ink);background:var(--sheet)}
+.nv.on{color:var(--ink);background:var(--sheet);box-shadow:inset 0 -2px 0 var(--blue)}
+.link{background:none;border:0;padding:0;cursor:pointer;color:var(--blue);font:600 15px var(--sans);text-decoration:underline;text-underline-offset:3px}
+
+/* buttons */
+.btn{font:600 15px/1.2 var(--sans);padding:.65em 1.05em;border-radius:9px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.good{border-color:var(--green);color:var(--green)}
+.btn.bad{border-color:var(--red);color:var(--red)}
+.btn.big{font-size:16px;padding:.8em 1.25em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.bar .q{font:500 15px var(--sans);margin-right:4px}
+
+/* home */
+.hero h1{margin-top:1.1em}
+.lead{font-size:1.08rem}
+.prog{height:8px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:10px 0 4px;max-width:420px}
+.prog span{display:block;height:100%;background:var(--green)}
+.how{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:6px 20px 6px;margin:18px 0 8px}
+.topic h2{margin-top:1.6em}
+.cv{font:500 .82rem var(--sans);color:var(--muted);margin-left:.4em;white-space:nowrap}
+.mods{list-style:none;padding:0;margin:0}
+.mods li{margin:0}
+.mrow{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 6px;cursor:pointer;font:500 16px/1.35 var(--sans)}
+.mrow:hover{background:var(--sheet)}
+.mrow .mt{flex:1}
+.mrow .mm{color:var(--muted);font-size:14px;white-space:nowrap}
+.hot{display:inline-block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--red);border:1px solid currentColor;border-radius:20px;padding:0 .55em;margin-left:.35em;vertical-align:1px}
+.st{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);flex:none;vertical-align:-2px}
+.st-go{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%);border-color:var(--blue)}
+.st-done{background:var(--green);border-color:var(--green)}
+.st-redo{border-color:var(--red);background:radial-gradient(var(--red) 35%,transparent 40%)}
+.legend2{font:14px var(--sans);color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.legend2 .st{margin-right:-8px}
+.foot{margin-top:28px}
+
+/* module */
+.crumbs{margin-top:16px;font:15px var(--sans)}
+.mh{margin-top:.6em}
+.tabs{display:flex;gap:6px;margin:18px 0 16px;flex-wrap:wrap}
+.tab{font:600 15px var(--sans);display:flex;align-items:center;gap:8px;padding:.55em 1em .55em .6em;border:1.5px solid var(--line);border-radius:30px;background:var(--sheet);cursor:pointer;min-height:44px;color:var(--muted)}
+.tab .tn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);font-size:13px}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.tab.on .tn{background:var(--ink);color:var(--sheet)}
+.rec ol{counter-reset:none}
+.rec li{margin:.45em 0}
+.hint{color:var(--muted)}
+.ref{margin-top:1.6em}
+.streak{font:500 15px var(--sans)}
+.dots{display:inline-flex;gap:5px;margin-left:10px;vertical-align:-1px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--green)}
+.dots i.f{background:var(--green)}
+.keys{font-family:var(--sans);font-size:13px}
+
+/* problem + sheet */
+.zad{border-left:3px solid var(--blue);padding:.15em 0 .15em 1em;margin:0 0 14px}
+.zad>p:first-child{margin-top:0}
+.sheet{position:relative;background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:6px;padding:14px 16px 6px 46px;min-height:70px}
+.sheet::before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:var(--red);opacity:.5}
+.empty{color:var(--muted);font-style:italic;margin:6px 0 12px}
+.step{margin:0 0 16px}
+.step h4{margin:0 0 4px;font-style:italic;font-weight:600;color:var(--red);font-size:1.02rem}
+.step .body>p:first-child{margin-top:0}
+.after{margin-top:6px}
+
+/* tables & math */
+.tw{overflow-x:auto;margin:8px 0;max-width:100%}
+table{border-collapse:collapse;background:var(--sheet);font-size:.95em}
+td,th{border:1px solid var(--line);padding:.28em .6em;text-align:center;vertical-align:middle}
+th{font-weight:600;background:var(--card)}
+table.rh tbody th{text-align:left}
+table.kv td{text-align:left}
+table.ctx td{min-width:2.2em;font-weight:700}
+table.cay td,table.dp td{min-width:2.1em}
+.pth{color:var(--red)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.2;margin:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em}
+.fr>span:last-child{padding:0 .25em}
+.lo{text-decoration:underline;text-underline-offset:3px}
+.up{text-decoration:overline}
+.pw{display:flex;align-items:center;gap:.5em;margin:8px 0;flex-wrap:wrap}
+.pw table{border-left:2px solid var(--ink);border-radius:12px 0 0 12px;background:transparent}
+.pw td{border:0;text-align:left;padding:.15em .6em}
+.legend{font:13px var(--sans);display:flex;gap:10px;flex-wrap:wrap}
+.lg{padding:.1em .5em;border-radius:6px;border:1.5px solid var(--ink)}
+.lg.F{border-color:var(--blue)}.lg.N{border-color:var(--red);border-style:dashed;color:var(--red)}.lg.P{opacity:.5;border-style:dotted}.lg.X{opacity:.25}
+
+/* svg */
+.svgw{overflow-x:auto;margin:8px 0}
+.hs{display:block;max-width:100%;height:auto}
+.hs .e{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.75}
+.hs .ed{stroke-dasharray:3 4;opacity:.3}
+.hs .n rect{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}
+.hs text{fill:var(--ink);font:600 13px var(--serif);text-anchor:middle;dominant-baseline:central}
+.hs .sub{font-size:11px;font-weight:400;fill:var(--muted)}
+.hs .hl rect,.hs .cl rect{fill:var(--hl);stroke:var(--blue);stroke-width:2.4}
+.hs .F rect{stroke:var(--blue);stroke-width:2.2}
+.hs .N rect{stroke:var(--red);stroke-dasharray:5 3}.hs .N text{fill:var(--red)}
+.hs .P{opacity:.45}.hs .P rect{stroke-dasharray:2 3}
+.hs .X{opacity:.2}.hs .fade{opacity:.35}
+
+/* cards, mock, cheat */
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-height:150px}
+.cq{font-size:1.35rem;font-weight:700;margin:0}
+.ca{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.mq{margin-top:1.4em}
+.mq h3 .dim{font-weight:400;margin-left:.3em}
+.clockp{font:600 18px var(--sans)}
+.ch h3{margin-top:1.1em}
+.traps{color:var(--red);font-size:.95em}
+
+/* map */
+.mm{display:block;width:100%;min-width:760px;height:auto}
+.mm .mcl{fill:var(--card);stroke:var(--line)}
+.mm .mct{font:600 14px var(--sans);fill:var(--ink)}
+.mm .mcs{font-weight:500;font-size:12px;fill:var(--muted)}
+.mm .me{fill:none;stroke-width:1.4}
+.mm .me.x{stroke:var(--blue);stroke-width:2}
+.mm .me.i{stroke:var(--muted);opacity:.7}
+.mm .me.bo{stroke-dasharray:6 4}
+.mm .me.off{opacity:.12}
+.mm .me.on{stroke-width:3;opacity:1}
+.mm .mkx path{fill:var(--blue)}
+.mm .mki path{fill:var(--muted)}
+.mm .mn{cursor:pointer}
+.mm .mn rect{fill:var(--sheet);stroke:var(--line);stroke-width:1.4}
+.mm .mn:hover rect{stroke:var(--ink)}
+.mm .mn text{text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.mm .mn .t1{font:600 13px var(--sans)}
+.mm .mn .t2{font:400 11.5px var(--sans);fill:var(--muted)}
+.mm .mn.sel rect{stroke:var(--blue);stroke-width:2.6;fill:var(--hl)}
+.mm .mn.hl rect{stroke:var(--blue);stroke-width:1.8}
+.mm .mn.off{opacity:.35}
+.mm .mb{cursor:pointer}
+.mm .mb circle{fill:var(--blue);stroke:var(--sheet);stroke-width:2}
+.mm .mb text{font:700 12px var(--sans);fill:var(--on-blue);text-anchor:middle;dominant-baseline:central}
+.mm .mb.off{opacity:.25}
+.mm .mb.sel circle{fill:var(--red)}
+.mdet{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:14px 0}
+.mdet h3{margin-top:.6em}
+.mlab{font:600 13px var(--sans);color:var(--muted);margin:.8em 0 0}
+.mlist{list-style:none;padding:0}
+.mli{background:none;border:0;text-align:left;padding:.35em .4em;border-radius:6px;cursor:pointer;font:inherit;color:inherit;width:100%}
+.mli:hover,.mli.on{background:var(--sheet)}
+@media (max-width:560px){
+  body{font-size:16px}
+  .sheet{padding-left:36px}.sheet::before{left:23px}
+  .mrow{gap:9px}
+}
+@media print{
+  .nav,.bar,.crumbs,.link,.keys{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .ch{break-inside:auto}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* doplňky pro cv5–8 */
+.mx{overflow-x:auto;overflow-y:hidden;margin:.45em 0;max-width:100%;padding:2px 0}
+.katex math{font-size:1.06em}
+.two{display:flex;flex-wrap:wrap;gap:0 18px}
+.vb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 10px;align-items:center;font:13px var(--sans);max-width:560px;margin:10px 0}
+.vb i{display:block;height:11px;background:var(--line);border-radius:3px;min-width:2px}
+.vb i.on{background:var(--blue)}
+.vb b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.kg{display:block;max-width:100%;height:auto}
+.kg .gr{stroke:var(--grid);stroke-width:1}
+.kg .ax{fill:var(--muted);font:11px var(--sans);text-anchor:middle;dominant-baseline:central}
+.kg .ke{stroke:var(--ink);stroke-width:1.6;opacity:.7}
+.kg .ke.p{stroke:var(--red);stroke-width:3.4;opacity:1}
+.kg .kn circle{fill:var(--sheet);stroke:var(--blue);stroke-width:2}
+.kg .kn text{fill:var(--ink);font:700 12px var(--sans);text-anchor:middle;dominant-baseline:central}
+.hs .bit{font:600 12px var(--sans);fill:var(--red)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ===================== UTILITIES ===================== */
+const Rn = {
+  int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  pick: a => a[Math.floor(Math.random() * a.length)],
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  sample(a, k) { return Rn.shuffle(a).slice(0, k); },
+  chance: p => Math.random() < p
+};
+const range = n => [...Array(n).keys()];
+const sum = a => a.reduce((s, x) => s + x, 0);
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+function rnd(x, dp) { const r = Math.round(x * 10 ** dp) / 10 ** dp; return r === 0 ? 0 : r; }
+function fmt(x, dp) { let s = String(rnd(x, dp)); if (s.includes('e')) s = rnd(x, dp).toFixed(dp); return s; }
+function nt(x, dp = 4) { if (x === Infinity) return '∞'; return fmt(x, dp).replace('.', ',').replace('-', '−'); }
+function nx(x, dp = 4) { if (x === Infinity) return '\\infty'; return fmt(x, dp).replace('.', '{,}'); }
+function exact(x, dp = 4) { return Math.abs(x * 10 ** dp - Math.round(x * 10 ** dp)) < 1e-7; }
+function eqx(x, dp = 4) { return (exact(x, dp) ? ' = ' : ' \\approx ') + nx(x, dp); }
+function sci(x, dp = 2) {
+  if (x === 0 || (Math.abs(x) < 1e6 && Math.abs(x) >= 1e-3)) return nx(x, Math.abs(x) < 1 ? 4 : dp);
+  const e = Math.floor(Math.log10(Math.abs(x))), mt = x / 10 ** e;
+  return `${nx(mt, dp)} \\cdot 10^{${e}}`;
+}
+const esc = t => t.replace(/</g, '\\lt ').replace(/>/g, '\\gt ');
+const m = (s, ...v) => '\\(' + esc(String.raw(s, ...v)) + '\\)';
+const md = (s, ...v) => '<div class="mx">\\[' + esc(String.raw(s, ...v)) + '\\]</div>';
+const tx = s => '\\(' + esc(s) + '\\)';
+const setx = a => a.length ? '\\{' + a.join(', ') + '\\}' : '\\emptyset';
+function T(head, rows, cls = '') {
+  let h = '<div class="tw"><table class="' + cls + '">';
+  if (head) h += '<thead><tr>' + head.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
+  h += '<tbody>' + rows.map(r => '<tr>' + r.map((c, i) => (i === 0 && cls.includes('rh') ? '<th>' + c + '</th>' : '<td>' + c + '</td>')).join('') + '</tr>').join('') + '</tbody></table></div>';
+  return h;
+}
+const st = (t, h) => ({ t, h });
+const ok = '<span class="ok">✓</span>', no = '<span class="no">✗</span>';
+const yn = b => b ? '<span class="ok">ano</span>' : '<span class="no">ne</span>';
+function ul(items) { return '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>'; }
+function ol(items) { return '<ol>' + items.map(i => '<li>' + i + '</li>').join('') + '</ol>'; }
+function pmat(R, f = String) { return '\\begin{pmatrix}' + R.map(r => r.map(f).join(' & ')).join(' \\\\ ') + '\\end{pmatrix}'; }
+const tr = A => A[0].map((_, j) => A.map(r => r[j]));
+const mul = (A, B) => A.map(r => B[0].map((_, j) => sum(r.map((v, k) => v * B[k][j]))));
+/* racionální čísla */
+function Q(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
+const qa = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d), qm = (a, b) => Q(a.n * b.n, a.d * b.d), qv = a => a.n / a.d;
+const qeq = (a, b) => a.n === b.n && a.d === b.d;
+function qx(a) { return a.d === 1 ? String(a.n) : (a.n < 0 ? '-' : '') + '\\frac{' + Math.abs(a.n) + '}{' + a.d + '}'; }
+const qmul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => qa(s, qm(v, B[k][j])), Q(0))));
+const qI = A => A.map(r => r.map(v => Q(v)));
+function pq(n, d) { if (exact(n / d)) return nx(n / d); const g = gcd(n, d); return `\\tfrac{${n / g}}{${d / g}}`; }
+
+/* ===================== TOPOLOGIE (cv5) ===================== */
+/* --- T1: vnitřek, uzávěr, hranice v ℝ --- */
+function ivx(I) { return (I.lc ? '[' : '(') + I.a + ', ' + I.b + (I.rc ? ']' : ')'); }
+const civ = I => '[' + I.a + ', ' + I.b + ']', oiv = I => '(' + I.a + ', ' + I.b + ')';
+const unx = p => p.length ? p.join(' \\cup ') : '\\emptyset';
+const SPEC = {
+  Qab: { A: d => `\\mathbb{Q} \\cap [${d.a}, ${d.b}]`, r: d => ['\\emptyset', `[${d.a}, ${d.b}]`, `[${d.a}, ${d.b}]`, `[${d.a}, ${d.b}]`, '\\emptyset'],
+    w: ['Každý interval kolem libovolného bodu obsahuje iracionální čísla, která v množině nejsou. Žádný bod není vnitřní.',
+      'Racionální čísla jsou hustá: každé číslo z intervalu je limitou racionálních, takže uzávěr je celý uzavřený interval.',
+      'Hranice = uzávěr bez vnitřku, tedy celý interval.', 'V každém okolí každého bodu intervalu je nekonečně mnoho racionálních čísel.', 'Každý bod je hromadný, izolovaný žádný.'] },
+  Iab: { A: d => `[${d.a}, ${d.b}] \\setminus \\mathbb{Q}`, r: d => ['\\emptyset', `[${d.a}, ${d.b}]`, `[${d.a}, ${d.b}]`, `[${d.a}, ${d.b}]`, '\\emptyset'],
+    w: ['Každý interval obsahuje racionální čísla, která v množině nejsou.', 'Iracionální čísla jsou taky hustá, uzávěr je celý interval.', 'Uzávěr bez vnitřku = celý interval.', 'V každém okolí je nekonečně mnoho iracionálních čísel.', 'Izolované body nejsou.'] },
+  Z: { A: () => '\\mathbb{Z}', r: () => ['\\emptyset', '\\mathbb{Z}', '\\mathbb{Z}', '\\emptyset', '\\mathbb{Z}'],
+    w: ['Okolí celého čísla obsahuje i necelá čísla.', 'ℤ je uzavřená: doplněk je sjednocení otevřených intervalů (n, n + 1).', 'Uzávěr bez vnitřku = ℤ.', 'Okolí (n − ½, n + ½) neobsahuje žádný jiný prvek ℤ, takže hromadný bod neexistuje.', 'Každý bod je izolovaný.'] },
+  inv: { A: () => '\\{\\tfrac{1}{n} : n \\in \\mathbb{N}\\}', r: () => ['\\emptyset', 'A \\cup \\{0\\}', 'A \\cup \\{0\\}', '\\{0\\}', 'A'],
+    w: ['Body jsou od sebe oddělené mezerami, žádný interval se do množiny nevejde.', 'Posloupnost 1/n → 0, takže 0 přibude do uzávěru. Jiný limitní bod není.', 'Uzávěr bez (prázdného) vnitřku.', 'Jediný hromadný bod je 0 (v každém jejím okolí je nekonečně mnoho bodů 1/n). Bod 1/n hromadný není: mezi 1/(n+1) a 1/(n−1) leží okolí bez dalších bodů.', 'Všechny body 1/n jsou izolované (0 do A nepatří).'] },
+  Q: { A: () => '\\mathbb{Q}', r: () => ['\\emptyset', '\\mathbb{R}', '\\mathbb{R}', '\\mathbb{R}', '\\emptyset'],
+    w: ['Každý interval obsahuje iracionální číslo.', 'ℚ je hustá v ℝ.', 'Uzávěr bez vnitřku = ℝ.', 'Každé reálné číslo je limitou racionálních.', 'Žádný izolovaný bod.'] }
+};
+const RNAMES = ['int(A)', 'cl(A)', '∂A', 'A′', 'Iso(A)'];
+function ivResult(d) {
+  const I = d.I, P = d.P, R = d.R;
+  let A = I.map(ivx);
+  if (R.length) A[0] = (P.length || I.length > 1 ? '\\left(' : '') + A[0] + ' \\setminus ' + setx(R) + (P.length || I.length > 1 ? '\\right)' : '');
+  if (P.length) A.push(setx(P));
+  const ints = [];
+  I.forEach((iv, k) => { const cut = k === 0 ? R : []; let a = iv.a; cut.forEach(c => { ints.push(`(${a}, ${c})`); a = c; }); ints.push(`(${a}, ${iv.b})`); });
+  const cl = I.map(civ); if (P.length) cl.push(setx(P));
+  const bd = [...new Set([...I.flatMap(iv => [iv.a, iv.b]), ...P, ...R])].sort((a, b) => a - b);
+  return { A: unx(A), r: [unx(ints), unx(cl), setx(bd), unx(I.map(civ)), setx(P)] };
+}
+function solveT1(d) {
+  let A, r, w;
+  if (d.kind === 'sp') { const S = SPEC[d.key]; A = S.A(d); r = S.r(d); w = S.w; }
+  else {
+    ({ A, r } = ivResult(d));
+    const hasR = d.R.length, hasP = d.P.length;
+    w = [`Bod je vnitřní, když kolem něj leží celé malé okolí ${m`(x - \varepsilon, x + \varepsilon)`} v A. Z každého intervalu zbude otevřený interval (koncové body vypadnou, ať jsou v A, nebo ne)${hasP ? '; izolované body nemají kolem sebe nic, nejsou vnitřní' : ''}${hasR ? '; vyjmutý bod rozdělí interval na dva' : ''}.`,
+      `Uzávěr = A plus všechny body, ke kterým se A libovolně přiblíží. Intervaly se uzavřou${hasR ? ', vyjmutý bod se vrátí' : ''}${hasP ? ', izolované body zůstanou' : ''}.`,
+      `${m`\partial A = \mathrm{cl}(A) \setminus \mathrm{int}(A)`}: zbydou koncové body intervalů${hasR ? ', vyjmutý bod' : ''}${hasP ? ' a izolované body' : ''}.`,
+      `x je hromadný, když každé jeho okolí obsahuje bod A <i>různý od x</i>. To platí pro celé uzavřené intervaly${hasR ? ' (i pro vyjmutý bod)' : ''}${hasP ? ', ale ne pro izolované body: kolem nich je okolí bez dalších bodů A' : ''}.`,
+      `${m`\mathrm{Iso}(A) = A \setminus A'`}: ${hasP ? 'jen samostatné body.' : 'žádné, každý bod A má v okolí další body A.'}`];
+  }
+  const z = `<p>V eukleidovském metrickém prostoru ${m`(\mathbb{R}, d_2)`} uvažuj množinu ${m`A = ${A}`}. Urči ${m`\mathrm{int}(A)`}, ${m`\mathrm{cl}(A)`}, ${m`\partial A`}, množinu hromadných bodů ${m`A'`} a izolovaných bodů ${m`\mathrm{Iso}(A)`}.</p>`;
+  const lx = ['\\mathrm{int}(A)', '\\mathrm{cl}(A)', '\\partial A', "A'", '\\mathrm{Iso}(A)'];
+  const steps = ['Vnitřek', 'Uzávěr', 'Hranice', 'Hromadné body', 'Izolované body'].map((t, i) => st(t, `<p>${w[i]}</p>` + md`${lx[i]} = ${r[i]}`));
+  steps.push(st('Shrnutí (tabulka jako ve cvičení)', T(['A', 'int', 'cl', '∂', 'A′', 'Iso'], [[tx(A), ...r.map(tx)]]) +
+    `<p class="dim">Kontroly: ${m`\mathrm{int}(A) \subseteq A \subseteq \mathrm{cl}(A)`}, ${m`\mathrm{cl}(A) = A \cup A'`}, ${m`\mathrm{cl}(A) = \mathrm{int}(A) \cup \partial A`}.</p>`));
+  return { z, steps };
+}
+function randT1() {
+  if (Rn.chance(.3)) { const a = Rn.int(-2, 2); return { kind: 'sp', key: Rn.pick(Object.keys(SPEC)), a, b: a + Rn.int(1, 4) }; }
+  const I = [], R = []; let x = Rn.int(-3, 1);
+  const nI = Rn.chance(.35) ? 2 : 1;
+  for (let i = 0; i < nI; i++) { const a = x, b = a + Rn.int(1, 3); I.push({ a, b, lc: Rn.chance(.5), rc: Rn.chance(.5) }); x = b + Rn.int(2, 3); }
+  const cand = range(x + 8).map(v => v - 5).filter(p => I.every(iv => p < iv.a || p > iv.b));
+  const P = Rn.sample(cand, nI === 2 ? Rn.int(0, 1) : Rn.int(1, 2)).sort((a, b) => a - b);
+  if (nI === 1 && P.length <= 1 && Rn.chance(.4) && I[0].b - I[0].a >= 2) R.push(I[0].a + Rn.int(1, I[0].b - I[0].a - 1));
+  return { kind: 'iv', I, P, R };
+}
+
+/* --- konečné topologie --- */
+const pc = x => { let c = 0; while (x) { c += x & 1; x >>= 1; } return c; };
+const setOf = (L, mask) => L.filter((_, i) => mask >> i & 1);
+const maskOf = (L, arr) => arr.reduce((s, x) => s | 1 << L.indexOf(x), 0);
+const SM = (L, mask) => setx(setOf(L, mask));
+function SMX(L, mask) { return mask === (1 << L.length) - 1 ? 'X' : SM(L, mask); }
+function famx(L, Tm) { return '\\{' + Tm.map(U => U === 0 ? '\\emptyset' : SMX(L, U)).join(', ') + '\\}'; }
+function closeTop(n, fam) {
+  const S = new Set([0, (1 << n) - 1, ...fam]); let ch = true;
+  while (ch) { ch = false; const a = [...S]; for (const x of a) for (const y of a) for (const z of [x | y, x & y]) if (!S.has(z)) { S.add(z); ch = true; } }
+  return [...S].sort((a, b) => pc(a) - pc(b) || a - b);
+}
+function topInfo(n, Tm) {
+  const full = (1 << n) - 1, C = Tm.map(U => full & ~U);
+  const int = A => Tm.filter(U => (U & ~A) === 0).reduce((a, b) => a | b, 0);
+  const cl = A => C.filter(F => (A & ~F) === 0).reduce((a, b) => a & b, full);
+  const Ux = range(n).map(i => Tm.filter(U => U >> i & 1).reduce((a, b) => a & b, full));
+  const base = [...new Set(Ux)].sort((a, b) => pc(a) - pc(b) || a - b);
+  const clopen = Tm.filter(U => U && U !== full && C.includes(U));
+  let t0bad = null; for (let i = 0; i < n && !t0bad; i++) for (let j = i + 1; j < n && !t0bad; j++) if (Ux[i] === Ux[j]) t0bad = [i, j];
+  let t1bad = null; for (let i = 0; i < n && !t1bad; i++) for (let j = 0; j < n && !t1bad; j++) if (i !== j && Ux[i] >> j & 1) t1bad = [i, j];
+  return { full, C, int, cl, Ux, base, clopen, T0: !t0bad, t0bad, T1: !t1bad, t1bad, conn: !clopen.length };
+}
+function randTop(n, kmin, kmax, allowDisc) {
+  for (let t = 0; t < 80; t++) {
+    const fam = range(Rn.int(1, 3)).map(() => Rn.int(1, (1 << n) - 2));
+    const Tm = closeTop(n, fam);
+    if (Tm.length >= kmin && Tm.length <= kmax && (allowDisc || !topInfo(n, Tm).T1)) return Tm;
+  }
+  return closeTop(n, [1]);
+}
+function sepSteps(L, I, nm) {
+  const lab = i => L[i];
+  let s = `<p>Nejmenší okolí ${m`U_x`} (průnik všech otevřených množin s x) rozhodují:</p>`;
+  s += ul([`<b>T0</b> ⇔ všechna ${m`U_x`} jsou různá: ${I.T0 ? 'platí' : 'neplatí, ' + m`U_{${lab(I.t0bad[0])}} = U_{${lab(I.t0bad[1])}}` + ' – tyto dva body žádná otevřená množina nerozliší'}.`,
+    `<b>T1</b> ⇔ ${m`U_x = \{x\}`} pro každé x (u konečného X to znamená diskrétní topologii): ${I.T1 ? 'platí' : 'neplatí, ' + m`${lab(I.t1bad[1])} \in U_{${lab(I.t1bad[0])}}` + ', takže každá otevřená množina s ' + m`${lab(I.t1bad[0])}` + ' obsahuje i ' + m`${lab(I.t1bad[1])}`}.`,
+    `<b>T2</b> a <b>metrizovatelnost</b>: konečný prostor je T2 ⇔ T1 ⇔ diskrétní ⇔ metrizovatelný. Tady ${I.T1 ? 'ano (diskrétní metrika)' : 'ne'}.`]);
+  return s;
+}
+/* --- T2: konečná topologie --- */
+function solveT2(d) {
+  const L = d.L, n = L.length;
+  const taus = d.taus.map(t => ({ n: t.n, Tm: closeTop(n, t.T.map(a => maskOf(L, a))) }));
+  const Ms = d.Ms.map(x => ({ n: x.n, s: maskOf(L, x.s) }));
+  let z = `<p>Konečná množina ${m`X = ${setx(L)}`} s topologi${taus.length > 1 ? 'emi' : 'í'} ${taus.map(t => m`${t.n} = ${famx(L, t.Tm)}`).join(', ')}. Podmnožiny ${Ms.map(x => m`${x.n} = ${SM(L, x.s)}`).join(', ')}.</p>`;
+  z += ol(['Najdi všechny uzavřené množiny.', `Urči ${m`\mathrm{int}`}, ${m`\mathrm{cl}`} a ${m`\partial`} pro ${Ms.map(x => m`${x.n}`).join(' a ')}.`, 'Urči minimální bázi.', 'Rozhodni o souvislosti (a pro jistotu o T0, T1, T2).']);
+  const steps = [], rows = [];
+  taus.forEach(t => {
+    const I = topInfo(n, t.Tm);
+    steps.push(st(`Uzavřené množiny v ${m`(X, ${t.n})`}`, `<p>Uzavřená = doplněk otevřené. Ke každé otevřené napiš ${m`X \setminus U`}.</p>` +
+      T(['otevřená U', 'uzavřená X ∖ U'], t.Tm.map((U, i) => [tx(U ? SMX(L, U) : '\\emptyset'), tx(I.C[i] ? SMX(L, I.C[i]) : '\\emptyset')])) +
+      `<p class="dim">Množina může být otevřená i uzavřená zároveň (∅ a X vždy).</p>`));
+    let h = '';
+    Ms.forEach(M => {
+      const subs = t.Tm.filter(U => (U & ~M.s) === 0), sups = I.C.filter(F => (M.s & ~F) === 0);
+      const it = I.int(M.s), cl = I.cl(M.s), bd = cl & ~it;
+      h += `<p><b>${m`${M.n} = ${SM(L, M.s)}`}</b></p>` + ul([
+        `${m`\mathrm{int}(${M.n})`} = sjednocení otevřených podmnožin ${m`${M.n}`}: ${m`${setx(subs.map(U => U ? SM(L, U) : '\\emptyset'))}`} ⇒ ${m`\mathrm{int}(${M.n}) = ${SM(L, it)}`}`,
+        `${m`\mathrm{cl}(${M.n})`} = průnik uzavřených nadmnožin ${m`${M.n}`}: ${m`${setx(sups.map(F => SMX(L, F)))}`} ⇒ ${m`\mathrm{cl}(${M.n}) = ${SMX(L, cl)}`}`,
+        `${m`\partial ${M.n} = \mathrm{cl} \setminus \mathrm{int} = ${SM(L, bd)}`}`]);
+      rows.push([tx(t.n + ': ' + M.n), tx(SM(L, it)), tx(SMX(L, cl)), tx(SM(L, bd))]);
+    });
+    steps.push(st(`Vnitřek, uzávěr, hranice v ${m`${t.n}`}`, h));
+    steps.push(st(`Minimální báze ${m`${t.n}`}`, `<p>Pro každý bod x vezmi nejmenší otevřenou množinu, která ho obsahuje: ${m`U_x = \bigcap \{U \in ${t.n} : x \in U\}`}. Různé ${m`U_x`} tvoří minimální bázi; každá otevřená množina je jejich sjednocením.</p>` +
+      T(['x', 'U<sub>x</sub>'], L.map((x, i) => [tx(x), tx(SMX(L, I.Ux[i]))])) + md`\mathcal{B} = ${setx(I.base.map(U => SMX(L, U)))}`));
+    steps.push(st(`Souvislost ${m`(X, ${t.n})`}`, I.conn
+      ? `<p>Kromě ∅ a X není žádná množina zároveň otevřená i uzavřená ⇒ prostor je <b>souvislý</b>.</p>`
+      : `<p>Množina ${m`${SM(L, I.clopen[0])}`} je otevřená i uzavřená (obojetná), takže X se rozpadne na dvě disjunktní otevřené části ${m`${SM(L, I.clopen[0])}`} a ${m`${SM(L, I.full & ~I.clopen[0])}`} ⇒ <b>nesouvislý</b>.</p>`));
+    steps.push(st(`Navíc: oddělovací axiomy v ${m`${t.n}`}`, sepSteps(L, I, t.n)));
+  });
+  steps.push(st('Shrnutí (tabulka jako ve cvičení)', T(['prostor a množina', 'int', 'cl', '∂'], rows)));
+  return { z, steps };
+}
+function randT2() {
+  const L = ['a', 'b', 'c', 'd'], Tm = randTop(4, 4, 8, false);
+  const subs = Rn.sample(range(14).map(i => i + 1), 2);
+  return { L, taus: [{ n: '\\tau', T: Tm.map(U => setOf(L, U)) }], Ms: [{ n: 'M', s: setOf(L, subs[0]) }, { n: 'N', s: setOf(L, subs[1]) }] };
+}
+/* --- T3: Pawlakova topologie --- */
+function subsetsOf(arr) { const out = []; for (let k = 0; k < (1 << arr.length); k++) out.push(arr.filter((_, i) => k >> i & 1)); return out; }
+const srt = a => a.slice().sort((x, y) => x - y);
+function solveT3(d) {
+  const U = d.U, cls = d.cls, k = cls.length, S = setx;
+  let z = `<p>Množina ${m`U = ${S(U)}`} a relace ekvivalence R s rozkladem ${m`U/R = \{${cls.map(S).join(', ')}\}`}, která generuje Pawlakovu topologii ${m`\tau_R`}. Podmnožiny ${d.sets.map(s => m`${s.n} = ${S(s.s)}`).join(', ')}.</p>`;
+  z += ol([`Vypiš bázi ${m`\mathcal{B}_R`} a celou topologii ${m`\tau_R`}.`, `Urči ${m`\mathrm{int} = \underline{R}`}, ${m`\mathrm{cl} = \overline{R}`} a ${m`\partial = BN_R`}.`, 'Rozhodni o souvislosti, metrizovatelnosti a axiomech T0, T1, T2.']);
+  const steps = [];
+  steps.push(st(`Báze ${m`\mathcal{B}_R`}`, `<p>Bázi tvoří přímo třídy ekvivalence (balíčky nerozlišitelných prvků):</p>` + md`\mathcal{B}_R = U/R = \{${cls.map(S).join(', ')}\}`));
+  const all = subsetsOf(cls).map(cs => srt(cs.flat())).sort((a, b) => a.length - b.length);
+  steps.push(st(`Topologie ${m`\tau_R`}`, `<p>Otevřené množiny = všechna sjednocení tříd. ${k} tříd ⇒ ${m`2^{${k}} = ${2 ** k}`} otevřených množin.</p>` +
+    (k <= 4 ? md`\tau_R = \{${all.map(a => a.length === U.length ? 'U' : S(a)).join(',\\ ')}\}` : '<p>(Je jich moc, nevypisuju.)</p>') +
+    `<p class="dim">Doplněk sjednocení tříd je zase sjednocení tříd, takže každá otevřená množina je zároveň uzavřená.</p>`));
+  const rows = [];
+  d.sets.forEach(X => {
+    const inn = cls.filter(c => c.every(x => X.s.includes(x))), hit = cls.filter(c => c.some(x => X.s.includes(x)));
+    const lo = srt(inn.flat()), up = srt(hit.flat()), bn = up.filter(x => !lo.includes(x));
+    steps.push(st(`Množina ${m`${X.n} = ${S(X.s)}`}`, ul([
+      `Dolní aproximace (vnitřek): třídy <i>celé</i> uvnitř ${m`${X.n}`}: ${inn.length ? inn.map(c => m`${S(c)}`).join(', ') : 'žádná'} ⇒ ${m`\mathrm{int}(${X.n}) = \underline{R}${X.n} = ${S(lo)}`}`,
+      `Horní aproximace (uzávěr): třídy, které ${m`${X.n}`} aspoň zasáhne: ${hit.map(c => m`${S(c)}`).join(', ')} ⇒ ${m`\mathrm{cl}(${X.n}) = \overline{R}${X.n} = ${S(up)}`}`,
+      `Hranice = oblast nejistoty: ${m`\partial ${X.n} = BN_R(${X.n}) = ${S(bn)}`}${bn.length ? '' : ' – množina je přesná (definovatelná), je to sjednocení tříd'}.`]) + `<p class="dim">Proč ne přes uzavřené množiny jako v předchozím příkladu? Vyjde to samé, jen rychleji: v ${m`\tau_R`} je každá otevřená množina zároveň uzavřená, takže uzavřené množiny jsou zase sjednocení tříd. Průnik uzavřených nadmnožin ${m`${X.n}`} = nejmenší sjednocení tříd, které ${m`${X.n}`} pokryje = horní aproximace. Vnitřek obdobně: největší sjednocení tříd uvnitř ${m`${X.n}`}.</p>`));
+    rows.push([tx(X.n + ' = ' + S(X.s)), tx(S(lo)), tx(S(up)), tx(S(bn))]);
+  });
+  const big = cls.find(c => c.length > 1);
+  steps.push(st('Souvislost', k === 1
+    ? `<p>Jediná třída ⇒ ${m`\tau_R = \{\emptyset, U\}`} (indiskrétní) ⇒ <b>souvislý</b>.</p>`
+    : `<p>Třída ${m`${S(cls[0])}`} je otevřená a její doplněk ${m`${S(srt(cls.slice(1).flat()))}`} taky ⇒ je obojetná ⇒ <b>nesouvislý</b> (Pawlakův prostor s aspoň dvěma třídami nikdy není souvislý).</p>`));
+  steps.push(st('T0, T1, T2 a metrizovatelnost', big
+    ? `<p>Prvky ${m`${big[0]}`} a ${m`${big[1]}`} leží ve stejné třídě, takže každá otevřená množina obsahuje buď oba, nebo žádný. Nejdou rozlišit ⇒ <b>neplatí T0</b>, tím méně T1, T2. <b>Není metrizovatelný</b> (metrika by je rozlišila).</p><p class="dim">Je ale pseudometrizovatelný: ${m`d(x, y) = 0`} pro prvky stejné třídy, jinak 1.</p>`
+    : `<p>Všechny třídy jsou jednoprvkové ⇒ diskrétní topologie ⇒ platí <b>T0, T1 i T2</b> a prostor je <b>metrizovatelný</b> (diskrétní metrika).</p>`));
+  steps.push(st('Shrnutí (tabulka jako ve cvičení)', T(['množina', 'int = R̲', 'cl = R̄', '∂ = BN'], rows) + `<p class="dim">Spojení s cv3: vnitřek je dolní aproximace, uzávěr horní aproximace, hranice je hraniční oblast hrubé množiny.</p>`));
+  return { z, steps };
+}
+function randT3() {
+  const n = Rn.int(6, 8), U = range(n).map(i => i + 1), k = Rn.int(2, 4);
+  let cls;
+  do { const sh = Rn.shuffle(U), cuts = Rn.sample(range(n - 1).map(i => i + 1), k - 1).sort((a, b) => a - b); cls = []; let p = 0; [...cuts, n].forEach(c => { cls.push(srt(sh.slice(p, c))); p = c; }); } while (!cls.some(c => c.length > 1));
+  cls.sort((a, b) => a[0] - b[0]);
+  const sets = [];
+  while (sets.length < 2) { const s = srt(Rn.sample(U, Rn.int(2, n - 2))); if (!sets.some(x => x.s.join() === s.join())) sets.push({ n: 'AB'[sets.length], s }); }
+  return { U, cls, sets };
+}
+/* --- T4: oddělovací axiomy --- */
+const SEPB = {
+  indisc: { n: 'Indiskrétní prostor', z: m`X = \{1, 2\},\ \tau = \{\emptyset, X\}`, a: [0, 0, 0, 0], why: `Jediná neprázdná otevřená množina je X, takže body 1 a 2 nerozliší nic ⇒ ani T0, ani T1, T2. Metrizovatelný není: každý metrický prostor je T2.` },
+  sier: { n: 'Sierpińského prostor', z: m`X = \{0, 1\},\ \tau = \{\emptyset, \{1\}, X\}`, a: [1, 0, 0, 0], why: `T0 ano: ${m`\{1\}`} obsahuje 1 a ne 0. T1 ne: chybí otevřená množina s 0 bez 1 (jediná otevřená s 0 je X). Bez T1 není T2 ani metrizovatelný.` },
+  cofR: { n: 'Kofinitní topologie na ℝ', z: m`X = \mathbb{R},\ \tau = \{\emptyset\} \cup \{U : \mathbb{R} \setminus U \text{ je konečná}\}`, a: [1, 1, 0, 0], why: `T1 ano: pro ${m`x \neq y`} je ${m`\mathbb{R} \setminus \{y\}`} otevřená, obsahuje x a ne y. T2 ne: dvě neprázdné otevřené U, V mají konečné doplňky, takže i ${m`U \cap V`} má konečný doplněk a v nekonečném ℝ je neprázdná – disjunktní okolí neexistují. Bez T2 není metrizovatelný.` },
+  cofF: { n: 'Kofinitní topologie na konečné X', z: m`X = \{1, 2, 3\},\ \tau = \text{kofinitní}`, a: [1, 1, 1, 1], why: `Na konečné množině má <i>každá</i> podmnožina konečný doplněk, takže kofinitní topologie = diskrétní. Diskrétní splňuje vše a je metrizovatelná (${m`d(x,y) = 1`} pro ${m`x \neq y`}).` },
+  disc: { n: 'Diskrétní prostor', z: m`X \text{ libovolná},\ \tau = 2^X`, a: [1, 1, 1, 1], why: `Každá podmnožina je otevřená, ${m`\{x\}`} a ${m`\{y\}`} jsou disjunktní okolí. Metrizovatelný diskrétní metrikou.` },
+  std: { n: 'Reálná osa se standardní topologií', z: m`(\mathbb{R}, \tau_{std})`, a: [1, 1, 1, 1], why: `Je to topologie indukovaná metrikou ${m`d(x, y) = |x - y|`} ⇒ metrizovatelná ⇒ T2 (okolí ${m`B(x, r)`} a ${m`B(y, r)`} s ${m`r = |x - y|/2`} jsou disjunktní) ⇒ T1 ⇒ T0.` },
+  part: { n: 'Topologie význačného bodu', z: m`X = \{a, b, c\},\ \tau = \{\emptyset\} \cup \{U : a \in U\}`, a: [1, 0, 0, 0], why: `${m`U_a = \{a\}`}, ${m`U_b = \{a, b\}`}, ${m`U_c = \{a, c\}`} jsou různá ⇒ T0. Ale každá otevřená množina s b obsahuje i a ⇒ T1 neplatí, tedy ani T2 a metrizovatelnost.` },
+  sorg: { n: 'Sorgenfreyova přímka', z: m`\mathbb{R}\ \text{s bází}\ [a, b)`, a: [1, 1, 1, 0], why: `T2 ano (${m`[x, \tfrac{x+y}{2})`} a ${m`[y, y+1)`} pro x &lt; y). Metrizovatelná ale není – známý protipříklad, že T2 na metrizovatelnost nestačí.` }
+};
+const SEPH = '<p class="dim">Řetěz: metrizovatelný ⇒ T2 ⇒ T1 ⇒ T0. Na „ne“ u slabšího axiomu automaticky padají i silnější.</p>';
+function solveT4(d) {
+  const L3 = ['1', '2', '3'];
+  const items = d.items.map(it => {
+    if (typeof it === 'string') return { ...SEPB[it] };
+    const I = topInfo(3, it.Tm);
+    return { n: 'Konečný prostor', z: m`X = \{1, 2, 3\},\ \tau = ${famx(L3, it.Tm)}`, a: [I.T0, I.T1, I.T1, I.T1].map(Number), why: sepSteps(L3, I) };
+  });
+  const z = `<p>Rozhodni o platnosti T0, T1, T2 a o metrizovatelnosti:</p>` + ol(items.map(it => `${it.n}: ${it.z}`));
+  const steps = items.map((it, i) => st(`${it.n}`, `<p>${it.z}</p>${it.why.startsWith('<') ? it.why : '<p>' + it.why + '</p>'}`));
+  steps.push(st('Shrnutí', T(['prostor', 'T0', 'T1', 'T2', 'metriz.'], items.map(it => [it.n, ...it.a.map(v => yn(v))])) + SEPH));
+  return { z, steps };
+}
+function randT4() {
+  const keys = Rn.sample(Object.keys(SEPB), 3);
+  return { items: [...keys, { Tm: randTop(3, 3, 6, false) }] };
+}
+/* --- T5: spojitost --- */
+const CONTB = {
+  idDS: { z: m`\mathrm{id} : (\mathbb{R}, \tau_{diskr}) \to (\mathbb{R}, \tau_{std})`, a: true, why: `V diskrétní topologii je otevřená <i>každá</i> podmnožina, takže vzor libovolné otevřené množiny je otevřený ⇒ <b>spojité</b>. (Z diskrétního prostoru je spojité každé zobrazení.)` },
+  idSD: { z: m`\mathrm{id} : (\mathbb{R}, \tau_{std}) \to (\mathbb{R}, \tau_{diskr})`, a: false, why: `Protipříklad: ${m`V = \{0\}`} je v diskrétní topologii otevřená, ale ${m`\mathrm{id}^{-1}(V) = \{0\}`} ve standardní topologii otevřená není (neobsahuje žádný interval kolem 0) ⇒ <b>nespojité</b>.` },
+  cnst: { z: m`f : (X, \tau_X) \to (Y, \tau_Y),\ f(x) = c\ \text{(konstantní)}`, a: true, why: `${m`f^{-1}(V)`} je X, když ${m`c \in V`}, jinak ∅. Obojí je otevřené ⇒ <b>spojité</b> vždy.` },
+  toInd: { z: m`f : (X, \tau_X) \to (Y, \{\emptyset, Y\})\ \text{libovolné}`, a: true, why: `Otevřené v Y jsou jen ∅ a Y, vzory ∅ a X jsou otevřené vždy ⇒ <b>spojité</b>.` },
+  stdSq: { z: m`f : (\mathbb{R}, \tau_{std}) \to (\mathbb{R}, \tau_{std}),\ f(x) = x^2`, a: true, why: `Spojitá funkce z analýzy: vzor otevřeného intervalu je otevřený (např. ${m`f^{-1}((1, 4)) = (-2, -1) \cup (1, 2)`}) ⇒ <b>spojité</b>.` },
+  sgn: { z: m`f : (\mathbb{R}, \tau_{std}) \to (\{0, 1\}, \tau_{diskr}),\ f(x) = [x \geq 0]`, a: false, why: `${m`f^{-1}(\{1\}) = [0, \infty)`} není otevřená ⇒ <b>nespojité</b> (skok v nule).` }
+};
+function solveT5(d) {
+  const parts = d.items.map(it => {
+    if (typeof it === 'string') { const B = CONTB[it]; return { z: B.z, steps: [st(`${B.z}`, `<p>${B.why}</p>`)] }; }
+    const X = it.X, Y = it.Y, TX = closeTop(X.length, it.TX.map(a => maskOf(X, a))), TY = closeTop(Y.length, it.TY.map(a => maskOf(Y, a)));
+    const fmap = X.map(x => it.f[x]);
+    const z = `${m`X = ${setx(X)},\ \tau_X = ${famx(X, TX)}`}, ${m`Y = ${setx(Y)},\ \tau_Y = ${famx(Y, TY)}`}, ${m`${X.map((x, i) => `f(${x}) = ${fmap[i]}`).join(',\\ ')}`}`;
+    const rows = TY.map(V => { const pre = X.filter((x, i) => V >> Y.indexOf(fmap[i]) & 1), pm = maskOf(X, pre); return [tx(V === (1 << Y.length) - 1 ? 'Y' : V ? SM(Y, V) : '\\emptyset'), tx(pm === (1 << X.length) - 1 ? 'X' : SM(X, pm)), TX.includes(pm) ? ok : no, TX.includes(pm)]; });
+    const good = rows.every(r => r[3]);
+    const bad = rows.find(r => !r[3]);
+    return { z, steps: [st(`Vzory otevřených množin`, `<p>f je spojité ⇔ vzor ${m`f^{-1}(V)`} každé otevřené ${m`V \in \tau_Y`} je otevřený v ${m`\tau_X`}.</p>` + T(['V ∈ τ<sub>Y</sub>', 'f<sup>−1</sup>(V)', 'otevřená v τ<sub>X</sub>?'], rows.map(r => r.slice(0, 3))) +
+      `<p>${good ? '<b>Spojité</b> – všechny vzory jsou otevřené.' : `<b>Nespojité</b> – vzor ${bad[0]} je ${bad[1]}, a ta v ${m`\tau_X`} není.`}</p>`)] };
+  });
+  const z = `<p>Rozhodni o spojitosti zobrazení ${m`f : (X, \tau_X) \to (Y, \tau_Y)`}:</p>` + ol(parts.map(p => p.z));
+  const steps = parts.flatMap((p, i) => p.steps.map(s => st(`${'abcdefg'[i]}) ${s.t}`, s.h)));
+  return { z, steps };
+}
+function randT5() {
+  const X = ['1', '2', '3'], Y = Rn.chance(.5) ? ['a', 'b'] : ['a', 'b', 'c'];
+  const want = Rn.chance(.5);
+  let it;
+  for (let t = 0; t < 60; t++) {
+    const TX = randTop(3, 3, 6, false), TY = randTop(Y.length, 3, 5, false), f = {};
+    X.forEach(x => f[x] = Rn.pick(Y));
+    it = { X, Y, TX: TX.map(U => setOf(X, U)), TY: TY.map(U => setOf(Y, U)), f };
+    const fm = X.map(x => f[x]);
+    const good = TY.every(V => TX.includes(maskOf(X, X.filter((x, i) => V >> Y.indexOf(fm[i]) & 1))));
+    if (good === want && new Set(fm).size > 1) break;
+  }
+  return { items: [it, ...Rn.sample(Object.keys(CONTB), 2)] };
+}
+
+/* ===================== VYSOKÉ DIMENZE (cv6) ===================== */
+function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+function dfact(n) { let r = 1; for (let i = n; i > 1; i -= 2) r *= i; return r; }
+function ballV(D) { const k = Math.floor(D / 2); return D % 2 === 0 ? Math.PI ** k / fact(k) : 2 ** (k + 1) * Math.PI ** k / dfact(D); }
+function gammaX(D) {
+  const k = Math.floor(D / 2);
+  if (D % 2 === 0) return `\\Gamma(${k + 1}) = ${k}! = ${fact(k)}`;
+  return `\\Gamma\\left(\\tfrac{${D + 2}}{2}\\right) = \\tfrac{${dfact(D)}}{${2 ** (k + 1)}}\\sqrt{\\pi} \\approx ${nx(dfact(D) / 2 ** (k + 1) * Math.sqrt(Math.PI), 4)}`;
+}
+function ballVx(D) {
+  const k = Math.floor(D / 2), pk = k === 0 ? '' : k === 1 ? '\\pi' : `\\pi^{${k}}`;
+  if (D % 2 === 0) { const f = fact(k); return f === 1 ? (pk || '1') : `\\frac{${pk || 1}}{${f}}`; }
+  const num = 2 ** (k + 1) + pk, df = dfact(D);
+  return df === 1 ? num : `\\frac{${num}}{${df}}`;
+}
+function vbars(hl) {
+  const vals = range(20).map(i => ballV(i + 1)), mx = Math.max(...vals);
+  return `<div class="vb" aria-label="Objem jednotkové koule podle dimenze">${vals.map((v, i) => `<span>D = ${i + 1}</span><i class="${hl.includes(i + 1) ? 'on' : ''}" style="width:${(100 * v / mx).toFixed(1)}%"></i><b>${nt(v, 3)}</b>`).join('')}</div>`;
+}
+function solveH1(d) {
+  const z = `<p>Uvažuj D-dimenzionální kouli ${m`K_D(r) = \{x \in \mathbb{R}^D : \|x\|_2 \leq r\}`} a hyperkrychli ${m`C_D(r) = [-r, r]^D`}.</p>` + ol([
+    `Spočítej ${m`V(K_D(1))`} pro ${m`D \in \{${d.Ds.join(', ')}\}`} ze vzorce ${m`V(K_D(r)) = \frac{\pi^{D/2}}{\Gamma(D/2 + 1)}\, r^D`} a urči ${m`\lim_{D \to \infty} V(K_D(r))`}.`,
+    `Urči podíl objemu vnitřní koule ${m`K_D(1 - \varepsilon)`} a vnější slupky tloušťky ε pro ${d.sh.map(([D, e]) => m`D = ${D},\ \varepsilon = ${nx(e)}`).join('; ')}.`,
+    'Co se stane s podílem slupky pro pevné ε > 0 a D → ∞?', `Porovnej ${m`V(K_D(1))`} s objemem opsané krychle ${m`C_D(1)`} a formuluj závěry.`]);
+  const steps = [];
+  steps.push(st('Gama funkce', `<p>Stačí tři pravidla:</p>` + md`\Gamma(n) = (n-1)!, \qquad \Gamma\left(\tfrac{1}{2}\right) = \sqrt{\pi}, \qquad \Gamma(x + 1) = x\,\Gamma(x)` +
+    `<p>Pro sudé D vyjde ${m`\Gamma(D/2 + 1) = (D/2)!`} a ${m`V = \frac{\pi^{D/2}}{(D/2)!}`}. Pro liché D se dojde přes ${m`\Gamma(\tfrac12) = \sqrt\pi`}.</p>`));
+  steps.push(st('Objemy jednotkových koulí', T(['D', 'Γ(D/2 + 1)', 'V(K<sub>D</sub>(1))', '≈'], d.Ds.map(D => [D, tx(gammaX(D)), tx(ballVx(D)), tx(nx(ballV(D), 4))]))));
+  steps.push(st('Limita pro D → ∞', `<p>Gama funkce (faktoriál) roste rychleji než ${m`\pi^{D/2} r^D`} pro jakékoli pevné r, proto</p>` + md`\lim_{D \to \infty} V(K_D(r)) = 0` +
+    `<p>Objem roste do D = 5 (${m`V \approx 5{,}264`}), pak klesá k nule:</p>` + vbars(d.Ds)));
+  const shr = d.sh.map(([D, e]) => { const r = (1 - e) ** D; return [D, tx(nx(e)), tx(`(1 - ${nx(e)})^{${D}}` + eqx(r, 4)), tx('1 - ' + nx(r, 4) + eqx(1 - r, 4))]; });
+  steps.push(st('Vnitřní koule a slupka', `<p>Objem škáluje jako ${m`r^D`}, takže</p>` + md`\frac{V(K_D(1-\varepsilon))}{V(K_D(1))} = (1-\varepsilon)^D, \qquad \text{slupka} = 1 - (1-\varepsilon)^D` +
+    T(['D', 'ε', 'vnitřní koule', 'slupka'], shr)));
+  steps.push(st('D → ∞ při pevném ε', md`\lim_{D \to \infty} (1 - \varepsilon)^D = 0 \quad\Rightarrow\quad \text{slupka} \to 1` + `<p>Skoro všechen objem koule je v tenké vrstvě u povrchu (<b>objemová koncentrace</b>, shell phenomenon).</p>`));
+  steps.push(st('Koule vs. opsaná krychle', `<p>${m`V(C_D(1)) = 2^D`}. Podíl:</p>` + T(['D', 'V(K<sub>D</sub>(1)) / 2<sup>D</sup>'], d.Ds.map(D => [D, tx(sci(ballV(D) / 2 ** D, 3))]))
+    + `<p>Podíl jde k 0: skoro celý objem krychle je v <b>rozích</b>. Roh krychle je od středu ${m`\sqrt{D}`} daleko, střed stěny jen 1.</p>`));
+  steps.push(st('Závěry', ul(['Objem jednotkové koule jde k nule.', 'Hmota koule se soustředí u povrchu, hmota krychle v rozích.', 'Náhodné body jsou tedy skoro všechny „na okraji“ a navzájem podobně daleko – to je kořen prokletí dimenzionality.'])));
+  return { z, steps };
+}
+function randH1() {
+  const Ds = Rn.sample([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20], 3).sort((a, b) => a - b);
+  const D1 = Rn.pick([3, 5, 10]), D2 = Rn.pick([20, 50, 100]), e1 = Rn.pick([.1, .2, .05]), e2 = Rn.pick([.01, .02]);
+  return { Ds, sh: [[D1, e1], [D1, e2], [D2, e1], [D2, e2]] };
+}
+/* --- H2: normy --- */
+function solveH2(d) {
+  const x = d.x, D = x.length;
+  const n1 = sum(x.map(Math.abs)), s2 = sum(x.map(v => v * v)), n2v = Math.sqrt(s2), ni = Math.max(...x.map(Math.abs));
+  const vx = v => '(' + v.join(', ') + ')^T';
+  const sq = s => Number.isInteger(Math.sqrt(s)) ? String(Math.sqrt(s)) : `\\sqrt{${s}}`;
+  const z = `<p>Vektor ${m`x = ${vx(x)} \in \mathbb{R}^{${D}}`}.</p>` + ol([`Napiš vztah metriky a normy a spočítej ${m`d_2(0, x)`}, ${m`d_1(0, x)`} (a ${m`d_\infty(0, x)`}).`, 'Vysvětli geometrický rozdíl L1 a L2 normy.',
+    `Normalizuj x tak, aby ${m`\|x^{(1)}\|_1 = 1`}, ${m`\|x^{(2)}\|_2 = 1`}, ${m`\|x^{(\infty)}\|_\infty = 1`}.`, `Jak se změní normy pro ${m`${vx([...x, 0, 0, 0, 0, 0])}`}?`,
+    `Spočítej normy pro ${m`e_1 = (1, 0, \dots, 0)^T`} a ${m`y = (\tfrac{1}{\sqrt{D}}, \dots, \tfrac{1}{\sqrt{D}})^T`} v ${m`\mathbb{R}^D`} (třeba D = ${d.D}).`]);
+  const steps = [];
+  steps.push(st('Metrika z normy', `<p>Dvě značky, každá měří něco jiného:</p>` +
+    T(['značka', 'říká se jí', 'co měří', 'co do ní dáš'], [[m`\|x\|`, '<b>norma</b>', 'délku jedné šipky (vektoru)', 'jeden vektor'], [m`d(x, y)`, '<b>metrika</b>', 'vzdálenost dvou bodů', 'dva body']], 'kv') +
+    `<p>Jak spolu souvisí: vzdálenost dvou bodů je délka šipky mezi nimi.</p>` + md`d(x, y) = \|x - y\|` +
+    `<p>Písmenko říká, <b>co</b> měříš. <b>Jakým způsobem</b>, to říká až index dole:</p>` +
+    T(['index', 'název', 'jak změříš délku šipky', 'norma', 'metrika'], [
+      [m`1`, 'součtová (manhattanská)', 'sečti absolutní hodnoty složek', m`\|x\|_1 = \sum_i |x_i|`, m`d_1(x, y) = \|x - y\|_1`],
+      [m`2`, 'eukleidovská', 'složky umocni na druhou, sečti, odmocni', m`\|x\|_2 = \sqrt{\sum_i x_i^2}`, m`d_2(x, y) = \|x - y\|_2`],
+      [m`\infty`, 'maximová', 'vezmi největší absolutní hodnotu složky', m`\|x\|_\infty = \max_i |x_i|`, m`d_\infty(x, y) = \|x - y\|_\infty`]], 'kv') +
+    `<p class="dim">První dva řádky jde zapsat jedním vzorcem ${m`\|x\|_p = \big(\sum_i |x_i|^p\big)^{1/p}`}: dosadíš ${m`p = 1`} nebo ${m`p = 2`}. Třetí řádek z něj vyjde pro ${m`p \to \infty`}.</p>` +
+    `<p><b>Teď zadání.</b> První bod je počátek ${m`0`}, takže šipka mezi body je ${m`x - 0 = x`}. Stačí tedy třemi způsoby změřit délku vektoru x:</p>` +
+    `<p>Součtová: sečti složky.</p>` + md`d_1(0, x) = \|x\|_1 = ${x.map(Math.abs).join(' + ')} = ${n1}` +
+    `<p>Eukleidovská: každou složku na druhou, sečti, odmocni.</p>` + md`d_2(0, x) = \|x\|_2 = \sqrt{${x.map(v => v * v).join(' + ')}} = ${sq(s2)}${Number.isInteger(n2v) ? '' : ' \\approx ' + nx(n2v, 4)}` +
+    `<p>Maximová: vezmi největší složku.</p>` + md`d_\infty(0, x) = \|x\|_\infty = \max(${x.map(Math.abs).join(', ')}) = ${ni}` +
+    `<p class="dim">Kontrola: ${m`\|x\|_\infty \leq \|x\|_2 \leq \|x\|_1`}.</p>`));
+  steps.push(st('Geometrie L1 a L2', ul([`Jednotková „koule“ L2 je kulatá (kružnice), L1 je kosočtverec (diamant s vrcholy na osách), L∞ je čtverec.`,
+    'L2 umocňuje složky na druhou ⇒ velké složky penalizuje hodně, malé skoro vůbec.', 'L1 penalizuje lineárně ⇒ vyplatí se mít složky přesně 0 (proto L1 vede k řídkým řešením, LASSO).'])));
+  steps.push(st('Normalizace', md`x^{(1)} = \frac{x}{\|x\|_1} = \frac{1}{${n1}}${vx(x)}` + md`x^{(2)} = \frac{x}{\|x\|_2} = \frac{1}{${sq(s2)}}${vx(x)} \approx ${vx(x.map(v => nx(v / n2v, 3)))}` + md`x^{(\infty)} = \frac{x}{\|x\|_\infty} = \frac{1}{${ni}}${vx(x)}` + `<p class="dim">Každý vektor vydělíš jeho vlastní normou. Směr zůstane, změní se jen délka.</p>`));
+  steps.push(st('Doplněné nuly', `<p>Nuly nepřispívají k součtu ani k maximu ⇒ všechny tři normy zůstanou <b>stejné</b> (${m`${n1}`}, ${m`${sq(s2)}`}, ${m`${ni}`}). Přidání nulových dimenzí vzdálenosti nemění.</p>`));
+  const D2 = d.D;
+  steps.push(st(`Vektory ${m`e_1`} a ${m`y`}`, T(['', '‖·‖<sub>1</sub>', '‖·‖<sub>2</sub>', '‖·‖<sub>∞</sub>'], [[tx('e_1'), '1', '1', '1'], [tx('y'), tx(`D \\cdot \\tfrac{1}{\\sqrt D} = \\sqrt{D}`), tx(`\\sqrt{D \\cdot \\tfrac1D} = 1`), tx('\\tfrac{1}{\\sqrt D}')]], 'rh') +
+    `<p>Pro D = ${D2}: ${m`\|y\|_1 = ${nx(Math.sqrt(D2), 3)}`}, ${m`\|y\|_\infty = ${nx(1 / Math.sqrt(D2), 3)}`}. Oba vektory mají L2 normu 1, ale L1 a L∞ se s D rozjíždějí – normy se ve vysoké dimenzi chovají hodně různě.</p>`));
+  return { z, steps };
+}
+function randH2() { let x; do { x = range(Rn.int(4, 6)).map(() => Rn.int(0, 4)); } while (x.filter(v => v).length < 3); return { x, D: Rn.pick([4, 9, 16, 25, 100]) }; }
+/* --- H3: koncentrace --- */
+const SPC = {
+  ball: { n: 'Centrovaná koule K<sub>D</sub>(0, 1), uniformní data', ex2: null, nr: D => D / (D + 1), nrx: () => `\\mathbb{E}\\|x\\| = \\tfrac{D}{D+1} \\to 1`, why: `${m`P(\|x\| \leq r) = r^D`}, takže skoro všechny body jsou těsně u povrchu.`, ds: () => Math.SQRT2, dsx: () => '\\to \\sqrt{2}', cos: '\\to 0' },
+  sph: { n: 'Jednotková sféra S<sup>D−1</sup>, uniformní směry', nr: () => 1, nrx: () => '\\|x\\| = 1', why: 'Body leží přímo na sféře.', ds: () => Math.SQRT2, dsx: () => '\\to \\sqrt{2}', cos: '\\to 0' },
+  cube: { n: 'Centrovaná krychle [−1, 1]<sup>D</sup>, X<sub>i</sub> ~ U(−1, 1)', nr: D => Math.sqrt(D / 3), nrx: () => `\\approx \\sqrt{D \\cdot \\mathbb{E}X_i^2} = \\sqrt{D/3}`, why: `${m`\mathbb{E}X_i^2 = \tfrac13`}, zákon velkých čísel: ${m`\|x\|^2 \approx D/3`}.`, ds: D => Math.sqrt(2 * D / 3), dsx: () => '\\approx \\sqrt{2D/3}', cos: '\\to 0' },
+  orth: { n: 'Krychle v 1. ortantu [0, 1]<sup>D</sup>, X<sub>i</sub> ~ U(0, 1)', nr: D => Math.sqrt(D / 3), nrx: () => `\\approx \\sqrt{D/3}`, why: `${m`\mathbb{E}X_i^2 = \tfrac13`} (stejně jako výše).`, ds: D => Math.sqrt(D / 6), dsx: () => '\\approx \\sqrt{D/6}', cos: '\\to \\tfrac{3}{4}' },
+  gauss: { n: 'Gaussovský prostor ℝ<sup>D</sup>, X<sub>i</sub> ~ N(0, 1)', nr: D => Math.sqrt(D), nrx: () => `\\approx \\sqrt{D}`, why: `${m`\mathbb{E}X_i^2 = 1`}, takže ${m`\|x\|^2 \approx D`}. Body leží v tenké slupce poloměru ${m`\sqrt D`}, ne u středu, i když hustota je největší ve středu.`, ds: D => Math.sqrt(2 * D), dsx: () => '\\approx \\sqrt{2D}', cos: '\\to 0' }
+};
+const H3TAB = T(['prostor', '‖x‖<sub>2</sub>', 'd<sub>max</sub>/d<sub>min</sub>', 'kosinus', 'vzdálenost bodů'], Object.values(SPC).map(s => [s.n, tx(s.nrx()), tx('\\to 1'), tx(s.cos), tx(s.dsx())]));
+function solveH3(d) {
+  if (d.pre) return {
+    z: `<p>Pro D → ∞ a pevný počet N ≥ 2 nezávislých bodů doplň tabulku: vzdálenost od počátku, poměr ${m`d_{max}/d_{min}`}, kosinová podobnost nezávislých vektorů. Pak vysvětli (a) rozdíl ${m`\|x\|_2`} v kouli a v Gaussově prostoru, (b) proč se kosinus v ${m`[0,1]^D`} liší.</p>`,
+    steps: [st('Klíčový trik: zákon velkých čísel', md`\|x\|_2^2 = \sum_{i=1}^D X_i^2 \approx D \cdot \mathbb{E}X_i^2, \qquad \|x - y\|^2 \approx D \cdot \mathbb{E}(X_i - Y_i)^2` + `<p>Součet D nezávislých členů roste jako D, ale jeho kolísání jen jako ${m`\sqrt D`}. Relativně se tedy všechny normy i vzdálenosti „slijí“ ⇒ ${m`d_{max}/d_{min} \to 1`}.</p>`),
+      st('Tabulka', H3TAB),
+      st('a) Koule vs. Gauss', `<p>V ohraničené kouli je ${m`\|x\| \leq 1`} a objem se koncentruje u povrchu ⇒ ${m`\|x\| \to 1`}. Gaussův prostor je neohraničený, ${m`\|x\| \approx \sqrt D \to \infty`}; relativní rozptyl normy ale stejně jde k nule (body jsou v tenké slupce poloměru ${m`\sqrt D`}).</p>`),
+      st('b) Proč 3/4 v 1. ortantu', md`\cos(u, v) = \frac{u \cdot v}{\|u\|\|v\|} \approx \frac{D\, \mathbb{E}[XY]}{D\, \mathbb{E}[X^2]} = \frac{\mathbb{E}X \cdot \mathbb{E}Y}{\mathbb{E}X^2} = \frac{1/4}{1/3} = \frac34` + `<p>V centrovaných prostorech je ${m`\mathbb{E}X = 0`}, čitatel jde k 0 ⇒ nezávislé vektory jsou skoro kolmé. V ${m`[0,1]^D`} jsou všechny složky kladné, vektory míří „stejným směrem“ do rohu.</p>`)]
+  };
+  const S = SPC[d.sp], D = d.D;
+  const z = `<p>Prostor: <b>${S.n}</b>, dimenze ${m`D = ${D}`}. Odhadni typickou vzdálenost bodu od počátku ${m`\|x\|_2`}, typickou vzdálenost dvou nezávislých bodů, co se děje s ${m`d_{max}/d_{min}`} pro D → ∞ a k čemu jde kosinová podobnost dvou nezávislých vektorů.</p>`;
+  const steps = [
+    st('Vzdálenost od počátku', md`\|x\|_2 \; ${S.nrx()}` + `<p>${S.why} Pro D = ${D}: ${m`\|x\| \approx ${nx(S.nr(D), 3)}`}.</p>`),
+    st('Vzdálenost dvou bodů', md`\|x - y\| \; ${S.dsx()}` + `<p>Pro D = ${D}: ${m`\approx ${nx(S.ds(D), 3)}`}. ${d.sp === 'orth' ? m`\mathbb{E}(X - Y)^2 = 2\,\mathrm{Var}X = 2 \cdot \tfrac{1}{12} = \tfrac16` : d.sp === 'cube' ? m`\mathbb{E}(X - Y)^2 = 2\,\mathrm{Var}X = \tfrac23` : d.sp === 'gauss' ? m`\mathbb{E}(X - Y)^2 = 2` : m`\|x - y\|^2 = \|x\|^2 + \|y\|^2 - 2\,x \cdot y \approx 1 + 1 - 0`}</p>`),
+    st('Poměr d<sub>max</sub> / d<sub>min</sub>', `<p>Všechny vzdálenosti se koncentrují kolem stejné hodnoty (kolísání roste pomaleji než průměr) ⇒ ${m`d_{max}/d_{min} \to 1`}. Nejbližší a nejvzdálenější soused jsou skoro stejně daleko.</p>`),
+    st('Kosinová podobnost', md`\cos(u, v) \; ${S.cos}` + `<p>${d.sp === 'orth' ? 'Složky jsou kladné, ' + m`\tfrac{\mathbb{E}[XY]}{\mathbb{E}[X^2]} = \tfrac{1/4}{1/3}` + '.' : 'Prostor je centrovaný, ' + m`\mathbb{E}[XY] = 0` + ', nezávislé vektory jsou ve vysoké dimenzi skoro kolmé.'}</p>`)];
+  return { z, steps };
+}
+function randH3() { return { sp: Rn.pick(Object.keys(SPC)), D: Rn.pick([10, 50, 100, 1000]) }; }
+/* --- H4: řídkost --- */
+function solveH4(d) {
+  const { D, mm, N } = d, cells = mm ** D, occ = N / cells;
+  const Dlo = 2, clo = mm ** Dlo;
+  const z = `<p>Prostor dimenze ${m`D = ${D}`}, každou osu rozdělíme na ${m`m = ${mm}`} dílků. Kolik krychliček vznikne? Jaká je průměrná zaplněnost jedné krychličky pro ${m`N = ${sci(N, 0)}`} bodů a co to říká o datech?</p>`;
+  return { z, steps: [
+    st('Počet krychliček', md`m^D = ${mm}^{${D}} ${cells < 1e6 ? '= ' + cells : '\\approx ' + sci(cells)}`),
+    st('Průměrná zaplněnost', md`\frac{N}{m^D} = \frac{${sci(N, 0)}}{${sci(cells)}} \approx ${sci(occ, 2)}` + `<p>${occ < 1 ? `Skoro všechny krychličky jsou prázdné: obsazených je nejvýš ${m`N`}, tedy aspoň ${m`${nx(Math.max(0, 1 - occ) * 100, 4)}\,\%`} je prázdných.` : 'Na krychličku vychází v průměru aspoň jeden bod.'}</p>`),
+    st('Kolik dat by bylo potřeba', `<p>Na průměrně 1 bod v krychličce by bylo potřeba ${m`N = m^D \approx ${sci(cells)}`} bodů. Počet potřebných dat roste <b>exponenciálně</b> s dimenzí.</p><p class="dim">Pro srovnání v D = 2: ${m`${mm}^2 = ${clo}`} buněk, ${m`${nx(N / clo, 2)}`} bodů na buňku.</p>`),
+    st('Řídkost (sparsity)', `<p>Data ve vysoké dimenzi jsou extrémně řídká: většina prostoru je prázdná, histogramy a metody založené na hustotě (počítání bodů v okolí) přestávají fungovat. Řešení: redukce dimenze nebo metody, které na hustotě nestojí.</p>`)] };
+}
+function randH4() { return { D: Rn.pick([6, 8, 10, 15, 20, 30]), mm: Rn.pick([2, 3, 4, 5, 10]), N: Rn.pick([1000, 10000, 100000, 1000000]) }; }
+
+/* ===================== REDUKCE DIMENZE (cv7) ===================== */
+function genCentered(N, p) {
+  for (let t = 0; t < 200; t++) {
+    const cols = range(p).map(() => { const c = range(N - 1).map(() => Rn.int(-3, 3)); c.push(-sum(c)); return c; });
+    if (cols.every(c => Math.abs(c[N - 1]) <= 4 && c.some(v => v))) return tr(cols);
+  }
+  return [[-2, -1], [0, 2], [2, -1]];
+}
+const fx = v => nx(v, 3);
+function eig2(a, b, c) {
+  const t = a + c, dt = a * c - b * b, r = Math.sqrt(Math.max(0, ((a - c) / 2) ** 2 + b * b));
+  const l1 = t / 2 + r, l2 = t / 2 - r;
+  const vec = l => { if (Math.abs(b) < 1e-12) return (Math.abs(l - a) < 1e-12) ? [1, 0] : [0, 1]; let v = [b, l - a]; const n = Math.hypot(...v); v = v.map(x => x / n); if (v[0] < 0 || (v[0] === 0 && v[1] < 0)) v = v.map(x => -x); return v; };
+  return { t, dt, l1, l2, v1: vec(l1), v2: vec(l2), same: r < 1e-12 };
+}
+/* --- R1: PCA --- */
+function solveR1(d) {
+  const X = d.X, N = X.length;
+  const mu = [0, 1].map(j => Q(sum(X.map(r => r[j])), N));
+  const Xc = X.map(r => r.map((v, j) => Q(v * mu[j].d - mu[j].n, mu[j].d)));
+  const Xn = Xc.map(r => r.map(qv));
+  const XtX = [[0, 0], [0, 0]].map((r, i) => r.map((_, j) => Xc.reduce((s, row) => qa(s, qm(row[i], row[j])), Q(0))));
+  const C = XtX.map(r => r.map(q => qm(q, Q(1, N - 1))));
+  const [a, b, c] = [qv(C[0][0]), qv(C[0][1]), qv(C[1][1])];
+  const E = eig2(a, b, c), Y = Xn.map(r => r[0] * E.v1[0] + r[1] * E.v1[1]), share = E.l1 / (E.l1 + E.l2);
+  const pq2 = q => (q.n < 0 || q.d !== 1) ? `\\left(${qx(q)}\\right)` : qx(q), par = v => v < 0 ? `(${fx(v)})` : fx(v);
+  const z = `<p>Datová matice ${m`X = ${pmat(X)}`} (${N} objekty, 2 příznaky).</p>` + ol(['Spočítej průměry sloupců a centrovanou matici ' + m`\tilde X` + '.', m`C = \tfrac{1}{N-1}\tilde X^T \tilde X` + '.', 'Vlastní čísla a vektory C, první hlavní komponenta.', 'Promítni data do 1D: ' + m`Y = \tilde X v_1` + '. Jaký podíl rozptylu zachováš?', 'Rozdíl centrování a standardizace; vliv standardizace na C a jednoznačnost PC1.']);
+  const steps = [];
+  steps.push(st('Průměry sloupců', `<p>Každý řádek je jeden objekt (bod), každý sloupec jedna vlastnost. V každém sloupci sečti čísla a vyděl počtem řádků (${N}).</p>` +
+    md`\bar x_1 = \frac{${X.map(r => r[0]).join(' + ')}}{${N}} = ${qx(mu[0])}, \qquad \bar x_2 = \frac{${X.map(r => r[1]).join(' + ')}}{${N}} = ${qx(mu[1])}` +
+    `<p class="dim">Průměr ${m`(${qx(mu[0])};\ ${qx(mu[1])})`} je „těžiště“ bodů.</p>`));
+  steps.push(st('Centrování', `<p>Od každého čísla odečti průměr <b>jeho sloupce</b>. Body se tím posunou tak, aby těžiště bylo v nule.</p>` +
+    T(['objekt', '1. sloupec − ' + tx(qx(mu[0])), '2. sloupec − ' + tx(qx(mu[1]))], X.map((r, i) => [i + 1, tx(`${r[0]} - ${qx(mu[0])} = ${qx(Xc[i][0])}`), tx(`${r[1]} - ${qx(mu[1])} = ${qx(Xc[i][1])}`)])) +
+    md`\tilde X = ${pmat(Xc, qx)}` + `<p class="dim">Kontrola: součet každého sloupce ${m`\tilde X`} musí být 0.</p>`));
+  steps.push(st('Součin ' + m`\tilde X^T \tilde X`, `<p>Vyjde tabulka 2 × 2. Nemusíš násobit matice, stačí tři součty ze sloupců ${m`\tilde X`}:</p>` + ul([
+    `<b>levý horní</b> = čísla 1. sloupce na druhou, sečíst: ${m`${Xc.map(r => pq2(r[0]) + '^2').join(' + ')} = ${qx(XtX[0][0])}`}`,
+    `<b>pravý dolní</b> = čísla 2. sloupce na druhou, sečíst: ${m`${Xc.map(r => pq2(r[1]) + '^2').join(' + ')} = ${qx(XtX[1][1])}`}`,
+    `<b>mimo diagonálu</b> (obě stejná) = v každém řádku 1. sloupec × 2. sloupec, sečíst: ${m`${Xc.map(r => pq2(r[0]) + ' \\cdot ' + pq2(r[1])).join(' + ')} = ${qx(XtX[0][1])}`}`]) +
+    md`\tilde X^T \tilde X = ${pmat(XtX, qx)}`));
+  steps.push(st('Kovarianční matice C', `<p>Všechno vyděl ${m`N - 1 = ${N} - 1 = ${N - 1}`}.</p>` + md`C = \frac{1}{${N - 1}} ${pmat(XtX, qx)} = ${pmat(C, qx)}` +
+    `<p class="dim">Co čísla znamenají: levý horní = rozházení bodů vodorovně, pravý dolní = svisle. Číslo mimo diagonálu říká, jestli spolu sloupce souvisí (kladné: rostou spolu, záporné: jeden roste a druhý klesá, nula: nesouvisí).</p>`));
+  if (Math.abs(b) < 1e-12) {
+    steps.push(st('Vlastní čísla', `<p>Na diagonále odečti ${m`\lambda`}, spočítej determinant (křížem krát křížem) a polož ho rovno 0:</p>` +
+      md`\begin{vmatrix} ${fx(a)} - \lambda & 0 \\ 0 & ${fx(c)} - \lambda \end{vmatrix} = (${fx(a)} - \lambda)(${fx(c)} - \lambda) - 0 \cdot 0 = 0` +
+      `<p>Součin je 0, když je 0 některá závorka: ${m`\lambda = ${fx(a)}`} nebo ${m`\lambda = ${fx(c)}`}. Větší označ ${m`\lambda_1`}:</p>` + md`\lambda_1 = ${fx(E.l1)}, \qquad \lambda_2 = ${fx(E.l2)}` +
+      `<p class="dim">Zkratka: když jsou mimo diagonálu nuly, vlastní čísla jsou rovnou čísla na diagonále.</p>`));
+    steps.push(st('Vlastní vektory', `<p>Dosaď ${m`\lambda_1 = ${fx(E.l1)}`} do matice z minulého kroku a hledej ${m`(x, y)`}, které dá po vynásobení nulu:</p>` +
+      md`\begin{pmatrix} ${fx(a - E.l1)} & 0 \\ 0 & ${fx(c - E.l1)} \end{pmatrix}` +
+      `<p>Kde je na diagonále 0, tam může být souřadnice jakákoli (zvol 1). Kde není, musí být souřadnice 0.</p>` +
+      md`v_1 = (${E.v1.join(', ')})^T, \qquad \text{stejně pro } \lambda_2: \; v_2 = (${E.v2.join(', ')})^T` +
+      `<p class="dim">Písmeno T jen říká, že vektor je správně sloupec. ${E.same ? '<b>Pozor:</b> obě vlastní čísla jsou stejná, směr PC1 není jednoznačný.' : ''}</p>`));
+  } else {
+    const D = E.t * E.t - 4 * E.dt, y1 = (E.l1 - a) / b, len = Math.hypot(1, y1);
+    steps.push(st('Vlastní čísla', `<p>Na diagonále odečti ${m`\lambda`}, spočítej determinant (křížem krát křížem) a polož ho rovno 0:</p>` +
+      md`\begin{vmatrix} ${fx(a)} - \lambda & ${fx(b)} \\ ${fx(b)} & ${fx(c)} - \lambda \end{vmatrix} = (${fx(a)} - \lambda)(${fx(c)} - \lambda) - ${par(b)} \cdot ${par(b)} = 0` +
+      `<p>Roznásob závorky:</p>` + md`\lambda^2 - ${fx(E.t)}\,\lambda + ${fx(a * c)} - ${fx(b * b)} = 0 \quad\Rightarrow\quad \lambda^2 - ${fx(E.t)}\,\lambda + ${fx(E.dt)} = 0` +
+      `<p>Kvadratická rovnice, vzorec ${m`\lambda = \frac{-q \pm \sqrt{q^2 - 4pr}}{2p}`}, kde ${m`p = 1`} (číslo před ${m`\lambda^2`}), ${m`q = -${fx(E.t)}`} (před ${m`\lambda`}) a ${m`r = ${fx(E.dt)}`} (samotné číslo):</p>` +
+      md`\lambda = \frac{${fx(E.t)} \pm \sqrt{${fx(E.t * E.t)} - 4 \cdot ${fx(E.dt)}}}{2} = \frac{${fx(E.t)} \pm ${fx(Math.sqrt(D))}}{2}` +
+      md`\lambda_1 ${eqx(E.l1, 3)}, \qquad \lambda_2 ${eqx(E.l2, 3)}` + `<p class="dim">Kontrola: ${m`\lambda_1 + \lambda_2 = ${fx(E.t)}`}, což je součet čísel na diagonále C.</p>`));
+    steps.push(st('Vlastní vektor k ' + m`\lambda_1`, `<p>Dosaď ${m`\lambda_1 = ${fx(E.l1)}`} do matice z minulého kroku (na obou místech diagonály stejné ${m`\lambda`}):</p>` +
+      md`\begin{pmatrix} ${fx(a)} - ${fx(E.l1)} & ${fx(b)} \\ ${fx(b)} & ${fx(c)} - ${fx(E.l1)} \end{pmatrix} = \begin{pmatrix} ${fx(a - E.l1)} & ${fx(b)} \\ ${fx(b)} & ${fx(c - E.l1)} \end{pmatrix}` +
+      `<p>Každý řádek je rovnice. Stačí první (druhá říká totéž):</p>` + md`${fx(a - E.l1)}\,x + ${par(b)}\,y = 0` +
+      `<p>Zvol ${m`x = 1`} (vektor je jen směr, délku si můžeš vybrat) a dopočítej y:</p>` + md`y = \frac{${fx(E.l1 - a)}}{${fx(b)}} ${eqx(y1, 3)} \quad\Rightarrow\quad (1;\ ${fx(y1)})` +
+      `<p>Nakonec vyděl délkou, aby vektor měřil přesně 1:</p>` + md`\text{délka} = \sqrt{1^2 + ${par(y1)}^2} ${eqx(len, 3)}, \qquad v_1 = \left(\tfrac{1}{${fx(len)}};\ \tfrac{${fx(y1)}}{${fx(len)}}\right) \approx (${E.v1.map(fx).join(';\\ ')})^T` +
+      `<p class="dim">Stejným postupem pro ${m`\lambda_2`} vyjde ${m`v_2 \approx (${E.v2.map(fx).join(';\\ ')})^T`}, kolmý na ${m`v_1`}. Písmeno T jen říká, že vektor je správně sloupec.</p>`));
+  }
+  steps.push(st('První hlavní komponenta', `<p>PC1 je vlastní vektor k <b>největšímu</b> vlastnímu číslu, tedy ${m`v_1`}. Je to směr, ve kterém jsou body nejvíc rozházené. Vlastní číslo ${m`\lambda_1 = ${fx(E.l1)}`} říká, jak moc.</p>`));
+  steps.push(st('Projekce do 1D', `<p>Každý řádek ${m`\tilde X`} vynásob s ${m`v_1`}: první číslo × první, druhé × druhé, sečíst. Z každého bodu zbyde jedno číslo (kde leží na čáře PC1).</p>` +
+    T(['objekt', 'výpočet', 'Y'], Xn.map((r, i) => [i + 1, tx(`${par(r[0])} \\cdot ${par(E.v1[0])} + ${par(r[1])} \\cdot ${par(E.v1[1])}`), tx(fx(Y[i]))])) + md`Y = \tilde X v_1 = ${pmat(Y.map(v => [v]), fx)}`));
+  steps.push(st('Podíl zachovaného rozptylu', `<p>Největší vlastní číslo děleno součtem všech:</p>` + md`\frac{\lambda_1}{\lambda_1 + \lambda_2} = \frac{${fx(E.l1)}}{${fx(E.l1)} + ${fx(E.l2)}} = \frac{${fx(E.l1)}}{${fx(E.l1 + E.l2)}} \approx ${nx(share * 100, 1)}\,\%` +
+    `<p class="dim">Slovy: po zmáčknutí ze 2 čísel na 1 zůstalo ${nt(share * 100, 1)} % rozházení dat, zbytek se ztratil.</p>`));
+  const r = b / Math.sqrt(a * c);
+  steps.push(st('Centrování vs. standardizace', ul(['<b>Centrování</b>: jen odečteš průměr. Měřítko sloupců zůstane, C je kovarianční matice.',
+    '<b>Standardizace</b>: navíc každý sloupec vydělíš jeho směrodatnou odchylkou (odmocnina z rozptylu). Oba sloupce pak mají rozptyl 1 a z C se stane korelační matice ' + m`\begin{pmatrix} 1 & r \\ r & 1 \end{pmatrix}` + '.',
+    `Tady ${m`r = \frac{c_{12}}{\sqrt{c_{11} \cdot c_{22}}} = \frac{${fx(b)}}{\sqrt{${fx(a)} \cdot ${fx(c)}}} ${eqx(r, 3)}`}.`,
+    `Vlastní čísla korelační matice jsou ${m`1 + |r|`} a ${m`1 - |r|`}, tedy ${m`${fx(1 + Math.abs(r))}`} a ${m`${fx(1 - Math.abs(r))}`}. ` + (Math.abs(r) < 1e-9 ? '<b>Obě jsou 1, žádný směr nevyhrává, PC1 není jednoznačná.</b>' : `PC1 je pak úhlopříčka ${m`\tfrac{1}{\sqrt2}(1;\ ${r > 0 ? '' : '-'}1)`}. Po standardizaci rozhoduje jen to, jak spolu sloupce souvisí, ne jejich měřítko.`)])));
+  return { z, steps };
+}
+function randR1() {
+  for (let t = 0; t < 50; t++) {
+    const N = Rn.pick([3, 3, 4]), Xc = genCentered(N, 2), mu = [Rn.int(1, 5), Rn.int(1, 5)];
+    const X = Xc.map(r => r.map((v, j) => v + mu[j]));
+    const a = sum(Xc.map(r => r[0] ** 2)), c = sum(Xc.map(r => r[1] ** 2));
+    if (a && c) return { X };
+  }
+  return { X: [[1, 1], [3, 4], [5, 1]] };
+}
+/* --- R2: náhodná projekce --- */
+function solveR2(d) {
+  const x = d.x, k = x.length, n2 = sum(x.map(v => v * v));
+  const real = range(2 ** k).map(mk => { const R = x.map((_, i) => mk >> (k - 1 - i) & 1 ? -1 : 1); return { R, y: sum(R.map((r, i) => r * x[i])) }; });
+  const Ey2 = sum(real.map(o => o.y * o.y)) / real.length;
+  const Rv = range(k).map(i => 'R_' + (i + 1)).join(' & ');
+  const z = `<p>Nechť ${m`x = ${pmat(x.map(v => [v]))}`} a ${m`R = \begin{pmatrix} ${Rv} \end{pmatrix}`}, kde ${m`R_i`} jsou nezávislé a nabývají ${m`\pm 1`} s pravděpodobností ½. Projekce ${m`y = Rx`}.</p>` + ol([m`\mathbb{E}[R_i],\ \mathbb{E}[R_i^2],\ \|x\|_2^2`, 'Všechny realizace y, jejich pravděpodobnosti a ' + m`\mathbb{E}[y^2]` + '.', 'Může jedna realizace zkreslit normu? Rozdíl oproti JL lemmatu?']);
+  const steps = [
+    st('Momenty', md`\mathbb{E}[R_i] = \tfrac12 \cdot 1 + \tfrac12 \cdot (-1) = 0, \qquad \mathbb{E}[R_i^2] = \tfrac12 \cdot 1 + \tfrac12 \cdot 1 = 1, \qquad \|x\|_2^2 = ${x.map(v => v < 0 ? `(${v})^2` : `${v}^2`).join(' + ')} = ${n2}`),
+    st('Realizace', T(['R', 'y = Rx', 'P', 'y²'], real.map(o => [tx('(' + o.R.join(', ') + ')'), tx(o.R.map((r, i) => (i ? (r < 0 ? ' - ' : ' + ') : (r < 0 ? '-' : '')) + Math.abs(x[i])).join('') + ' = ' + o.y), tx(`\\tfrac{1}{${2 ** k}}`), o.y * o.y])) +
+      md`\mathbb{E}[y^2] = \frac{${real.map(o => o.y * o.y).join(' + ')}}{${2 ** k}} = ${nx(Ey2)} = \|x\|_2^2` +
+      `<p>Obecně: ${m`\mathbb{E}[y^2] = \sum_i x_i^2 \mathbb{E}[R_i^2] + \sum_{i \neq j} x_i x_j \mathbb{E}[R_i]\mathbb{E}[R_j] = \|x\|^2`} (smíšené členy mají střední hodnotu 0).</p>`),
+    st('Diskuse', ul([`Jedna realizace může normu výrazně zkreslit: ${m`y^2`} vyjde od ${m`${Math.min(...real.map(o => o.y * o.y))}`} do ${m`${Math.max(...real.map(o => o.y * o.y))}`}, přitom ${m`\|x\|^2 = ${n2}`}.`,
+      'Zachování <b>ve střední hodnotě</b> říká jen, že v průměru přes realizace R norma sedí.', '<b>Johnson–Lindenstrauss</b> je silnější: při projekci do ' + m`k = O(\log N / \varepsilon^2)` + ' dimenzí (s normováním ' + m`\tfrac{1}{\sqrt k}` + ') jsou s vysokou pravděpodobností <i>všechny</i> vzdálenosti mezi N body zachovány s chybou ' + m`(1 \pm \varepsilon)` + '. Víc dimenzí = průměrování = menší rozptyl.']))];
+  return { z, steps };
+}
+function randR2() { const k = Rn.chance(.7) ? 2 : 3; let x; do { x = range(k).map(() => Rn.int(-5, 6)); } while (x.some(v => v === 0)); return { x }; }
+/* --- R3: NMF --- */
+function solveR3(d) {
+  const X = d.X, W = d.W.map(v => [v]), H = [d.H];
+  const WH = mul(W, H), err = sum(X.flatMap((r, i) => r.map((v, j) => (v - WH[i][j]) ** 2)));
+  const WtW = sum(d.W.map(v => v * v)), WtX = X[0].map((_, j) => sum(X.map((r, i) => d.W[i] * r[j])));
+  const Hs = WtX.map(v => Q(v, WtW)), Hn = Hs.map(qv);
+  const WH2 = mul(W, [Hn]), err2 = sum(X.flatMap((r, i) => r.map((v, j) => (v - WH2[i][j]) ** 2)));
+  const z = `<p>Nezáporná matice ${m`X = ${pmat(X)}`} a faktory ${m`W = ${pmat(W)}`}, ${m`H = ${pmat(H, fx)}`}.</p>` + ol([m`WH` + ' a ' + m`\|X - WH\|_F^2` + '.', 'Při pevném W urči ' + m`H^* = (W^TW)^{-1}W^TX` + ' (zde ' + m`W^TW` + ' je skalár).', 'Nová chyba. Proč je NMF lépe interpretovatelná než PCA?']);
+  const steps = [
+    st('Součin a chyba', md`WH = ${pmat(WH, fx)}, \qquad \|X - WH\|_F^2 = \sum_{i,j}(x_{ij} - (WH)_{ij})^2 = ${nx(err)}`),
+    st('Optimální H*', md`W^TW = ${d.W.map(v => v + '^2').join(' + ')} = ${WtW}, \qquad W^TX = ${pmat([WtX])}` + md`H^* = \frac{1}{${WtW}} W^TX = ${pmat([Hs], qx)}` + `<p class="dim">Kdyby nějaká složka vyšla záporná, v NMF ji useknu na 0 (${m`\max(0, \cdot)`}). Tady jsou X i W nezáporné, takže H* je nezáporné samo.</p>`),
+    st('Nová chyba', md`WH^* = ${pmat(WH2, fx)}, \qquad \|X - WH^*\|_F^2 ${eqx(err2, 3)}` + `<p>Chyba ${err2 < err - 1e-9 ? 'klesla' : 'se nezměnila'} z ${m`${nx(err)}`} na ${m`${nx(err2, 3)}`}${err2 < 1e-9 ? ' – rekonstrukce je přesná, X má hodnost 1' : ''}.</p>`),
+    st('Proč NMF', ul(['Všechny hodnoty jsou nezáporné ⇒ data se skládají jen <b>sčítáním</b> částí (žádné odečítání jako u PCA).', 'Sloupce W jsou „části“ nebo „témata“ (např. slova v tématu, části obličeje), řádky H říkají, kolik které části objekt obsahuje.', 'PCA komponenty mají kladné i záporné váhy a jsou ortogonální, což se špatně čte.']))];
+  return { z, steps };
+}
+function randR3() {
+  const mr = Rn.pick([2, 2, 3]), nc = Rn.pick([2, 2, 3]);
+  const W = range(mr).map(() => Rn.int(1, 3)), Ht = range(nc).map(() => Rn.int(1, 3));
+  const X = W.map(w => Ht.map(h => Math.max(0, w * h + Rn.pick([0, 0, -1, 1]))));
+  const H = range(nc).map(() => Rn.pick([.5, 1, 1.5, 2]));
+  return { X, W, H };
+}
+/* --- R4: Gramova matice --- */
+function solveR4(d) {
+  const Xc = d.Xc, N = Xc.length, G = mul(Xc, tr(Xc)), Ga = mul(tr(Xc), Xc);
+  const dd = (i, j) => G[i][i] + G[j][j] - 2 * G[i][j];
+  const sq = s => Number.isInteger(Math.sqrt(s)) ? String(Math.sqrt(s)) : `\\sqrt{${s}} \\approx ${nx(Math.sqrt(s), 3)}`;
+  const pairs = []; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) pairs.push([i, j]);
+  const da = Ga[0][0] + Ga[1][1] - 2 * Ga[0][1];
+  const z = `<p>Centrovaná matice ${m`\tilde X = ${pmat(Xc)}`}.</p>` + ol(['Gramova matice objektů ' + m`G_{obj} = \tilde X \tilde X^T` + '.', 'Z ní eukleidovské vzdálenosti všech dvojic objektů.', 'Gramova matice atributů ' + m`G_{atr} = \tilde X^T \tilde X` + ' a vzdálenost obou atributů.']);
+  const steps = [
+    st('Gramova matice objektů', `<p>Prvek ${m`g_{ij} = \tilde x_i \cdot \tilde x_j`} (skalární součin řádků).</p>` + md`G_{obj} = ${pmat(G)}`),
+    st('Vzdálenosti z G', md`d^2(x_i, x_j) = \|x_i - x_j\|^2 = g_{ii} + g_{jj} - 2g_{ij}` + T(['dvojice', 'g<sub>ii</sub> + g<sub>jj</sub> − 2g<sub>ij</sub>', 'd'], pairs.map(([i, j]) => [tx(`x_${i + 1}, x_${j + 1}`), tx(`${G[i][i]} + ${G[j][j]} - 2 \\cdot (${G[i][j]}) = ${dd(i, j)}`), tx(sq(dd(i, j)))])) +
+      `<p class="dim">Kontrola přímo: ${m`\|x_1 - x_2\|^2 = ${Xc[0].map((v, k) => `(${v - Xc[1][k]})^2`).join(' + ')} = ${dd(0, 1)}`}.</p>`),
+    st('Atributy', `<p>Atributy jsou sloupce, jejich skalární součiny dává ${m`\tilde X^T \tilde X`} (to je ${m`(N-1) \cdot C`} z PCA).</p>` + md`G_{atr} = ${pmat(Ga)}, \qquad d(a_1, a_2) = \sqrt{${Ga[0][0]} + ${Ga[1][1]} - 2 \cdot (${Ga[0][1]})} = ${sq(da)}`)];
+  return { z, steps };
+}
+function randR4() { return { Xc: genCentered(Rn.pick([3, 3, 4]), 2) }; }
+/* --- R5: klasické MDS --- */
+function solveR5(d) {
+  const Xc = d.Xc, N = Xc.length, G = mul(Xc, tr(Xc));
+  const D2 = G.map((r, i) => r.map((_, j) => G[i][i] + G[j][j] - 2 * G[i][j]));
+  const J = range(N).map(i => range(N).map(j => Q((i === j ? N : 0) - 1, N)));
+  const A = qmul(J, qI(D2)), C = qmul(A, J), B = C.map(r => r.map(q => qm(q, Q(-1, 2))));
+  const same = B.every((r, i) => r.every((q, j) => qeq(q, Q(G[i][j]))));
+  const z = `<p>Pro ${N} objekty s centrovanou maticí ${m`\tilde X = ${pmat(Xc)}`} je Gramova matice ${m`G_{obj} = ${pmat(G)}`}. Klasické MDS vychází jen ze vzdáleností.</p>` + ol(['Sestav matici čtverců vzdáleností ' + m`\Delta^{(2)}` + '.', m`J = I - \tfrac{1}{${N}}\mathbf{1}\mathbf{1}^T` + '.', m`A = J\Delta^{(2)},\ C = AJ` + '.', 'Čemu se rovná ' + m`-\tfrac12 C` + '?', 'Proč oboustranné centrování?']);
+  const steps = [
+    st('Matice čtverců vzdáleností', md`\Delta^{(2)}_{ij} = g_{ii} + g_{jj} - 2g_{ij} \quad\Rightarrow\quad \Delta^{(2)} = ${pmat(D2)}`),
+    st('Centrovací matice', md`J = I - \tfrac{1}{${N}}\mathbf{1}\mathbf{1}^T = ${pmat(J, qx)}`),
+    st(m`A = J\Delta^{(2)}`, `<p>Násobení J zleva odečte od každého sloupce jeho průměr.</p>` + md`A = ${pmat(A, qx)}`),
+    st(m`C = AJ`, `<p>Násobení J zprava odečte od každého řádku jeho průměr.</p>` + md`C = ${pmat(C, qx)}`),
+    st(m`-\tfrac12 C`, md`-\tfrac12 C = ${pmat(B, qx)} ${same ? '= G_{obj}' : ''}` + `<p>${same ? '<b>Vyšla přesně Gramova matice objektů.</b>' : 'Porovnej s G.'}</p>`),
+    st('Proč dvojí centrování', ul(['Ze vzdáleností nepoznáš, kde je počátek. Dvojí centrování ho postaví do těžiště dat.', md`-\tfrac12 J \Delta^{(2)} J = \tilde X \tilde X^T = G`, 'Z G pak spektrálním rozkladem ' + m`G = V \Lambda V^T` + ' dostaneš souřadnice ' + m`V \Lambda^{1/2}` + ' (vezmeš k největších vlastních čísel). Pro eukleidovské vzdálenosti dává klasické MDS stejný výsledek jako PCA.']))];
+  return { z, steps };
+}
+function randR5() { return { Xc: genCentered(3, 2) }; }
+/* --- R6: kNN graf a Isomap --- */
+function knnInfo(P) {
+  const n = P.length, D = P.map(a => P.map(b => Math.hypot(a[0] - b[0], a[1] - b[1])));
+  const D2 = P.map(a => P.map(b => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2));
+  const ord = range(n).map(i => range(n).filter(j => j !== i).sort((a, b) => D[i][a] - D[i][b]));
+  const nb = (i, k) => ord[i].slice(0, k);
+  const edges = k => { const E = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (nb(i, k).includes(j) || nb(j, k).includes(i)) E.push([i, j]); return E; };
+  const comps = E => { const p = range(n), f = x => p[x] === x ? x : (p[x] = f(p[x])); E.forEach(([a, b]) => p[f(a)] = f(b)); const g = {}; range(n).forEach(i => (g[f(i)] = g[f(i)] || []).push(i)); return Object.values(g); };
+  const dijk = (E, s, t) => { const dist = range(n).map(() => Infinity), prev = range(n).map(() => -1), done = new Set(); dist[s] = 0;
+    while (done.size < n) { let u = -1; range(n).forEach(i => { if (!done.has(i) && (u < 0 || dist[i] < dist[u])) u = i; }); if (dist[u] === Infinity) break; done.add(u);
+      E.forEach(([a, b]) => { [[a, b], [b, a]].forEach(([x, y]) => { if (x === u && dist[u] + D[x][y] < dist[y] - 1e-12) { dist[y] = dist[u] + D[x][y]; prev[y] = u; } }); }); }
+    const path = []; for (let v = t; v >= 0; v = prev[v]) path.unshift(v); return { len: dist[t], path, dist }; };
+  return { n, D, D2, ord, nb, edges, comps, dijk };
+}
+const sqd = s => Number.isInteger(Math.sqrt(s)) ? String(Math.sqrt(s)) : `\\sqrt{${s}}`;
+function knnSVG(P, E, path) {
+  const mx = Math.max(...P.map(p => p[0]), 1), my = Math.max(...P.map(p => p[1]), 1), s = 44, pad = 34;
+  const W = mx * s + 2 * pad, H = my * s + 2 * pad, X = x => pad + x * s, Y = y => H - pad - y * s;
+  let g = `<div class="svgw"><svg class="kg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Body a graf sousedů">`;
+  for (let i = 0; i <= mx; i++) g += `<line class="gr" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(my)}"/><text class="ax" x="${X(i)}" y="${Y(0) + 16}">${i}</text>`;
+  for (let j = 0; j <= my; j++) g += `<line class="gr" x1="${X(0)}" y1="${Y(j)}" x2="${X(mx)}" y2="${Y(j)}"/><text class="ax" x="${X(0) - 14}" y="${Y(j) + 1}">${j}</text>`;
+  const onPath = (a, b) => path && path.some((v, i) => i && ((path[i - 1] === a && v === b) || (path[i - 1] === b && v === a)));
+  (E || []).forEach(([a, b]) => g += `<line class="ke${onPath(a, b) ? ' p' : ''}" x1="${X(P[a][0])}" y1="${Y(P[a][1])}" x2="${X(P[b][0])}" y2="${Y(P[b][1])}"/>`);
+  P.forEach((p, i) => g += `<g class="kn"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="11"/><text x="${X(p[0])}" y="${Y(p[1]) + 1}">${i + 1}</text></g>`);
+  return g + '</svg></div>';
+}
+function solveR6(d) {
+  const P = d.P, K = knnInfo(P), n = P.length;
+  const ex = (E, k) => { const cs = K.comps(E); return T(['vrchol', `${k} nejbližší`], range(n).map(i => [tx('v_' + (i + 1)), tx(setx(K.nb(i, k).map(j => 'v_' + (j + 1))))])) +
+    `<p>Hrany: ${E.map(([a, b]) => m`v_${a + 1}v_${b + 1}`).join(', ')}.</p>` + knnSVG(P, E) +
+    `<p>${cs.length === 1 ? '<b>Graf je souvislý.</b>' : `<b>Graf není souvislý</b>, komponenty: ${cs.map(c => m`${setx(c.map(i => 'v_' + (i + 1)))}`).join(', ')}.`}</p>`; };
+  const E1 = K.edges(1), E2 = K.edges(2), sp = K.dijk(E2, 0, n - 1), eu = K.D[0][n - 1];
+  const z = `<p>Body v rovině: ${P.map((p, i) => m`x_${i + 1} = (${p.join(', ')})`).join(', ')}. Neorientovaný kNN graf: hrana mezi dvěma body, když aspoň jeden patří mezi k nejbližších sousedů druhého.</p>` +
+    ol(['Zakresli body a sestav matici vzdáleností ' + m`\Delta` + '.', 'Sousedé pro k = 1, graf. Je souvislý?', 'Totéž pro k = 2.', 'Pro k = 2 s vahami = vzdálenostmi urči nejkratší cestu ' + m`v_1 \to v_${n}` + '.', 'Porovnej s přímou vzdáleností ' + m`x_1, x_${n}` + '.', 'Proč je příliš malé nebo velké k problém pro Isomap?']);
+  const steps = [
+    st('Body a matice vzdáleností', knnSVG(P, []) + `<p>Prvky jsou ${m`\sqrt{\Delta x^2 + \Delta y^2}`}, zaokrouhlené:</p>` + T(['', ...range(n).map(j => 'v' + (j + 1))], range(n).map(i => ['v' + (i + 1), ...range(n).map(j => i === j ? '0' : tx(nx(K.D[i][j], 2)))]), 'rh')),
+    st('k = 1', ex(E1, 1)),
+    st('k = 2', ex(E2, 2) + `<p class="dim">Větší k přidá hrany, graf se propojí.</p>`),
+    st('Nejkratší cesta (Dijkstra)', sp.len === Infinity ? '<p>Mezi ' + m`v_1` + ' a ' + m`v_${n}` + ' cesta nevede.</p>' :
+      `<p>Váhy = délky hran. Nejkratší cesta:</p>` + md`${sp.path.map(i => 'v_' + (i + 1)).join(' \\to ')}: \quad ${sp.path.slice(1).map((v, i) => sqd(K.D2[sp.path[i]][v])).join(' + ')} \approx ${nx(sp.len, 2)}` + knnSVG(P, E2, sp.path)),
+    st('Geodetická vs. přímá vzdálenost', sp.len === Infinity ? '<p>Graf je nesouvislý, geodetická vzdálenost je ∞.</p>' : md`d_{graf} \approx ${nx(sp.len, 2)} \quad\text{vs.}\quad d(x_1, x_${n}) = ${sqd(K.D2[0][n - 1])} \approx ${nx(eu, 2)}` + `<p>Cesta po grafu je ${m`\approx ${nx(sp.len / eu, 2)}\times`} delší než přímka. Isomap právě tuhle vzdálenost „po varietě“ používá místo přímé.</p>`),
+    st('Volba k v Isomapu', ul(['<b>Malé k</b>: graf se rozpadne na komponenty (jako tady pro k = 1) ⇒ geodetické vzdálenosti mezi komponentami jsou ∞, vnoření nejde spočítat.', '<b>Velké k</b>: vzniknou „zkratky“ přes prázdný prostor mezi vzdálenými částmi variety (u Swiss Rollu skok mezi vrstvami) ⇒ geodetické vzdálenosti se zkrátí na eukleidovské a Isomap se zvrhne na MDS.']))];
+  return { z, steps };
+}
+function randR6() {
+  for (let t = 0; t < 500; t++) {
+    const pts = []; while (pts.length < 5) { const p = [Rn.int(0, 7), Rn.int(0, 6)]; if (!pts.some(q => q[0] === p[0] && q[1] === p[1])) pts.push(p); }
+    pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const K = knnInfo(pts);
+    const ties = range(5).some(i => { const o = K.ord[i]; return Math.abs(K.D[i][o[0]] - K.D[i][o[1]]) < 1e-9 || Math.abs(K.D[i][o[1]] - K.D[i][o[2]]) < 1e-9; });
+    if (ties) continue;
+    if (K.comps(K.edges(1)).length < 2 || K.comps(K.edges(2)).length !== 1) continue;
+    const sp = K.dijk(K.edges(2), 0, 4); if (sp.path.length < 3) continue;
+    return { P: pts };
+  }
+  return { P: [[0, 0], [0, 2], [3, 4], [6, 4], [6, 5]] };
+}
+/* --- R7: t-SNE a UMAP --- */
+function solveR7(d) {
+  const [a, b] = d.x2, dd = Math.hypot(a, b), w = Math.exp(-Math.max(0, dd - d.rho) / d.sig);
+  const S = sum(d.s), ps = d.s.map(v => v / S), pij = (d.pji + d.pij) / (2 * d.N), wu = d.w[0] + d.w[1] - d.w[0] * d.w[1];
+  const z = `<p>t-SNE a UMAP pracují s podobnostmi (větší = silnější vztah).</p>` + ol([
+    `UMAP: ${m`x_1 = (0, 0),\ x_2 = (${a}, ${b})`}, ${m`w_{1 \to 2} = \exp\left(-\tfrac{\max\{0,\ d_{12} - \rho_1\}}{\sigma_1}\right)`} pro ${m`\rho_1 = ${nx(d.rho)},\ \sigma_1 = ${nx(d.sig)}`}.`,
+    `t-SNE: nenormalizované podobnosti ${m`s_{i1} = ${nx(d.s[0])},\ s_{i2} = ${nx(d.s[1])},\ s_{i3} = ${nx(d.s[2])}`}. Spočítej ${m`p_{j|i} = s_{ij} / \sum_{\ell} s_{i\ell}`} a jejich součet.`,
+    `t-SNE symetrizace: ${m`p_{j|i} = ${nx(d.pji)},\ p_{i|j} = ${nx(d.pij)},\ N = ${d.N}`}, ${m`p_{ij} = \tfrac{p_{j|i} + p_{i|j}}{2N}`}.`,
+    `UMAP symetrizace: ${m`w_{i \to j} = ${nx(d.w[0])},\ w_{j \to i} = ${nx(d.w[1])}`}, ${m`w_{ij} = w_{i\to j} + w_{j \to i} - w_{i \to j}w_{j \to i}`}.`, 'Proč čísla z t-SNE a UMAP nejde přímo porovnávat?']);
+  const steps = [
+    st('UMAP podobnost', md`d_{12} = \sqrt{${a}^2 + ${b}^2} ${eqx(dd, 3)}, \qquad w_{1\to 2} = \exp\left(-\frac{${nx(dd, 3)} - ${nx(d.rho)}}{${nx(d.sig)}}\right) \approx ${nx(w, 4)}` + `<p>${m`\rho_1`} je vzdálenost k nejbližšímu sousedovi – kdo je blíž, má podobnost 1. Při větší vzdálenosti podobnost klesá exponenciálně k 0.</p>`),
+    st('t-SNE podmíněné pravděpodobnosti', md`\sum_\ell s_{i\ell} = ${nx(S)}, \quad ${ps.map((p, j) => `p_{${j + 1}|i} = \\tfrac{${nx(d.s[j])}}{${nx(S)}} ${eqx(p, 4)}`).join(',\\quad ')}` + `<p>Součet = 1 (je to rozdělení pravděpodobnosti sousedů bodu i).</p>`),
+    st('t-SNE symetrizace', md`p_{ij} = \frac{${nx(d.pji)} + ${nx(d.pij)}}{2 \cdot ${d.N}} ${eqx(pij, 4)}` + `<p class="dim">Dělení 2N zajistí, že součet všech ${m`p_{ij}`} přes celou matici je 1.</p>`),
+    st('UMAP symetrizace', md`w_{ij} = ${nx(d.w[0])} + ${nx(d.w[1])} - ${nx(d.w[0])} \cdot ${nx(d.w[1])} ${eqx(wu, 4)}` + `<p>To je fuzzy sjednocení (pravděpodobnostní součet): hrana existuje, když existuje aspoň jedním směrem.</p>`),
+    st('Porovnání', ul(['t-SNE: ' + m`p_{ij}` + ' jsou pravděpodobnosti, normované tak, že součet <i>přes celou matici</i> je 1 ⇒ hodnoty jsou malé a závisí na N.', 'UMAP: ' + m`w_{ij} \in [0, 1]` + ' jsou váhy hran fuzzy grafu, nenormují se globálně.', 'Mají jinou normalizaci i význam, proto je čísla přímo neporovnávej, jen pořadí (kdo je komu bližší).', 't-SNE minimalizuje KL divergenci ' + m`KL(P\|Q)` + ', UMAP křížovou entropii fuzzy množin (cv8).']))];
+  return { z, steps };
+}
+function randR7() {
+  const tri = Rn.pick([[3, 4], [6, 8], [5, 12], [1, 2], [2, 3], [4, 4]]);
+  const s = Rn.sample([.1, .2, .3, .4, .5, .6, .7, .8], 3);
+  const pji = Rn.pick([.3, .4, .5, .6, .7]), pij = Rn.pick([.1, .2, .3, .4]);
+  return { x2: tri, rho: Rn.pick([.5, 1, 1.5, 2]), sig: Rn.pick([1, 2, 3]), s, pji, pij, N: Rn.pick([4, 5, 10]), w: [Rn.pick([.6, .7, .8, .9]), Rn.pick([.2, .3, .4, .5])] };
+}
+/* --- R8: volba metody --- */
+const METB = {
+  var: ['Chceme zachovat co největší celkový rozptyl dat.', 'PCA', 'PCA hledá ortogonální směry s maximálním rozptylem; podíl zachovaného rozptylu = ' + m`\sum_{i \leq k} \lambda_i / \sum \lambda_i` + '.'],
+  dis: ['Máme jen matici vzájemných nepodobností (vzdáleností), žádné souřadnice.', 'Klasické MDS', 'MDS dvojím centrováním převede ' + m`\Delta^{(2)}` + ' na Gramovu matici a z ní spočítá souřadnice.'],
+  man: ['Data leží na zakřivené varietě (Swiss Roll) a zajímají nás vzdálenosti podél ní.', 'Isomap', 'kNN graf + nejkratší cesty = geodetické vzdálenosti, pak MDS.'],
+  loc: ['Chceme vizualizovat a věrně zachovat lokální sousednosti bodů.', 't-SNE nebo UMAP', 'Pracují s pravděpodobnostmi sousedství; globální vzdálenosti nezachovávají (velikosti a vzdálenosti shluků v obrázku nic neznamenají).'],
+  int: ['Chceme redukovat, ale zachovat původní názvy a přímou interpretovatelnost příznaků.', 'Výběr příznaků (feature selection)', 'Vybereme podmnožinu původních atributů, např. podle MI s cílovou třídou (cv8). Extrakce (PCA, …) tvoří nové kombinace bez jména.'],
+  nn: ['Data jsou nezáporná (počty slov, pixely) a chceme je rozložit na sčítatelné části.', 'NMF', 'X ≈ WH s nezápornými faktory, části se jen sčítají – dobře se interpretují.'],
+  fast: ['Obrovská dimenze, potřebujeme rychlou redukci bez učení a se zárukou na vzdálenosti.', 'Náhodná projekce', 'Johnson–Lindenstrauss: ' + m`k = O(\log N / \varepsilon^2)` + ' dimenzí zachová všechny vzdálenosti s chybou ε.'],
+  lin: ['Data leží přibližně v lineárním podprostoru a chceme novým bodům snadno spočítat souřadnice.', 'PCA', 'Projekce nového bodu je jen ' + m`(x - \bar x)^T V_k` + '. t-SNE nové body neumí bez přepočtu.']
+};
+function solveR8(d) {
+  const it = d.keys.map(k => METB[k]);
+  return { z: '<p>Bez počítání vyber vhodnou metodu:</p>' + ol(it.map(x => x[0])), steps: it.map((x, i) => st(`${'abcdefgh'[i]}) ${x[1]}`, `<p>${x[2]}</p>`)) };
+}
+function randR8() { return { keys: Rn.sample(Object.keys(METB), 5) }; }
+
+/* ===================== TEORIE INFORMACE (cv8) ===================== */
+function Hp(ps) { return -sum(ps.filter(p => p > 1e-15).map(p => p * Math.log2(p))); }
+function Hterms(ps) { const t = ps.filter(p => p > 1e-15); if (!t.length) return '0'; return t.map((p, i) => (i ? ' - ' : '-') + nx(p) + '\\log_2\\, ' + nx(p)).join(''); }
+const NMIX = '\\mathrm{NMI}(A, Y) = \\frac{2\\,I(A;Y)}{H(A) + H(Y)}';
+const NMINOTE = '<p class="dim">Normalizací NMI je víc. Tady ' + tx('\\frac{2I}{H(A) + H(Y)}') + '; jiná častá je ' + tx('\\frac{I}{\\sqrt{H(A)H(Y)}}') + '. Ověř si v přednášce, kterou máte.</p>';
+/* c: řádky = hodnoty Y (0: Y = 1 spam, 1: Y = 0), sloupce = hodnoty atributu */
+function info(c) {
+  const N = sum(c.flat()), k = c[0].length;
+  const pY = c.map(r => sum(r) / N), colT = range(k).map(j => c[0][j] + c[1][j]), pA = colT.map(t => t / N);
+  const cond = range(k).map(j => colT[j] ? [c[0][j] / colT[j], c[1][j] / colT[j]] : [0, 0]);
+  const Hc = cond.map(Hp), HY = Hp(pY), HA = Hp(pA), HJ = Hp(c.flat().map(v => v / N));
+  const HYgA = sum(pA.map((p, j) => p * Hc[j])), I = HY - HYgA;
+  return { N, k, pY, pA, colT, cond, Hc, HY, HA, HJ, HYgA, I, HAgY: HJ - HY, nmi: HA + HY > 0 ? 2 * I / (HA + HY) : 0, nmiG: HA * HY > 0 ? I / Math.sqrt(HA * HY) : 0 };
+}
+function ctab(c, A, vals, rowL = ['Y = 1', 'Y = 0']) {
+  const N = sum(c.flat());
+  return T(['', ...vals.map(v => `${A} = ${v}`), 'celkem'], [...c.map((r, i) => [rowL[i], ...r, sum(r)]), ['celkem', ...range(c[0].length).map(j => c[0][j] + c[1][j]), N]], 'rh');
+}
+const H01 = (a, b) => `${a}, ${b}`;
+function genTab(Y1) {
+  const N = 100, Y0 = N - Y1;
+  const a = 5 * Rn.int(1, Y1 / 5 - 1), b = 5 * Rn.int(1, Y0 / 5 - 1);
+  return [[a, Y1 - a], [b, Y0 - b]];
+}
+/* --- I1 --- */
+function solveI1(d) {
+  const X = info(d.XY), Z = info(d.ZY), p1 = X.pY[0], p0 = X.pY[1], kk = d.k;
+  const z = `<p>Soubor ${X.N} e-mailů: Y = spam, X = odkaz, Z = příloha (1 = ano). Četnosti:</p><div class="two">${ctab(d.XY, 'X', [1, 0])}${ctab(d.ZY, 'Z', [1, 0])}</div>` +
+    ol(['Marginální pravděpodobnosti X, Y, Z.', 'Vlastní informace obou výsledků Y. Který nese víc informace?', m`H(Y),\ H(X),\ H(Z)` + '.', 'Maximální entropie binární veličiny? Jaká by byla H(Y), kdyby vše byl spam?', `Překódování ${m`Y' = ${kk}Y`}: ${m`H(Y')`}, ${m`\mathrm{Var}(Y)`}, ${m`\mathrm{Var}(Y')`}, rozdíl entropie a rozptylu.`]);
+  const steps = [
+    st('Marginální pravděpodobnosti', `<p>Součet řádku nebo sloupce děleno ${X.N}:</p>` + md`P(Y{=}1) = ${nx(p1)},\ P(Y{=}0) = ${nx(p0)}; \quad P(X{=}1) = ${nx(X.pA[0])},\ P(X{=}0) = ${nx(X.pA[1])}; \quad P(Z{=}1) = ${nx(Z.pA[0])},\ P(Z{=}0) = ${nx(Z.pA[1])}`),
+    st('Vlastní informace', md`I(y) = -\log_2 P(y): \qquad I(Y{=}1) = -\log_2 ${nx(p1)} ${eqx(-Math.log2(p1))}\ \text{b}, \qquad I(Y{=}0) = -\log_2 ${nx(p0)} ${eqx(-Math.log2(p0))}\ \text{b}` +
+      `<p>Víc informace nese ${p1 < p0 ? 'Y = 1 (spam)' : p1 > p0 ? 'Y = 0' : 'nic, oba výsledky stejně'} – vzácnější výsledek víc překvapí.</p>`),
+    st('Entropie', md`H(Y) = ${Hterms(X.pY)} \approx ${nx(X.HY)}\ \text{b}` + md`H(X) = ${Hterms(X.pA)} \approx ${nx(X.HA)}\ \text{b}` + md`H(Z) = ${Hterms(Z.pA)} \approx ${nx(Z.HA)}\ \text{b}` + `<p class="dim">Entropie = průměrná vlastní informace ${m`H = \sum_y P(y)\,I(y)`}.</p>`),
+    st('Maximum a minimum', `<p>Binární veličina má maximum ${m`H = 1`} bit při ${m`p = \tfrac12`} (Z ${Math.abs(Z.HA - 1) < 1e-9 ? 'ho tady dosahuje' : 'ho nedosahuje'}). Kdyby všechny zprávy byly spam: ${m`P(Y{=}1) = 1 \Rightarrow H(Y) = -1 \log_2 1 = 0`} – žádná nejistota.</p>`),
+    st('Entropie vs. rozptyl', md`H(Y') = H(Y) \approx ${nx(X.HY)}` + `<p>Entropie závisí jen na pravděpodobnostech, ne na hodnotách. Rozptyl na hodnotách závisí:</p>` +
+      md`\mathrm{Var}(Y) = p(1-p) = ${nx(p1)} \cdot ${nx(p0)} = ${nx(p1 * p0)}, \qquad \mathrm{Var}(Y') = ${kk}^2\,\mathrm{Var}(Y) = ${nx(kk * kk * p1 * p0)}` +
+      `<p>Entropie měří <b>nejistotu</b> (kolik otázek ano/ne potřebuju), rozptyl <b>rozptýlení hodnot</b> na číselné ose. Přejmenování hodnot entropii nezmění.</p>`)];
+  return { z, steps };
+}
+function randI1() { const Y1 = Rn.pick([20, 30, 40, 60, 70]); return { XY: genTab(Y1), ZY: Rn.chance(.4) ? [[Y1 / 2, Y1 / 2], [(100 - Y1) / 2, (100 - Y1) / 2]] : genTab(Y1), k: Rn.pick([2, 5, 10]) }; }
+/* --- I2 --- */
+function solveI2(d) {
+  const c = d.XY, I = info(c), N = I.N;
+  const z = `<p>Tabulka četností X (odkaz) × Y (spam), ${N} zpráv:</p>${ctab(c, 'X', [1, 0])}` + ol(['Sdružené rozdělení s marginály.', 'Podmíněná rozdělení Y pro X = 1 a X = 0.', m`H(Y \mid X{=}1),\ H(Y \mid X{=}0)` + '.', m`H(Y \mid X)` + '.', m`H(X, Y)` + ' přímo; ověř řetízkové pravidlo.', m`H(X \mid Y)` + ' z řetízkového pravidla.']);
+  const steps = [
+    st('Sdružené rozdělení', T(['', 'X = 1', 'X = 0', 'P(Y)'], [['Y = 1', tx(nx(c[0][0] / N)), tx(nx(c[0][1] / N)), tx(nx(I.pY[0]))], ['Y = 0', tx(nx(c[1][0] / N)), tx(nx(c[1][1] / N)), tx(nx(I.pY[1]))], ['P(X)', tx(nx(I.pA[0])), tx(nx(I.pA[1])), '1']], 'rh')),
+    st('Podmíněná rozdělení', `<p>Ve sloupci dělím jeho součtem:</p>` + md`P(Y{=}1 \mid X{=}1) = ${pq(c[0][0], I.colT[0])},\ P(Y{=}0 \mid X{=}1) = ${pq(c[1][0], I.colT[0])}` + md`P(Y{=}1 \mid X{=}0) = ${pq(c[0][1], I.colT[1])},\ P(Y{=}0 \mid X{=}0) = ${pq(c[1][1], I.colT[1])}`),
+    st('Podmíněné entropie', md`H(Y \mid X{=}1) = ${Hterms(I.cond[0])} \approx ${nx(I.Hc[0])}` + md`H(Y \mid X{=}0) = ${Hterms(I.cond[1])} \approx ${nx(I.Hc[1])}`),
+    st('Průměrná podmíněná entropie', md`H(Y \mid X) = \sum_x P(x)\,H(Y \mid X{=}x) = ${nx(I.pA[0])} \cdot ${nx(I.Hc[0])} + ${nx(I.pA[1])} \cdot ${nx(I.Hc[1])} \approx ${nx(I.HYgA)}` + `<p>Znalost X sníží nejistotu o Y z ${m`${nx(I.HY)}`} na ${m`${nx(I.HYgA)}`} bitu.</p>`),
+    st('Sdružená entropie a řetízkové pravidlo', md`H(X, Y) = -\sum_{x,y} P(x,y)\log_2 P(x,y) = ${Hterms(c.flat().map(v => v / N))} \approx ${nx(I.HJ)}` + md`H(X) + H(Y \mid X) = ${nx(I.HA)} + ${nx(I.HYgA)} \approx ${nx(I.HA + I.HYgA)} \;\checkmark`),
+    st(m`H(X \mid Y)`, md`H(X \mid Y) = H(X, Y) - H(Y) = ${nx(I.HJ)} - ${nx(I.HY)} \approx ${nx(I.HAgY)}`)];
+  return { z, steps };
+}
+function randI2() { return { XY: genTab(Rn.pick([20, 30, 40, 50, 60, 70])) }; }
+/* --- I3 --- */
+function solveI3(d) {
+  const X = info(d.XY), Z = info(d.ZY);
+  const z = `<p>Porovnej užitečnost atributů X (odkaz) a Z (příloha) pro klasifikaci spamu Y:</p><div class="two">${ctab(d.XY, 'X', [1, 0])}${ctab(d.ZY, 'Z', [1, 0])}</div>` + ol([m`I(X;Y)` + ' a ' + m`\mathrm{NMI}(X, Y)` + '.', m`H(Y \mid Z{=}1),\ H(Y \mid Z{=}0),\ H(Y \mid Z)` + '.', m`I(Z;Y)` + ' a ' + m`\mathrm{NMI}(Z, Y)` + '.', 'Který atribut je užitečnější? Je vyšší entropie atributu zárukou užitečnosti?']);
+  const better = X.I > Z.I + 1e-12 ? 'X' : Z.I > X.I + 1e-12 ? 'Z' : null;
+  const steps = [
+    st('I(X;Y) a NMI', md`H(Y) \approx ${nx(X.HY)}, \quad H(Y \mid X) = ${nx(X.pA[0])} \cdot ${nx(X.Hc[0])} + ${nx(X.pA[1])} \cdot ${nx(X.Hc[1])} \approx ${nx(X.HYgA)}` + md`I(X;Y) = H(Y) - H(Y \mid X) \approx ${nx(X.I)}` + md`${NMIX.replace(/A/g, 'X')} = \frac{2 \cdot ${nx(X.I)}}{${nx(X.HA)} + ${nx(X.HY)}} \approx ${nx(X.nmi)}`),
+    st('Podmíněné entropie pro Z', md`H(Y \mid Z{=}1) = ${Hterms(Z.cond[0])} \approx ${nx(Z.Hc[0])}` + md`H(Y \mid Z{=}0) = ${Hterms(Z.cond[1])} \approx ${nx(Z.Hc[1])}` + md`H(Y \mid Z) = ${nx(Z.pA[0])} \cdot ${nx(Z.Hc[0])} + ${nx(Z.pA[1])} \cdot ${nx(Z.Hc[1])} \approx ${nx(Z.HYgA)}`),
+    st('I(Z;Y) a NMI', md`I(Z;Y) = ${nx(Z.HY)} - ${nx(Z.HYgA)} \approx ${nx(Z.I)}, \qquad \mathrm{NMI}(Z, Y) = \frac{2 \cdot ${nx(Z.I)}}{${nx(Z.HA)} + ${nx(Z.HY)}} \approx ${nx(Z.nmi)}` + (Z.I < 1e-9 ? '<p>Z a Y jsou nezávislé (v každém sloupci stejný podíl spamu) ⇒ ' + m`I = 0` + '.</p>' : '')),
+    st('Závěr', `<p>${better ? `Víc informace o spamu nese <b>${better}</b> (${m`I \approx ${nx(Math.max(X.I, Z.I))}`} bitu).` : 'Oba atributy nesou stejně informace.'}</p><p>${m`H(X) \approx ${nx(X.HA)}`}, ${m`H(Z) \approx ${nx(Z.HA)}`}. Vysoká entropie atributu znamená jen, že je „pestrý“, ne že souvisí s Y. Rozhoduje <b>vzájemná informace</b> s cílem.</p>` + NMINOTE)];
+  return { z, steps };
+}
+function randI3() { const Y1 = Rn.pick([30, 40, 60]); return { XY: genTab(Y1), ZY: Rn.chance(.35) ? [[Y1 / 2, Y1 / 2], [(100 - Y1) / 2, (100 - Y1) / 2]] : genTab(Y1) }; }
+/* --- I4: MI vs korelace --- */
+function solveI4(d) {
+  const R = d.rows, N = sum(R.map(r => r.s + r.n)), S = sum(R.map(r => r.s));
+  const c = [R.map(r => r.s), R.map(r => r.n)], I = info(c);
+  const pw = R.map(r => (r.s + r.n) / N), ps = R.map(r => r.s / N);
+  const wx = w => w < 0 ? `(${w})` : `${w}`, px = v => v < 0 ? `(${nx(v)})` : nx(v);
+  const EW = sum(R.map((r, i) => r.w * pw[i])), EY = S / N, EWY = sum(R.map((r, i) => r.w * ps[i])), EW2 = sum(R.map((r, i) => r.w * r.w * pw[i]));
+  const cov = EWY - EW * EY, vW = EW2 - EW * EW, vY = EY * (1 - EY), rho = cov / Math.sqrt(vW * vY);
+  const z = `<p>Kategorizovaná délka zprávy W (idealizované četnosti):</p>` + T(['délka', 'W', 'spam', 'není spam'], R.map(r => [r.l, tx(String(r.w)), r.s, r.n])) + ol([m`\mathbb{E}[W],\ \mathbb{E}[WY]` + ', kovariance a Pearsonův koeficient.', m`H(Y \mid W)` + ' a ' + m`I(W;Y)` + '.', m`H(W)` + ' a ' + m`\mathrm{NMI}(W, Y)` + '.', 'Proč NMI není 1, i když W klasifikuje bez chyby?']);
+  const steps = [
+    st('Příprava: z počtů udělej šance', `<p>Všech zpráv je ${N}. Každý počet vyděl ${N}. ${m`Y = 1`} znamená spam, ${m`Y = 0`} není spam.</p>` +
+      T(['délka', 'W', 'spam (Y = 1)', 'není spam (Y = 0)', 'celkem', 'šance řádku P(W)'], R.map((r, i) => [r.l, tx(String(r.w)), r.s, r.n, r.s + r.n, tx(`\\tfrac{${r.s + r.n}}{${N}} = ${nx(pw[i])}`)])) +
+      `<p>Spamů je dohromady ${S}, takže ${m`P(Y{=}1) = \tfrac{${S}}{${N}} = ${nx(EY)}`} a ${m`P(Y{=}0) = ${nx(1 - EY)}`}.</p>`),
+    st('E[W]: průměrná délka', `<p>Recept na každé ${m`\mathbb{E}[\ldots]`}: <b>hodnota × její šance, a sečíst</b>. Hodnoty W a šance řádků vezmi z tabulky v kroku 1.</p>` +
+      md`\mathbb{E}[W] = ${R.map((r, i) => `${wx(r.w)} \\cdot ${nx(pw[i])}`).join(' + ')} = ${nx(EW)}`),
+    st('E[Y]: průměrné Y', `<p>Y je 1 u spamu a 0 jinde. Stejný recept:</p>` + md`\mathbb{E}[Y] = 1 \cdot ${nx(EY)} + 0 \cdot ${nx(1 - EY)} = ${nx(EY)}` +
+      `<p class="dim">U veličiny z nul a jedniček je průměr prostě podíl jedniček, tady podíl spamu.</p>`),
+    st('E[WY]: průměr součinu', `<p>U každé zprávy vynásob ${m`W \cdot Y`}. U ne-spamu je ${m`Y = 0`}, součin je 0 a nepočítá se. Zbydou jen spamy: <b>délka × šance, že zpráva má tuhle délku a zároveň je spam</b>.</p>` +
+      T(['délka', 'W', 'šance (tahle délka a spam)', 'W × šance'], R.map((r, i) => [r.l, tx(String(r.w)), tx(`\\tfrac{${r.s}}{${N}} = ${nx(ps[i])}`), tx(`${wx(r.w)} \\cdot ${nx(ps[i])} = ${nx(r.w * ps[i])}`)])) +
+      md`\mathbb{E}[WY] = ${R.map((r, i) => px(r.w * ps[i])).join(' + ')} = ${nx(EWY)}`),
+    st('Kovariance', `<p>Dosaď tři čísla z kroků 2 až 4:</p>` + md`\mathrm{cov}(W, Y) = \mathbb{E}[WY] - \mathbb{E}[W] \cdot \mathbb{E}[Y] = ${px(EWY)} - ${px(EW)} \cdot ${nx(EY)} = ${nx(cov)}` +
+      `<p class="dim">Kladná: s rostoucím W roste šance na spam. Záporná: opačně. Nula: žádný přímkový vztah.</p>`),
+    st('Rozptyly a Pearsonův koeficient', `<p>Kovarianci vyděl „rozházeností“ obou veličin, aby vyšlo číslo mezi −1 a 1.</p>` +
+      md`\mathbb{E}[W^2] = ${R.map((r, i) => `${wx(r.w)}^2 \\cdot ${nx(pw[i])}`).join(' + ')} = ${nx(EW2)}` +
+      md`\mathrm{Var}\,W = \mathbb{E}[W^2] - (\mathbb{E}[W])^2 = ${nx(EW2)} - ${px(EW)}^2 = ${nx(vW)}` +
+      md`\mathrm{Var}\,Y = P(Y{=}1) \cdot P(Y{=}0) = ${nx(EY)} \cdot ${nx(1 - EY)} = ${nx(vY)}` +
+      md`\rho = \frac{\mathrm{cov}(W, Y)}{\sqrt{\mathrm{Var}\,W \cdot \mathrm{Var}\,Y}} = \frac{${nx(cov)}}{\sqrt{${nx(vW)} \cdot ${nx(vY)}}} ${eqx(rho, 4)}`),
+    st('H(Y | W): nejistota o spamu, když znám délku', `<p>Projdi řádky. V každém vezmi podíl spamu ${m`p`} a spočítej entropii ${m`-p\log_2 p - (1-p)\log_2(1-p)`}. Když je v řádku jen jedna třída (podíl 0 nebo 1), entropie je 0.</p>` +
+      T(['délka', 'šance řádku P(W)', 'podíl spamu v řádku', 'entropie v řádku'], R.map((r, i) => [r.l, tx(nx(pw[i])), tx(`\\tfrac{${r.s}}{${r.s + r.n}} = ` + nx(r.s / (r.s + r.n))), tx(nx(I.Hc[i]))])) +
+      `<p>Průměr přes řádky (šance řádku × entropie v řádku):</p>` + md`H(Y \mid W) = ${R.map((r, i) => `${nx(pw[i])} \\cdot ${nx(I.Hc[i])}`).join(' + ')} ${eqx(I.HYgA)}`),
+    st('I(W;Y): o kolik délka ubere nejistotu', `<p>Nejdřív nejistota o spamu bez nápovědy, z šancí ${m`${nx(EY)}`} a ${m`${nx(1 - EY)}`} (krok 1):</p>` + md`H(Y) = ${Hterms(I.pY)} \approx ${nx(I.HY)}` +
+      `<p>Pak odečti, co zbylo po nápovědě (krok 7):</p>` + md`I(W;Y) = H(Y) - H(Y \mid W) = ${nx(I.HY)} - ${nx(I.HYgA)} ${eqx(I.I)}`),
+    st('H(W) a NMI', `<p>Entropie délky ze šancí řádků (krok 1):</p>` + md`H(W) = ${Hterms(I.pA)} \approx ${nx(I.HA)}` +
+      `<p>NMI je vzájemná informace přepočítaná na stupnici 0 až 1. Dosaď ${m`I(W;Y)`} a ${m`H(Y)`} z kroku 8 a ${m`H(W)`}:</p>` +
+      md`\mathrm{NMI}(W, Y) = \frac{2 \cdot I(W;Y)}{H(W) + H(Y)} = \frac{2 \cdot ${nx(I.I)}}{${nx(I.HA)} + ${nx(I.HY)}} \approx ${nx(I.nmi)}`),
+    st('Co z toho plyne', ul([`${Math.abs(rho) < 1e-9 ? '<b>Korelace je 0, ale vzájemná informace je kladná.</b> ' : ''}Pearsonův koeficient vidí jen přímkový vztah („čím delší, tím víc spamu“). Tady je spam uprostřed nebo na krajích, to přímka není, takže ho korelace ${Math.abs(rho) < .3 ? 'skoro nevidí' : 'zachytí jen částečně'}. Vzájemná informace zachytí jakýkoli vztah.`,
+      `NMI není 1, protože ${m`H(W) > H(Y)`}: z délky poznáš spam, ale ze spamu nepoznáš délku. Délka ví víc, než je potřeba. NMI = 1 vyjde jen tehdy, když to jde jednoznačně oběma směry.`]) + NMINOTE)];
+  return { z, steps };
+}
+function randI4() {
+  const sym = Rn.chance(.6);
+  let n;
+  for (;;) { n = [10 * Rn.int(1, 4), 10 * Rn.int(1, 5)]; n.push(sym ? n[0] : 100 - n[0] - n[1]); if (sym) { n[1] = 100 - 2 * n[0]; } if (n.every(v => v > 0) && sum(n) === 100) break; }
+  const spamMid = Rn.chance(.7), labels = ['Krátká', 'Střední', 'Dlouhá'];
+  return { rows: [-1, 0, 1].map((w, i) => { const sp = spamMid ? i === 1 : i !== 1; return { l: labels[i], w, s: sp ? n[i] : 0, n: sp ? 0 : n[i] }; }) };
+}
+/* --- I5: křížová entropie a KL --- */
+function solveI5(d) {
+  const X = info(d.XY), P = [X.pY[1], X.pY[0]], HP = Hp(P);
+  const ce = Q => -sum(P.map((p, i) => p > 0 ? p * Math.log2(Q[i]) : 0));
+  const cx = Q => P.map((p, i) => (i ? ' - ' : '-') + nx(p) + '\\log_2\\, ' + nx(Q[i])).join('');
+  const c1 = ce(d.Q1), c2 = ce(d.Q2), k1 = c1 - HP, k2 = c2 - HP;
+  const z = `<p>Skutečné rozdělení třídy z dat: ${m`P = (P(Y{=}0), P(Y{=}1)) = (${nx(P[0])}, ${nx(P[1])})`}. Dva modely bez atributů dávají ${m`Q_1 = (${nx(d.Q1[0])}, ${nx(d.Q1[1])})`} a ${m`Q_2 = (${nx(d.Q2[0])}, ${nx(d.Q2[1])})`}.</p>` + ol([m`H^\times(P, Q_1)` + ' a ' + m`H^\times(P, Q_2)` + '.', 'Obě KL divergence; který model je lepší?', 'Křížová entropie a KL pro ' + m`Q = P` + '.', 'Model s atributem X (tabulka níže) predikuje ' + m`P(Y \mid X)` + '. Jeho průměrná log. ztráta vs. ' + m`Q = P` + '; souvislost s MI.']) + ctab(d.XY, 'X', [1, 0]);
+  const steps = [
+    st('Křížové entropie', md`H^\times(P, Q) = -\sum_y P(y)\log_2 Q(y)` + md`H^\times(P, Q_1) = ${cx(d.Q1)} \approx ${nx(c1)}` + md`H^\times(P, Q_2) = ${cx(d.Q2)} \approx ${nx(c2)}`),
+    st('KL divergence', md`D_{KL}(P \| Q) = H^\times(P, Q) - H(P), \qquad H(P) \approx ${nx(HP)}` + md`D_{KL}(P \| Q_1) \approx ${nx(k1)}, \qquad D_{KL}(P \| Q_2) \approx ${nx(k2)}` + `<p>Lepší je model s menší KL: <b>${k1 < k2 ? m`Q_1` : k2 < k1 ? m`Q_2` : 'oba stejně'}</b>. KL je „zbytečné bity navíc“, které platím za špatný model.</p>`),
+    st('Q = P', md`H^\times(P, P) = H(P) \approx ${nx(HP)}, \qquad D_{KL}(P \| P) = 0` + `<p>Křížová entropie je minimální přesně pro ${m`Q = P`} (Gibbsova nerovnost), KL je vždy ≥ 0.</p>`),
+    st('Model s atributem X', `<p>Průměrná logaritmická ztráta modelu, který zná X a říká ${m`P(Y \mid X)`}, je</p>` + md`-\frac1N\sum \log_2 Q(y_i \mid x_i) = H(Y \mid X) \approx ${nx(X.HYgA)}` + md`H(P) - H(Y \mid X) = ${nx(HP)} - ${nx(X.HYgA)} \approx ${nx(X.I)} = I(X;Y)` + `<p>Zlepšení ztráty díky atributu je přesně vzájemná informace. Proto se MI používá jako informační zisk při výběru atributů (rozhodovací stromy).</p>`)];
+  return { z, steps };
+}
+function randI5() { const Y1 = Rn.pick([20, 30, 40, 60]); let q2; do { q2 = Rn.pick([.1, .2, .3, .7, .8, .9]); } while (Math.abs(q2 - (100 - Y1) / 100) < .05); return { XY: genTab(Y1), Q1: [.5, .5], Q2: [q2, rnd(1 - q2, 2)] }; }
+/* --- I6: Huffman --- */
+function huffman(cnt, names) {
+  let id = 0; const pool = cnt.map((c, i) => ({ c, sym: names[i], lab: names[i], id: id++ })), steps = [];
+  while (pool.length > 1) {
+    pool.sort((a, b) => a.c - b.c || a.id - b.id);
+    const a = pool.shift(), b = pool.shift(), nd = { c: a.c + b.c, ch: [b, a], lab: b.lab + a.lab, id: id++ };
+    steps.push([a, b, nd]); pool.push(nd);
+  }
+  const codes = {}; (function w(n, s) { if (n.sym !== undefined) { codes[n.sym] = s || '0'; return; } w(n.ch[0], s + '0'); w(n.ch[1], s + '1'); })(pool[0], '');
+  return { root: pool[0], steps, codes };
+}
+function huffSVG(root, N) {
+  let li = 0, maxd = 0; const pos = new Map();
+  (function walk(n, dep) { maxd = Math.max(maxd, dep); if (n.sym !== undefined) { pos.set(n, { x: li++, y: dep }); return; } n.ch.forEach(c => walk(c, dep + 1)); pos.set(n, { x: (pos.get(n.ch[0]).x + pos.get(n.ch[1]).x) / 2, y: dep }); })(root, 0);
+  const gx = 84, gy = 64, W = li * gx + 16, H = maxd * gy + 52, X = n => 8 + gx / 2 + pos.get(n).x * gx, Y = n => 22 + pos.get(n).y * gy;
+  let s = `<div class="svgw"><svg class="hs" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Huffmanův strom">`;
+  const all = []; (function c(n) { all.push(n); (n.ch || []).forEach(c); })(root);
+  all.filter(n => n.ch).forEach(n => n.ch.forEach((ch, i) => { s += `<line class="e" x1="${X(n)}" y1="${Y(n)}" x2="${X(ch)}" y2="${Y(ch)}"/><text class="bit" x="${(X(n) + X(ch)) / 2 + (i ? 9 : -9)}" y="${(Y(n) + Y(ch)) / 2 - 4}">${i}</text>`; }));
+  all.forEach(n => { const leaf = n.sym !== undefined, t = leaf ? `${n.sym}: ${nt(n.c / N, 3)}` : nt(n.c / N, 3), w = Math.max(40, t.length * 7.6 + 14);
+    s += `<g class="n ${leaf ? 'hl' : ''}"><rect x="${X(n) - w / 2}" y="${Y(n) - 13}" width="${w}" height="26" rx="${leaf ? 6 : 13}"/><text x="${X(n)}" y="${Y(n) + 1}">${t}</text></g>`; });
+  return s + '</svg></div>';
+}
+function solveI6(d) {
+  let names, cnt, intro;
+  if (d.kind === 'xy') {
+    const c = d.XY; names = ['a', 'b', 'c', 'd']; cnt = [c[1][1], c[0][0], c[1][0], c[0][1]];
+    intro = `<p>Pro každou zprávu ukládáme dvojici (X, Y) podle tabulky:</p>${ctab(c, 'X', [1, 0])}<p>Symboly ${m`a = (0, 0),\ b = (1, 1),\ c = (1, 0),\ d = (0, 1)`} (pořadí (X, Y)).</p>`;
+    const keep = cnt.map((v, i) => v > 0); names = names.filter((_, i) => keep[i]); cnt = cnt.filter(v => v > 0);
+  } else { names = d.names; cnt = d.cnt; intro = `<p>Zdroj vysílá symboly s četnostmi na 100 zpráv: ${names.map((s, i) => m`${s}: ${cnt[i]}`).join(', ')}.</p>`; }
+  const N = sum(cnt), ps = cnt.map(v => v / N), H = Hp(ps), fixed = Math.ceil(Math.log2(names.length));
+  const hf = huffman(cnt, names), L = sum(names.map((s, i) => ps[i] * hf.codes[s].length));
+  const z = intro + ol(['Pravděpodobnosti symbolů a délka kódu s pevnou délkou.', 'Teoretická dolní mez průměrné délky.', 'Huffmanův strom a kódová slova.', 'Průměrná délka a ověření mezí.', 'Úspora pro 100 zpráv.']);
+  const steps = [
+    st('Pravděpodobnosti a pevná délka', T(['symbol', ...names], [['p', ...ps.map(p => tx(nx(p)))]], 'rh') + md`\text{pevná délka} = \lceil \log_2 ${names.length} \rceil = ${fixed}\ \text{bity}`),
+    st('Dolní mez = entropie', md`H = ${Hterms(ps)} \approx ${nx(H)}\ \text{b/symbol}` + '<p>Žádný jednoznačně dekódovatelný kód nemá průměrnou délku pod H (Shannonova věta o kódování zdroje).</p>'),
+    st('Huffmanův strom', `<p>Opakovaně spoj dva nejméně pravděpodobné uzly:</p>` + T(['krok', 'spojím', 'nový uzel'], hf.steps.map(([a, b, n], i) => [i + 1, tx(`${a.lab}\\ (${nx(a.c / N)}) + ${b.lab}\\ (${nx(b.c / N)})`), tx(`${n.lab}\\ (${nx(n.c / N)})`)])) + huffSVG(hf.root, N) +
+      T(['symbol', 'p', 'kód', 'délka'], names.map((s, i) => [s, tx(nx(ps[i])), `<b>${hf.codes[s]}</b>`, hf.codes[s].length])) + '<p class="dim">0 a 1 na větvích můžeš prohodit a při shodě pravděpodobností spojovat jinak; délky kódů (a hlavně průměrná délka) vyjdou stejně dobré.</p>'),
+    st('Průměrná délka a meze', md`\bar L = \sum p_i \ell_i = ${names.map((s, i) => `${nx(ps[i])} \\cdot ${hf.codes[s].length}`).join(' + ')} = ${nx(L)}` + md`H \leq \bar L < H + 1: \quad ${nx(H)} \leq ${nx(L)} < ${nx(H + 1)} \;\checkmark`),
+    st('Úspora', md`100 \cdot ${fixed} = ${100 * fixed}\ \text{b} \quad\text{vs.}\quad 100 \cdot ${nx(L)} = ${nx(100 * L, 2)}\ \text{b}` + `<p>Ušetříme ${m`${nx(100 * (fixed - L), 2)}`} bitů, tj. ${m`${nx(100 * (fixed - L) / fixed, 2)}\,\%`}.</p>`)];
+  return { z, steps };
+}
+function randI6() {
+  if (Rn.chance(.5)) return { kind: 'xy', XY: genTab(Rn.pick([20, 30, 40, 50])) };
+  const k = Rn.int(4, 6); let cnt = [40, 25, 15, 10, 10];
+  for (let t = 0; t < 300; t++) { const c = range(k - 1).map(() => 5 * Rn.int(1, 8)), last = 100 - sum(c); if (last >= 5 && last <= 45) { cnt = [...c, last].sort((a, b) => b - a); break; } }
+  return { kind: 'free', names: 'ABCDEF'.slice(0, cnt.length).split(''), cnt };
+}
+/* --- I7: NMI pro shlukování --- */
+function solveI7(d) {
+  const c = d.CY, I = info(c), k = c[0].length, vals = range(k).map(i => i + 1);
+  const sw = c.map(r => r.slice().reverse()), I2 = info(sw);
+  const z = `<p>Algoritmus rozdělil zprávy do shluků:</p>` + T(['', ...vals.map(v => 'C' + v)], [['Spam', ...c[0]], ['Není spam', ...c[1]]], 'rh') + ol(['Urči NMI mezi shluky C a skutečnou třídou Y.', 'Změní se NMI při záměně označení shluků?']);
+  const steps = [
+    st('Entropie', md`H(Y) = ${Hterms(I.pY)} \approx ${nx(I.HY)}, \qquad H(C) = ${Hterms(I.pA)} \approx ${nx(I.HA)}`),
+    st('Podmíněná entropie a MI', md`H(Y \mid C) = ${I.pA.map((p, j) => `${nx(p)} \\cdot ${nx(I.Hc[j])}`).join(' + ')} \approx ${nx(I.HYgA)}` + md`I(C;Y) = ${nx(I.HY)} - ${nx(I.HYgA)} \approx ${nx(I.I)}`),
+    st('NMI', md`\mathrm{NMI}(C, Y) = \frac{2 \cdot ${nx(I.I)}}{${nx(I.HA)} + ${nx(I.HY)}} \approx ${nx(I.nmi)}` + (d.note ? `<p>${d.note}</p>` : '') + NMINOTE),
+    st('Záměna označení', `<p>Prohození jmen shluků jen přehází sloupce tabulky. Entropie i MI závisí jen na pravděpodobnostech, ne na jménech ⇒ <b>NMI se nezmění</b> (${m`\approx ${nx(I2.nmi)}`}). To je důvod, proč se NMI hodí k hodnocení shlukování, kde čísla shluků nic neznamenají.</p>`)];
+  return { z, steps };
+}
+function randI7() { const t = genTab(Rn.pick([30, 40, 50])); if (Rn.chance(.3)) { t[0].push(5); t[1].push(5); t[0][0] -= 5; t[1][1] -= 5; } return { CY: t }; }
+
+/* ===================== MODULY ===================== */
+const CVXY = [[30, 10], [10, 50]], CVZY = [[20, 20], [30, 30]], CVXC = [[-2, -1], [0, 2], [2, -1]];
+const TOPICS = [
+  { id: 'top', name: 'Topologie a metrické prostory', cv: 'cvičení 5', mods: ['T1', 'T2', 'T3', 'T4', 'T5'] },
+  { id: 'hd', name: 'Vysoké dimenze', cv: 'cvičení 6', mods: ['H1', 'H2', 'H3', 'H4'] },
+  { id: 'red', name: 'Redukce dimenze', cv: 'cvičení 7', mods: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8'] },
+  { id: 'inf', name: 'Teorie informace', cv: 'cvičení 8', mods: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7'] }
+];
+const MODS = {
+  T1: { t: 'Vnitřek, uzávěr, hranice v ℝ', min: 10, solve: solveT1, rand: randT1, cv: [{ kind: 'iv', I: [{ a: 0, b: 2, lc: false, rc: true }], P: [4], R: [] }, { kind: 'sp', key: 'Qab', a: 0, b: 1 }], ref: ['cvičení 5, př. 1a', 'cvičení 5, př. 1b'],
+    rec: ol([`${m`\mathrm{int}(A)`}: body, kolem kterých je celé okolí v A. Intervaly se otevřou, samostatné body zmizí.`, `${m`\mathrm{cl}(A)`}: A plus body, ke kterým se A libovolně přiblíží. Intervaly se uzavřou.`, `${m`\partial A = \mathrm{cl}(A) \setminus \mathrm{int}(A)`}.`,
+      `${m`A'`} (hromadné body): každé okolí obsahuje bod A <i>různý od x</i>. Hromadný bod nemusí ležet v A.`, `${m`\mathrm{Iso}(A) = A \setminus A'`}: body A, kolem kterých nic jiného z A není.`, `Husté množiny (${m`\mathbb{Q}`}, iracionální): vnitřek ∅, uzávěr celý interval.`]),
+    traps: ['Krajní bod intervalu (i když do A patří) není vnitřní.', 'Izolovaný bod je v uzávěru i hranici, ale ne mezi hromadnými.', m`\mathrm{cl}(A) = A \cup A'` + ' – rychlá kontrola.'] },
+  T2: { t: 'Konečná topologie: int, cl, ∂, báze, souvislost', min: 20, solve: solveT2, rand: randT2,
+    cv: [{ L: ['a', 'b', 'c', 'd'], taus: [{ n: '\\tau_1', T: [[], ['a'], ['c'], ['a', 'c'], ['a', 'b', 'c'], ['a', 'b', 'c', 'd']] }, { n: '\\tau_2', T: [[], ['a'], ['b', 'c', 'd'], ['a', 'b', 'c', 'd']] }], Ms: [{ n: 'M', s: ['b', 'c'] }, { n: 'N', s: ['a', 'b', 'c'] }] }], ref: ['cvičení 5, př. 2'],
+    rec: ol(['Uzavřené množiny = doplňky otevřených (stejný počet).', `${m`\mathrm{int}(M)`} = sjednocení všech otevřených podmnožin M (největší otevřená uvnitř M).`, `${m`\mathrm{cl}(M)`} = průnik všech uzavřených nadmnožin M (nejmenší uzavřená obsahující M).`, `${m`\partial M = \mathrm{cl}(M) \setminus \mathrm{int}(M)`}.`,
+      `Minimální báze: ke každému x ${m`U_x`} = průnik otevřených množin s x. Různá ${m`U_x`} = báze.`, 'Souvislý ⇔ kromě ∅ a X není nic otevřené i uzavřené zároveň.']),
+    traps: ['Topologie musí obsahovat ∅ a X a být uzavřená na ∪ a konečné ∩ – ověř, když ji máš sestavit.', m`\mathrm{int}(M) \subseteq M \subseteq \mathrm{cl}(M)` + ' vždy.', 'Množina může být otevřená i uzavřená zároveň – pak je prostor nesouvislý.'] },
+  T3: { t: 'Pawlakova topologie (hrubé množiny)', min: 10, solve: solveT3, rand: randT3, cv: [{ U: [1, 2, 3, 4, 5, 6], cls: [[1, 2], [3, 4, 5], [6]], sets: [{ n: 'A', s: [2, 3, 4] }, { n: 'B', s: [1, 2, 3, 4] }] }], ref: ['cvičení 5, př. 3'],
+    rec: ol([`Báze ${m`\mathcal{B}_R`} = třídy rozkladu ${m`U/R`}.`, `${m`\tau_R`} = všechna sjednocení tříd, je jich ${m`2^k`} (k = počet tříd).`, `${m`\mathrm{int} = \underline{R}X`} = třídy celé v X; ${m`\mathrm{cl} = \overline{R}X`} = třídy, které X zasáhne; ${m`\partial = BN_R`} = rozdíl.`,
+      'Každá otevřená je zároveň uzavřená ⇒ s ≥ 2 třídami nesouvislý.', 'Třída s ≥ 2 prvky ⇒ není T0 (ani T1, T2), není metrizovatelný. Všechny třídy jednoprvkové ⇒ diskrétní, splňuje vše.']),
+    traps: ['Je to totéž co dolní/horní aproximace z cv3, jen jiná slova.'] },
+  T4: { t: 'Oddělovací axiomy T0, T1, T2, metrizovatelnost', min: 10, solve: solveT4, rand: randT4, cv: [{ items: ['indisc', 'sier', 'cofR'] }], ref: ['cvičení 5, př. 4'],
+    rec: ol(['<b>T0</b>: pro každé x ≠ y existuje otevřená množina obsahující právě jeden z nich.', '<b>T1</b>: pro každé x ≠ y existuje otevřená s x bez y (a naopak) ⇔ jednobodové množiny jsou uzavřené.', '<b>T2</b> (Hausdorff): x a y mají disjunktní otevřená okolí.',
+      'Metrizovatelný ⇒ T2 ⇒ T1 ⇒ T0. Opačně neplatí.', `Konečný prostor: T0 ⇔ všechna ${m`U_x`} různá; T1 ⇔ T2 ⇔ diskrétní ⇔ metrizovatelný.`]),
+    traps: ['Kofinitní na nekonečné množině: T1 ano, T2 ne (dvě neprázdné otevřené se vždy protnou).', 'Kofinitní na konečné množině = diskrétní.', 'T2 nestačí na metrizovatelnost (Sorgenfreyova přímka).'] },
+  T5: { t: 'Spojitost zobrazení', min: 10, solve: solveT5, rand: randT5,
+    cv: [{ items: [{ X: ['1', '2', '3'], TX: [[], ['1'], ['1', '2'], ['1', '2', '3']], Y: ['a', 'b'], TY: [[], ['a'], ['a', 'b']], f: { 1: 'a', 2: 'a', 3: 'b' } }, 'idDS', 'idSD'] }], ref: ['cvičení 5, př. 5'],
+    rec: ol([`f je spojité ⇔ ${m`f^{-1}(V) \in \tau_X`} pro každé ${m`V \in \tau_Y`}.`, 'Projdi všechny otevřené V v cíli, spočítej vzor, ověř, že je otevřený ve zdroji.', 'Z diskrétního prostoru je spojité všechno; do indiskrétního taky; konstantní zobrazení vždy.']),
+    traps: ['Ověřuješ vzory otevřených množin <b>cíle</b>, ne obrazy otevřených množin zdroje.', 'Na „nespojité“ stačí jedna otevřená V se špatným vzorem.'] },
+  H1: { t: 'Objem koule, slupka, koule vs. krychle', min: 15, solve: solveH1, rand: randH1, cv: [{ Ds: [2, 4, 10], sh: [[5, .1], [5, .01], [50, .1], [50, .01]] }], ref: ['cvičení 6, př. 1'],
+    rec: ol([`${m`V(K_D(r)) = \frac{\pi^{D/2}}{\Gamma(D/2+1)} r^D`}; ${m`\Gamma(n) = (n-1)!`}, ${m`\Gamma(\tfrac12) = \sqrt\pi`}, ${m`\Gamma(x+1) = x\Gamma(x)`}.`, `Sudé D: ${m`V(K_D(1)) = \pi^{D/2}/(D/2)!`}. ${m`V_2 = \pi,\ V_4 = \pi^2/2,\ V_{10} = \pi^5/120`}.`,
+      `${m`V \to 0`} pro D → ∞ (maximum u D = 5).`, `Vnitřní koule ${m`(1-\varepsilon)^D`}, slupka ${m`1 - (1-\varepsilon)^D \to 1`}.`, `Koule / krychle = ${m`V_D / 2^D \to 0`}: objem krychle je v rozích.`]),
+    traps: ['Kalkulačka: ' + m`(0{,}99)^{50} \approx 0{,}605` + ', ' + m`(0{,}9)^{50} \approx 0{,}005` + '.', 'Pozor, krychle ' + m`[-1, 1]^D` + ' má hranu 2, objem ' + m`2^D` + '.'] },
+  H2: { t: 'Normy L1, L2, L∞ a normalizace', min: 8, solve: solveH2, rand: randH2, cv: [{ x: [1, 2, 1, 3, 1], D: 9 }], ref: ['cvičení 6, př. 2'],
+    rec: ol([`${m`d_p(x, y) = \|x - y\|_p`}.`, `${m`\|x\|_1 = \sum|x_i|`}, ${m`\|x\|_2 = \sqrt{\sum x_i^2}`}, ${m`\|x\|_\infty = \max|x_i|`}.`, 'Normalizace: vyděl vektor jeho normou.', 'Doplněné nuly normy nemění.', `${m`y = \tfrac{1}{\sqrt D}\mathbf 1`}: ${m`\|y\|_1 = \sqrt D,\ \|y\|_2 = 1,\ \|y\|_\infty = 1/\sqrt D`}.`]),
+    traps: [m`\|x\|_\infty \leq \|x\|_2 \leq \|x\|_1` + ' – kontrola.', 'Jednotková koule L1 je kosočtverec, L∞ čtverec.'] },
+  H3: { t: 'Koncentrace norem a vzdáleností', min: 10, solve: solveH3, rand: randH3, cv: [{ pre: true }], ref: ['cvičení 6, př. 3'],
+    rec: ol([`Zákon velkých čísel: ${m`\|x\|^2 \approx D\,\mathbb{E}X_i^2`}, ${m`\|x - y\|^2 \approx D\,\mathbb{E}(X-Y)^2`}.`, `${m`\mathbb{E}X^2`}: U(−1, 1) i U(0, 1) → 1/3, N(0, 1) → 1.`, `${m`d_{max}/d_{min} \to 1`} všude.`, `Kosinus → 0 v centrovaných prostorech, → 3/4 v ${m`[0,1]^D`}.`, 'Koule: ' + m`\|x\| \to 1` + ' (objem u povrchu); Gauss: ' + m`\|x\| \approx \sqrt D`]),
+    traps: ['Kosinus v 1. ortantu nejde k 0 – všechny složky jsou kladné.', 'Gauss má největší hustotu ve středu, ale body tam skoro nejsou.'] },
+  H4: { t: 'Řídkost dat (mřížka m^D)', min: 5, solve: solveH4, rand: randH4, cv: [{ D: 20, mm: 5, N: 10000 }], ref: ['cvičení 6, př. 4'],
+    rec: ol([`Počet buněk ${m`m^D`}.`, `Průměrná zaplněnost ${m`N / m^D`}.`, 'Pro rozumnou hustotu potřebuješ exponenciálně mnoho dat.']), traps: [m`5^{20} \approx 9{,}54 \cdot 10^{13}` + ' – spočítej přes ' + m`\log_{10}` + '.'] },
+  R1: { t: 'PCA ručně', min: 20, solve: solveR1, rand: randR1, cv: [{ X: [[1, 1], [3, 4], [5, 1]] }], ref: ['cvičení 7, př. 1'],
+    rec: ol([`Centruj: ${m`\tilde X = X - \bar x`} (odečti průměr sloupce).`, `${m`C = \tfrac{1}{N-1}\tilde X^T\tilde X`}.`, `${m`\det(C - \lambda I) = \lambda^2 - \mathrm{tr}(C)\lambda + \det C = 0`}.`, `Vlastní vektor: ${m`v \propto (c_{12},\ \lambda - c_{11})`}, normuj. PC1 = vektor k ${m`\lambda_1`}.`, `${m`Y = \tilde X v_1`}, podíl rozptylu ${m`\lambda_1 / (\lambda_1 + \lambda_2)`}.`]),
+    traps: ['Diagonální C ⇒ vlastní vektory jsou osy.', 'Po standardizaci je C korelační matice; při r = 0 je PC1 nejednoznačná.', 'Nezapomeň dělit N − 1, ne N.'] },
+  R2: { t: 'Náhodná projekce a JL', min: 8, solve: solveR2, rand: randR2, cv: [{ x: [3, 4] }], ref: ['cvičení 7, př. 2'],
+    rec: ol([`${m`\mathbb{E}R_i = 0`}, ${m`\mathbb{E}R_i^2 = 1`}.`, 'Vypiš všech ' + m`2^k` + ' kombinací znamének, ' + m`y = \sum R_i x_i` + '.', `${m`\mathbb{E}[y^2] = \|x\|^2`} (zachování ve střední hodnotě).`, 'JL: s ' + m`k = O(\log N / \varepsilon^2)` + ' dimenzemi jsou s vysokou pravděpodobností zachovány všechny vzdálenosti.']), traps: ['Jedna realizace může normu hodně zkreslit.'] },
+  R3: { t: 'NMF: jeden krok nejmenších čtverců', min: 8, solve: solveR3, rand: randR3, cv: [{ X: [[4, 2], [2, 1]], W: [2, 1], H: [1, .5] }], ref: ['cvičení 7, př. 3'],
+    rec: ol([`${m`\|X - WH\|_F^2 = \sum_{ij}(x_{ij} - (WH)_{ij})^2`}.`, `${m`H^* = (W^TW)^{-1}W^TX`}; pro jeden sloupec W je ${m`W^TW`} číslo.`, 'Záporné složky usekni na 0.', 'NMF = části se jen sčítají ⇒ interpretovatelné.']), traps: [] },
+  R4: { t: 'Gramova matice a vzdálenosti', min: 8, solve: solveR4, rand: randR4, cv: [{ Xc: CVXC }], ref: ['cvičení 7, př. 4'],
+    rec: ol([`${m`G_{obj} = \tilde X\tilde X^T`} (objekty × objekty), ${m`G_{atr} = \tilde X^T\tilde X`} (atributy).`, `${m`d^2_{ij} = g_{ii} + g_{jj} - 2g_{ij}`}.`]), traps: [m`G_{atr} = (N-1)C` + '.'] },
+  R5: { t: 'Klasické MDS a dvojí centrování', min: 15, solve: solveR5, rand: randR5, cv: [{ Xc: CVXC }], ref: ['cvičení 7, př. 5'],
+    rec: ol([`${m`\Delta^{(2)}_{ij} = g_{ii} + g_{jj} - 2g_{ij}`}.`, `${m`J = I - \tfrac1N \mathbf{1}\mathbf{1}^T`}.`, `${m`B = -\tfrac12 J\Delta^{(2)}J = G`}.`, `Souřadnice z ${m`B = V\Lambda V^T`}: ${m`V\Lambda^{1/2}`}.`]),
+    traps: ['J zleva centruje sloupce, zprava řádky.', 'Nezapomeň ' + m`-\tfrac12` + '.'] },
+  R6: { t: 'kNN graf, nejkratší cesta, Isomap', min: 15, solve: solveR6, rand: randR6, cv: [{ P: [[0, 0], [0, 2], [3, 4], [6, 4], [6, 5]] }], ref: ['cvičení 7, př. 6'],
+    rec: ol(['Matice vzdáleností, ke každému bodu seřaď sousedy.', 'Hrana i–j, když j ∈ kNN(i) <b>nebo</b> i ∈ kNN(j).', 'Souvislost: dojdu z každého vrcholu do každého?', 'Dijkstra: vždy rozšiř nejbližší nenavštívený vrchol.', 'Isomap: geodetická vzdálenost = nejkratší cesta v kNN grafu, pak MDS.']),
+    traps: ['Malé k ⇒ nesouvislý graf; velké k ⇒ zkratky přes varietu.', 'Cesta po grafu je vždy ≥ přímá vzdálenost.'] },
+  R7: { t: 't-SNE a UMAP podobnosti', min: 8, solve: solveR7, rand: randR7, cv: [{ x2: [3, 4], rho: 1, sig: 2, s: [.6, .3, .2], pji: .6, pij: .2, N: 5, w: [.8, .5] }], ref: ['cvičení 7, př. 7'],
+    rec: ol([`UMAP: ${m`w_{i \to j} = \exp(-\max\{0, d_{ij} - \rho_i\}/\sigma_i)`}.`, `t-SNE: ${m`p_{j|i} = s_{ij}/\sum_\ell s_{i\ell}`}, součet 1.`, `t-SNE sym.: ${m`p_{ij} = (p_{j|i} + p_{i|j})/(2N)`}.`, `UMAP sym.: ${m`w_{ij} = a + b - ab`}.`]),
+    traps: ['Kalkulačka na ' + m`e^x` + ', ne ' + m`10^x` + '.', 'Hodnoty t-SNE a UMAP nejsou přímo srovnatelné.'] },
+  R8: { t: 'Kterou metodu kdy', min: 5, solve: solveR8, rand: randR8, cv: [{ keys: ['var', 'dis', 'man', 'loc', 'int'] }], ref: ['cvičení 7, př. 8'],
+    rec: ol(['Rozptyl → PCA.', 'Jen vzdálenosti → MDS.', 'Zakřivená varieta → Isomap.', 'Lokální sousedství, vizualizace → t-SNE, UMAP.', 'Zachovat názvy příznaků → výběr příznaků.', 'Nezáporná data, části → NMF. Rychle a se zárukou → náhodná projekce.']), traps: [] },
+  I1: { t: 'Vlastní informace, entropie, rozptyl', min: 10, solve: solveI1, rand: randI1, cv: [{ XY: CVXY, ZY: CVZY, k: 10 }], ref: ['cvičení 8, př. 1–2'],
+    rec: ol([`${m`I(x) = -\log_2 P(x)`} – vzácnější výsledek nese víc.`, `${m`H(X) = -\sum P(x)\log_2 P(x)`}, ${m`0 \log 0 = 0`}.`, 'Binární: max 1 bit při p = ½, 0 při jistotě.', `Přeznačení hodnot entropii nezmění; ${m`\mathrm{Var}(cY) = c^2\,\mathrm{Var}(Y)`}.`]),
+    traps: [m`\log_2 x = \ln x / \ln 2` + '.'] },
+  I2: { t: 'Sdružená a podmíněná entropie', min: 12, solve: solveI2, rand: randI2, cv: [{ XY: CVXY }], ref: ['cvičení 8, př. 3'],
+    rec: ol(['Sdružené: četnost / N.', `${m`P(y \mid x)`}: dělím součtem sloupce.`, `${m`H(Y \mid X) = \sum_x P(x) H(Y \mid X{=}x)`}.`, `Řetízkové pravidlo ${m`H(X, Y) = H(X) + H(Y \mid X) = H(Y) + H(X \mid Y)`}.`]),
+    traps: [m`H(Y \mid X) \leq H(Y)` + ' vždy – kontrola.'] },
+  I3: { t: 'MI, NMI a výběr atributu', min: 12, solve: solveI3, rand: randI3, cv: [{ XY: CVXY, ZY: CVZY }], ref: ['cvičení 8, př. 4'],
+    rec: ol([`${m`I(X;Y) = H(Y) - H(Y \mid X) = H(X) + H(Y) - H(X, Y)`}.`, `${m`${NMIX.replace(/A/g, 'X')}`} (ověř variantu z přednášky).`, 'Lepší atribut = větší MI s cílem, ne větší vlastní entropie.']),
+    traps: ['Nezávislé ⇒ I = 0 (v každém sloupci stejný podíl tříd).'] },
+  I4: { t: 'MI vs. korelace', min: 10, solve: solveI4, rand: randI4, cv: [{ rows: [{ l: 'Krátká', w: -1, s: 0, n: 30 }, { l: 'Střední', w: 0, s: 40, n: 0 }, { l: 'Dlouhá', w: 1, s: 0, n: 30 }] }], ref: ['cvičení 8, př. 5'],
+    rec: ol([`${m`\mathrm{cov} = \mathbb{E}[WY] - \mathbb{E}W\,\mathbb{E}Y`}, ${m`\rho = \mathrm{cov}/(\sigma_W\sigma_Y)`}.`, 'Korelace vidí jen lineární vztah, MI jakýkoli.', 'NMI < 1, když atribut nese víc informace, než Y potřebuje (' + m`H(W) > H(Y)` + ').']), traps: [] },
+  I5: { t: 'Křížová entropie a KL divergence', min: 10, solve: solveI5, rand: randI5, cv: [{ XY: CVXY, Q1: [.5, .5], Q2: [.8, .2] }], ref: ['cvičení 8, př. 6'],
+    rec: ol([`${m`H^\times(P, Q) = -\sum P(y)\log_2 Q(y)`}.`, `${m`D_{KL}(P\|Q) = H^\times(P, Q) - H(P) \geq 0`}, = 0 ⇔ Q = P.`, 'Model s atributem: ztráta ' + m`H(Y \mid X)` + ', zlepšení = ' + m`I(X;Y)` + '.']),
+    traps: ['KL není symetrická: ' + m`D_{KL}(P\|Q) \neq D_{KL}(Q\|P)` + '.', 'Pozor na pořadí (Y = 0, Y = 1) v zadání.'] },
+  I6: { t: 'Huffmanovo kódování', min: 12, solve: solveI6, rand: randI6, cv: [{ kind: 'xy', XY: CVXY }], ref: ['cvičení 8, př. 7'],
+    rec: ol(['Seřaď pravděpodobnosti, spoj dvě nejmenší, opakuj.', 'Kód = cesta od kořene (0/1).', `${m`\bar L = \sum p_i \ell_i`}, ${m`H \leq \bar L < H + 1`}.`, 'Pevná délka ' + m`\lceil\log_2 n\rceil` + '; úspora = rozdíl × počet zpráv.']),
+    traps: ['Kódy nejsou jednoznačné, ale ' + m`\bar L` + ' ano.'] },
+  I7: { t: 'NMI při hodnocení shlukování', min: 5, solve: solveI7, rand: randI7, cv: [{ CY: [[10, 30], [50, 10]], note: 'Tabulka je jen přeznačená tabulka X × Y (C1 = X = 0, C2 = X = 1), proto NMI(C, Y) = NMI(X, Y) z př. 4 bez počítání.' }], ref: ['cvičení 8, př. 8'],
+    rec: ol(['Spočítej H(C), H(Y), H(Y | C), I a NMI.', 'Na jménech shluků nezáleží ⇒ NMI je vůči přeznačení invariantní.']), traps: [] }
+};
+const ORDER = TOPICS.flatMap(t => t.mods);
+
+const CARDS = [
+  ['Metrický prostor', '(X, d), kde d splňuje: d ≥ 0, d(x, y) = 0 ⇔ x = y, symetrii a trojúhelníkovou nerovnost.'],
+  ['Otevřená koule, uzavřená koule, sféra', m`B(x, r) = \{y : d(x, y) < r\}` + ', ' + m`\bar B(x, r) = \{y : d(x, y) \leq r\}` + ', ' + m`S(x, r) = \{y : d(x, y) = r\}` + '.'],
+  ['Topologický prostor', '(X, τ), τ ⊆ 2<sup>X</sup>: ∅, X ∈ τ; libovolná sjednocení a konečné průniky prvků τ jsou v τ.'],
+  ['Otevřená a uzavřená množina', 'Otevřená = prvek τ. Uzavřená = doplněk otevřené. Může být obojí (obojetná).'],
+  ['Báze topologie', 'B ⊆ τ taková, že každá otevřená množina je sjednocením prvků B.'],
+  ['Indukovaná metrická topologie', 'Otevřené množiny jsou sjednocení otevřených koulí; metrika tak „vyrobí“ topologii.'],
+  ['Metrizovatelný prostor', 'Existuje metrika, jejíž indukovaná topologie je přesně τ.'],
+  ['Vnitřek int(A)', 'Největší otevřená množina obsažená v A (sjednocení otevřených podmnožin A).'],
+  ['Uzávěr cl(A)', 'Nejmenší uzavřená množina obsahující A (průnik uzavřených nadmnožin); ' + m`\mathrm{cl}(A) = A \cup A'` + '.'],
+  ['Hranice ∂A', m`\partial A = \mathrm{cl}(A) \setminus \mathrm{int}(A)` + ' – body, v jejichž každém okolí je bod z A i z doplňku.'],
+  ['Hromadný bod', 'x, v jehož každém okolí leží bod A různý od x.'],
+  ['Izolovaný bod', 'x ∈ A, který má okolí bez dalších bodů A.'],
+  ['Souvislý prostor', 'Nedá se rozdělit na dvě disjunktní neprázdné otevřené množiny ⇔ jediné obojetné množiny jsou ∅ a X.'],
+  ['T0, T1, T2', 'T0: body rozliší aspoň jedna otevřená množina. T1: každý má okolí bez druhého. T2: disjunktní okolí.'],
+  ['Pawlakova topologie', 'Topologie generovaná rozkladem U/R: báze = třídy ekvivalence, int = dolní, cl = horní aproximace.'],
+  ['Spojité zobrazení', m`f : X \to Y` + ' je spojité ⇔ vzor každé otevřené množiny v Y je otevřený v X.'],
+  ['Objem D-rozměrné koule', m`V(K_D(r)) = \frac{\pi^{D/2}}{\Gamma(D/2 + 1)} r^D` + '; pro D → ∞ jde k 0.'],
+  ['Eulerova gama funkce', m`\Gamma(n) = (n - 1)!` + ', ' + m`\Gamma(x + 1) = x\Gamma(x)` + ', ' + m`\Gamma(\tfrac12) = \sqrt\pi` + '.'],
+  ['Objemová koncentrace', 'Ve vysoké dimenzi je skoro celý objem koule v tenké slupce u povrchu: ' + m`1 - (1 - \varepsilon)^D \to 1` + '.'],
+  ['Koncentrace normy (shell phenomenon)', 'Normy (a vzdálenosti) náhodných vektorů se soustředí kolem jedné hodnoty: ' + m`\|x\| \approx \sqrt{D\,\mathbb{E}X^2}` + ', ' + m`d_{max}/d_{min} \to 1` + '.'],
+  ['Řídkost prostoru', 'Počet buněk mřížky ' + m`m^D` + ' roste exponenciálně, data pokryjí jen nepatrný zlomek prostoru.'],
+  ['Kosinová podobnost', m`\cos(u, v) = \frac{u \cdot v}{\|u\|\|v\|}` + '; v centrovaných vysokodimenzionálních prostorech → 0.'],
+  ['Výběrová kovarianční matice', m`C = \tfrac{1}{N-1}\tilde X^T \tilde X` + ', kde ' + m`\tilde X` + ' je centrovaná matice.'],
+  ['PCA', 'Projekce na vlastní vektory C s největšími vlastními čísly; podíl rozptylu ' + m`\sum_{i \leq k}\lambda_i / \sum \lambda_i` + '.'],
+  ['Spektrální rozklad', 'Symetrická matice ' + m`C = V\Lambda V^T` + ', V ortonormální vlastní vektory, Λ diagonální vlastní čísla.'],
+  ['Centrování vs. standardizace', 'Centrování odečte průměr; standardizace navíc dělí směrodatnou odchylkou (C → korelační matice).'],
+  ['Náhodná projekce', m`y = Rx` + ' s náhodnou R; ' + m`\mathbb{E}\|y\|^2 = \|x\|^2` + ' (zachování normy ve střední hodnotě).'],
+  ['Johnson–Lindenstraussovo lemma', 'N bodů jde promítnout do ' + m`k = O(\log N/\varepsilon^2)` + ' dimenzí tak, že všechny vzdálenosti se zachovají s chybou ' + m`1 \pm \varepsilon` + '.'],
+  ['NMF', m`X \approx WH` + ' s nezápornými W, H; minimalizuje ' + m`\|X - WH\|_F^2` + '.'],
+  ['Gramova matice', 'Matice skalárních součinů: ' + m`G = \tilde X\tilde X^T` + '; ' + m`d_{ij}^2 = g_{ii} + g_{jj} - 2g_{ij}` + '.'],
+  ['Klasické MDS', 'Ze vzdáleností: ' + m`B = -\tfrac12 J\Delta^{(2)}J` + ', souřadnice ' + m`V\Lambda^{1/2}` + ' z rozkladu B.'],
+  ['Dvojí centrování', m`J\Delta^{(2)}J` + ' s ' + m`J = I - \tfrac1N\mathbf{1}\mathbf{1}^T` + ' – odečte průměry řádků i sloupců, posune počátek do těžiště.'],
+  ['Isomap', 'kNN graf → nejkratší cesty (geodetické vzdálenosti) → klasické MDS.'],
+  ['t-SNE', 'Podobnosti jako pravděpodobnosti sousedství ' + m`p_{ij}` + ', vnoření minimalizuje ' + m`KL(P\|Q)` + ' (Studentovo t v nízké dimenzi).'],
+  ['UMAP', 'Fuzzy graf sousedů s vahami ' + m`w_{i\to j} = e^{-(d - \rho)/\sigma}` + ', symetrizace ' + m`a + b - ab` + ', optimalizuje křížovou entropii.'],
+  ['Vlastní informace', m`I(x) = -\log_2 P(x)` + ' bitů.'],
+  ['Shannonova entropie', m`H(X) = -\sum_x P(x)\log_2 P(x)` + ' – průměrná vlastní informace, nejistota.'],
+  ['Sdružená a podmíněná entropie', m`H(X, Y) = -\sum P(x,y)\log_2 P(x,y)` + ', ' + m`H(Y \mid X) = \sum_x P(x)H(Y \mid X{=}x)` + '.'],
+  ['Řetízkové pravidlo', m`H(X, Y) = H(X) + H(Y \mid X)` + '.'],
+  ['Vzájemná informace', m`I(X;Y) = H(Y) - H(Y \mid X) = H(X) + H(Y) - H(X,Y) \geq 0` + '.'],
+  ['NMI', 'Normalizovaná MI v [0, 1], např. ' + m`\frac{2I}{H(X) + H(Y)}` + '; 1 ⇔ vzájemně jednoznačný vztah.'],
+  ['Křížová entropie', m`H^\times(P, Q) = -\sum P(x)\log_2 Q(x) \geq H(P)` + '.'],
+  ['KL divergence', m`D_{KL}(P\|Q) = \sum P(x)\log_2\frac{P(x)}{Q(x)} = H^\times(P, Q) - H(P) \geq 0` + ', není symetrická.'],
+  ['Informační zisk', 'Pokles entropie cíle po rozdělení podle atributu = ' + m`I(A;Y)` + '.'],
+  ['Huffmanův kód', 'Optimální prefixový kód: opakovaně spojuj dva nejméně pravděpodobné symboly; ' + m`H \leq \bar L < H + 1` + '.']
+];
+
+/* ===================== UI ===================== */
+const KEY = 'mi-speedrun2-v1', NEED = 2;
+let ST = { m: {} };
+try { const s = localStorage.getItem(KEY); if (s) { ST = JSON.parse(s) || ST; if (!ST.m) ST.m = {}; } } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } };
+const MS = id => ST.m[id] || (ST.m[id] = { streak: 0, done: false, ok: 0, bad: 0, seen: false });
+let V = { v: 'home' };
+const PB = {};
+let MOCK = null, timer = null, CARDQ = null, cardFlip = false, resetArm = false;
+
+function gen(id) {
+  const Md = MODS[id];
+  for (let i = 0; i < 8; i++) { try { const d = Md.rand(); if (d) return Md.solve(d); } catch (e) { console.error(e); } }
+  return Md.solve(Md.cv[0]);
+}
+function fmtMin(x) { if (x < 60) return x + ' min'; const h = Math.floor(x / 60), r = x % 60; return h + ' h' + (r ? ' ' + r + ' min' : ''); }
+function statusOf(id) { const s = MS(id); if (s.done) return 'done'; if (s.bad > 0 && s.streak === 0) return 'redo'; if (s.seen) return 'go'; return 'new'; }
+const STLBL = { done: 'zvládnuto', redo: 'k opakování', go: 'rozpracováno', new: 'nezačato' };
+function nextMod() { return ORDER.find(id => statusOf(id) === 'redo') || ORDER.find(id => !MS(id).done); }
+function topicOf(id) { return TOPICS.find(t => t.mods.includes(id)); }
+
+function nav() {
+  const it = [['home', 'Trasa'], ['map', 'Mapa'], ['cards', 'Definice'], ['mock', 'Nanečisto'], ['cheat', 'Tahák']];
+  return `<nav class="nav" aria-label="Hlavní navigace">${it.map(([v, l]) => `<button class="nv${V.v === v || (v === 'home' && V.v === 'mod') ? ' on' : ''}" data-a="go" data-v="${v}">${l}</button>`).join('')}</nav>`;
+}
+function pbHTML(key) {
+  const s = PB[key], p = s.p, n = p.steps.length;
+  let h = `<div class="pb" id="pb-${key}">`;
+  h += `<div class="zad">${p.z}</div><div class="sheet">`;
+  if (!s.shown) h += `<p class="empty">Řešení je schované. Spočítej to celé na papír, pak odkrývej po krocích a porovnávej.</p>`;
+  p.steps.slice(0, s.shown).forEach((x, i) => { h += `<section class="step"><h4>${i + 1}. ${x.t}</h4><div class="body">${x.h}</div></section>`; });
+  h += `</div><div class="bar">`;
+  if (s.shown < n) h += `<button class="btn pri" data-a="next" data-k="${key}">Odkrýt krok ${s.shown + 1} z ${n}</button><button class="btn" data-a="all" data-k="${key}">Odkrýt vše</button>`;
+  else if (s.mode === 'grade') {
+    if (!s.grade) h += `<span class="q">Sedělo všechno, včetně zápisu a zdůvodnění?</span><button class="btn good" data-a="ok" data-k="${key}">Všechno sedí</button><button class="btn bad" data-a="bad" data-k="${key}">Měl jsem chybu</button>`;
+    else h += s.grade === 'ok' ? '<span class="ok">Započteno jako správně.</span>' : '<span class="no">Započteno jako chyba. Počítadlo jde na nulu, tenhle typ se ti vrátí.</span>';
+  }
+  return h + '</div></div>';
+}
+function home() {
+  const done = ORDER.filter(id => MS(id).done).length, rem = sum(ORDER.filter(id => !MS(id).done).map(id => MODS[id].min));
+  const nx2 = nextMod();
+  let h = `<header class="hero"><h1>Speedrun 2: test z MPI, cvičení 5–8</h1>
+  <p class="lead">Zvládnuto <b>${done} z ${ORDER.length}</b> typů příkladů. ${nx2 ? 'Zbývá zhruba ' + fmtMin(rem) + '.' : 'Všechno zvládnuté – dej si zkoušku nanečisto.'}</p>
+  <div class="prog" aria-hidden="true"><span style="width:${100 * done / ORDER.length}%"></span></div></header>
+  <section class="how"><p>Stejně jako minule: každý typ má <b>postup</b>, <b>vzor</b> (vyřešené zadání přímo z tvých cvik) a <b>na papír</b> – nový náhodný příklad, který spočítáš sám a pak kontroluješ krok po kroku. Typ je zvládnutý po ${NEED} příkladech za sebou bez chyby. Na kalkulačce budeš potřebovat ${m`\log_2`}, ${m`e^x`} a odmocniny.</p>
+  ${nx2 ? `<button class="btn pri big" data-a="mod" data-id="${nx2}">Pokračovat: ${MODS[nx2].t}</button>` : `<button class="btn pri big" data-a="go" data-v="mock">Zkouška nanečisto</button>`}</section>`;
+  TOPICS.forEach(t => {
+    h += `<section class="topic"><h2>${t.name} <span class="cv">${t.cv}</span></h2><ul class="mods">`;
+    t.mods.forEach(id => { const Md = MODS[id], s = statusOf(id);
+      h += `<li><button class="mrow" data-a="mod" data-id="${id}"><span class="st st-${s}" title="${STLBL[s]}"></span><span class="mt">${Md.t}</span><span class="mm">${s === 'done' ? 'hotovo' : s === 'redo' ? 'opakovat' : Md.min + ' min'}</span></button></li>`; });
+    h += '</ul></section>';
+  });
+  h += `<p class="legend2"><span class="st st-new"></span> nezačato <span class="st st-go"></span> rozpracováno <span class="st st-redo"></span> k opakování <span class="st st-done"></span> zvládnuto</p>`;
+  h += `<p class="foot"><button class="link" data-a="reset">${resetArm ? 'Opravdu vymazat celý postup?' : 'Vymazat postup'}</button></p>`;
+  return h;
+}
+function modView() {
+  const id = V.id, Md = MODS[id], s = MS(id), tab = V.tab || 'rec', t = topicOf(id);
+  if (!s.seen) { s.seen = true; save(); }
+  let h = `<div class="crumbs"><button class="link" data-a="go" data-v="home">Trasa</button><span class="dim"> / ${t.name}</span></div>
+  <h1 class="mh">${Md.t}</h1><p class="dim">Podle: ${Md.ref.join('; ')}. Odhad ${Md.min} min.</p>`;
+  const tabs = [['rec', 'Postup'], ['vzor', 'Vzor z cvičení'], ['pap', 'Na papír']];
+  h += `<div class="tabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" aria-selected="${tab === k}" class="tab${tab === k ? ' on' : ''}" data-a="tab" data-t="${k}"><span class="tn">${i + 1}</span>${l}</button>`).join('')}</div>`;
+  if (tab === 'rec') {
+    h += `<div class="rec">${Md.rec}</div>`;
+    if (Md.traps.length) h += `<h3>Na co si dát pozor</h3>${ul(Md.traps)}`;
+    h += `<div class="bar"><button class="btn pri" data-a="tab" data-t="vzor">Na vzor z cvičení</button><button class="btn" data-a="tab" data-t="pap">Rovnou na papír</button></div>`;
+  } else if (tab === 'vzor') {
+    h += `<p class="hint">Než odkryješ další krok, zkus si ho napsat sám. Tady se nic nehodnotí.</p>`;
+    Md.cv.forEach((d, i) => { const k = 'v' + id + i; if (!PB[k]) PB[k] = { p: Md.solve(d), shown: 0, mode: 'vzor' }; h += `<h3 class="ref">${Md.ref[i]}</h3>` + pbHTML(k); });
+    h += `<div class="bar"><button class="btn pri" data-a="tab" data-t="pap">Teď sám na papír</button></div>`;
+  } else {
+    const k = 'p' + id;
+    if (!PB[k]) PB[k] = { p: gen(id), shown: 0, mode: 'grade', mod: id };
+    h += `<p class="streak">Za sebou bez chyby: <b>${s.streak} z ${NEED}</b>${s.done ? ' – typ je zvládnutý' : ''}<span class="dots">${range(NEED).map(i => `<i class="${i < s.streak ? 'f' : ''}"></i>`).join('')}</span></p>`;
+    h += pbHTML(k);
+    const nx2 = nextMod();
+    h += `<div class="bar after">`;
+    if (s.done && PB[k].grade) h += nx2 && nx2 !== id ? `<button class="btn pri" data-a="mod" data-id="${nx2}">Další typ: ${MODS[nx2].t}</button>` : `<button class="btn pri" data-a="go" data-v="mock">Zkouška nanečisto</button>`;
+    h += `<button class="btn${!s.done && PB[k].grade ? ' pri' : ''}" data-a="new" data-id="${id}">Jiný příklad</button></div>`;
+    h += `<p class="dim keys">Klávesy: mezerník odkryje další krok, N dá jiný příklad.</p>`;
+  }
+  return h;
+}
+const MOCKSET = () => [Rn.pick(['T1', 'T2', 'T3']), Rn.pick(['T4', 'T5', 'H2']), Rn.pick(['H1', 'H4']), Rn.pick(['R1', 'R5', 'R6']), Rn.pick(['R2', 'R3', 'R4', 'R7']), Rn.pick(['I2', 'I3']), Rn.pick(['I5', 'I6'])];
+function mmss(ms) { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function tick() { const el = document.getElementById('clock'); if (el && MOCK) el.textContent = mmss(Date.now() - MOCK.start); }
+function mockView() {
+  if (!MOCK) return `<h1 class="mh">Zkouška nanečisto</h1><p>Sedm příkladů napříč cvičeními 5–8. Počítej na papír bez postupů a bez taháku, čas běží. Až budeš hotový, odkryješ řešení a ke každému příkladu se poctivě ohodnotíš – výsledek se propíše do trasy.</p><p class="dim">Doporučený čas: 75–90 minut.</p><div class="bar"><button class="btn pri big" data-a="mstart">Spustit nanečisto</button></div>`;
+  if (MOCK.phase === 'work') {
+    let h = `<h1 class="mh">Zkouška nanečisto</h1><p class="clockp">Čas: <b id="clock">${mmss(Date.now() - MOCK.start)}</b></p>`;
+    MOCK.items.forEach((it, i) => { h += `<section class="mq"><h3>Příklad ${i + 1} <span class="dim">${topicOf(it.id).name}</span></h3><div class="zad">${PB[it.k].p.z}</div></section>`; });
+    return h + `<div class="bar"><button class="btn pri big" data-a="mcheck">Hotovo, opravit</button></div>`;
+  }
+  const g = MOCK.items.filter(it => PB[it.k].grade === 'ok').length, gd = MOCK.items.filter(it => PB[it.k].grade).length;
+  let h = `<h1 class="mh">Oprava nanečisto</h1><p>Čas: <b>${mmss(MOCK.end - MOCK.start)}</b>. Ohodnoceno ${gd} z ${MOCK.items.length}, správně ${g}.</p>`;
+  MOCK.items.forEach((it, i) => { h += `<section class="mq"><h3>Příklad ${i + 1} <span class="dim">${MODS[it.id].t}</span></h3>${pbHTML(it.k)}</section>`; });
+  return h + `<div class="bar"><button class="btn pri" data-a="mstart">Nový test nanečisto</button><button class="btn" data-a="go" data-v="home">Zpět na trasu</button></div>`;
+}
+function cardsView() {
+  if (!CARDQ) { CARDQ = Rn.shuffle(range(CARDS.length)); cardFlip = false; }
+  let h = `<h1 class="mh">Definice</h1><p class="dim">Řekni si definici nahlas (nebo napiš), pak ji otoč. Co neumíš, vrátí se za chvíli znovu. Pojmy jsou přesně ty, které cvičení uvádí jako potřebné.</p>`;
+  if (!CARDQ.length) return h + `<div class="card"><p class="cq">Hotovo – všech ${CARDS.length} definic umíš.</p></div><div class="bar"><button class="btn pri" data-a="crestart">Projet znovu</button></div>`;
+  const [q, a] = CARDS[CARDQ[0]];
+  h += `<p class="streak">Zbývá <b>${CARDQ.length}</b> z ${CARDS.length}</p><div class="card"><p class="cq">${q}</p>${cardFlip ? `<p class="ca">${a}</p>` : ''}</div><div class="bar">`;
+  h += cardFlip ? `<button class="btn good" data-a="cok">Uměl jsem</button><button class="btn bad" data-a="cbad">Neuměl jsem</button>` : `<button class="btn pri" data-a="cflip">Ukázat definici</button>`;
+  return h + `</div>`;
+}
+function cheatView() {
+  let h = `<h1 class="mh">Tahák: všechny postupy na jednom místě</h1><p class="dim">Na poslední projetí před testem. <button class="link" data-a="print">Vytisknout</button></p>`;
+  TOPICS.forEach(t => { h += `<section class="ch"><h2>${t.name} <span class="cv">${t.cv}</span></h2>`; t.mods.forEach(id => { const Md = MODS[id]; h += `<h3>${Md.t}</h3><div class="rec">${Md.rec}</div>${Md.traps.length ? '<div class="traps">' + ul(Md.traps) + '</div>' : ''}`; }); h += '</section>'; });
+  return h;
+}
+/* ===================== MAPA ===================== */
+const MAPC = [
+  { t: 'Topologie', s: 'cvičení 5', x: 15, y: 20, w: 220, h: 640 },
+  { t: 'Vysoké dimenze', s: 'cvičení 6', x: 265, y: 20, w: 220, h: 640 },
+  { t: 'Redukce dimenze', s: 'cvičení 7', x: 515, y: 20, w: 220, h: 640 },
+  { t: 'Teorie informace', s: 'cvičení 8', x: 765, y: 20, w: 220, h: 640 }
+];
+const HW = 98;
+const MAPN = {
+  met: { x: 125, y: 100, l: ['Metrický prostor', 'koule, sféra, d(x, y)'], m: ['T1'], d: 'Množina se vzdáleností; otevřené koule z ní dělají topologický prostor.' },
+  tR: { x: 125, y: 190, l: ['int, cl, ∂ v ℝ', 'hromadné, izolované body'], m: ['T1'], d: 'Vnitřek, uzávěr a hranice podmnožin reálné osy.' },
+  tF: { x: 125, y: 280, l: ['Konečná topologie', 'uzavřené, báze, souvislost'], m: ['T2'], d: 'Totéž na konečné množině: všechno se dá vypsat.' },
+  paw: { x: 125, y: 370, l: ['Pawlakova topologie', 'int = R̲, cl = R̄'], m: ['T3'], d: 'Topologie z rozkladu na třídy; navazuje na hrubé množiny z cv3.' },
+  sep: { x: 125, y: 460, l: ['T0, T1, T2', 'metrizovatelnost'], m: ['T4'], d: 'Jak dobře otevřené množiny rozlišují body.' },
+  cont: { x: 125, y: 550, l: ['Spojitost', 'vzory otevřených'], m: ['T5'], d: 'Zobrazení, které „nerozbije“ blízkost.' },
+  norm: { x: 375, y: 100, l: ['Normy L1, L2, L∞', 'normalizace'], m: ['H2'], d: 'Délka vektoru; vzdálenost d(x, y) = ‖x − y‖.' },
+  ball: { x: 375, y: 190, l: ['Objem koule', 'Γ, D → ∞'], m: ['H1'], d: 'Objem jednotkové koule jde s dimenzí k nule.' },
+  shell: { x: 375, y: 280, l: ['Slupka a rohy', '(1 − ε)ᴰ, koule vs. krychle'], m: ['H1'], d: 'Objem je u povrchu koule a v rozích krychle.' },
+  conc: { x: 375, y: 370, l: ['Koncentrace vzdáleností', 'd_max/d_min → 1'], m: ['H3'], d: 'Všechny vzdálenosti se vyrovnají.' },
+  cos: { x: 375, y: 460, l: ['Kosinus → 0', 'skoro kolmé vektory'], m: ['H3'], d: 'Nezávislé centrované vektory jsou ve vysoké dimenzi skoro ortogonální.' },
+  sparse: { x: 375, y: 550, l: ['Řídkost', 'mřížka mᴰ'], m: ['H4'], d: 'Data pokryjí jen zlomek prostoru.' },
+  pca: { x: 625, y: 100, l: ['PCA', 'C, vlastní čísla'], m: ['R1'], d: 'Projekce na směry největšího rozptylu.' },
+  rp: { x: 625, y: 172, l: ['Náhodné projekce', 'E‖y‖² = ‖x‖², JL'], m: ['R2'], d: 'Projekce náhodnou maticí zachová normy v průměru.' },
+  nmf: { x: 625, y: 244, l: ['NMF', 'X ≈ WH ≥ 0'], m: ['R3'], d: 'Rozklad na nezáporné sčítatelné části.' },
+  gram: { x: 625, y: 316, l: ['Gramova matice', 'd² = gᵢᵢ + gⱼⱼ − 2gᵢⱼ'], m: ['R4'], d: 'Skalární součiny objektů nebo atributů.' },
+  mds: { x: 625, y: 388, l: ['Klasické MDS', 'dvojí centrování'], m: ['R5'], d: 'Ze vzdáleností zpět Gramova matice a souřadnice.' },
+  knn: { x: 625, y: 460, l: ['kNN graf, Isomap', 'geodetické vzdálenosti'], m: ['R6'], d: 'Vzdálenost po grafu sousedů místo přímky.' },
+  tsne: { x: 625, y: 532, l: ['t-SNE, UMAP', 'podobnosti sousedů'], m: ['R7'], d: 'Zachovávají lokální okolí, ne globální vzdálenosti.' },
+  pick: { x: 625, y: 604, l: ['Volba metody', 'kdy co použít'], m: ['R8'], d: 'Rozptyl, vzdálenosti, varieta, sousedství, interpretace.' },
+  self: { x: 875, y: 100, l: ['Vlastní informace, H', '−log₂ p'], m: ['I1'], d: 'Překvapení a průměrná nejistota.' },
+  joint: { x: 875, y: 190, l: ['Sdružená, podmíněná H', 'řetízkové pravidlo'], m: ['I2'], d: 'H(X, Y) = H(X) + H(Y | X).' },
+  mi: { x: 875, y: 280, l: ['MI a NMI', 'výběr atributu'], m: ['I3', 'I7'], d: 'Kolik nejistoty o Y ubere znalost atributu.' },
+  corr: { x: 875, y: 370, l: ['MI vs. korelace', 'nelineární vztah'], m: ['I4'], d: 'Korelace vidí jen přímku, MI cokoli.' },
+  ce: { x: 875, y: 460, l: ['Křížová entropie, KL', 'ztráta modelu'], m: ['I5'], d: 'Cena za to, že místo P používám Q.' },
+  huf: { x: 875, y: 550, l: ['Huffmanův kód', 'H ≤ L̄ < H + 1'], m: ['I6'], d: 'Entropie jako dolní mez délky kódu.' }
+};
+const MAPE = [
+  { f: 'met', t: 'norm', n: 1, x: 'Každá norma dává metriku d(x, y) = ‖x − y‖ a ta indukuje topologii. L1, L2 i L∞ dávají na ℝᴰ stejnou topologii (stejné otevřené množiny), liší se tvarem koulí.' },
+  { f: 'norm', t: 'rp', n: 2, x: 'Náhodná projekce zachovává L2 normu ve střední hodnotě; JL lemma říká, kolik dimenzí stačí na zachování všech vzdáleností.' },
+  { f: 'cos', t: 'gram', n: 3, x: 'Gramova matice drží skalární součiny. Kosinus je normovaný skalární součin a vzdálenost z něj spočítáš: d² = gᵢᵢ + gⱼⱼ − 2gᵢⱼ.' },
+  { f: 'conc', t: 'knn', n: 4, x: 'Když se ve vysoké dimenzi vzdálenosti vyrovnají, globální vzdálenosti přestanou nést informaci. Proto Isomap, t-SNE a UMAP věří jen nejbližším sousedům.' },
+  { f: 'sparse', t: 'pca', n: 5, oy: 6, x: 'Řídkost roste jako mᴰ. Redukce dimenze zmenší D, a tím i počet prázdných buněk – data zase „pokryjí“ prostor.' },
+  { f: 'ce', t: 'tsne', n: 6, x: 't-SNE minimalizuje KL divergenci mezi sousedstvími P ve vstupu a Q v nízké dimenzi; UMAP křížovou entropii fuzzy grafů.' },
+  { f: 'mi', t: 'pick', n: 7, x: 'Výběr příznaků podle MI s cílem zachová původní názvy atributů – scénář „chci interpretovatelnost“ z cv7, př. 8.' },
+  { f: 'met', t: 'tR', x: 'Na ℝ s d₂ jsou otevřené množiny sjednocení otevřených intervalů.' },
+  { f: 'tR', t: 'tF', x: 'Stejné pojmy (int, cl, ∂) na konečné množině, kde jde vše vypsat.' },
+  { f: 'tF', t: 'paw', x: 'Pawlakova topologie je konkrétní topologie s bází = třídami.' },
+  { f: 'paw', t: 'sep', x: 'Třída s víc prvky ⇒ body nejdou rozlišit ⇒ není T0.' },
+  { f: 'ball', t: 'shell', x: 'Objem ∝ rᴰ, proto (1 − ε)ᴰ.' },
+  { f: 'shell', t: 'conc', x: 'Body u povrchu ⇒ normy skoro stejné.' },
+  { f: 'conc', t: 'cos', x: 'Skoro stejně dlouhé a skoro kolmé vektory.' },
+  { f: 'gram', t: 'mds', x: 'MDS dvojím centrováním z Δ⁽²⁾ obnoví Gramovu matici.' },
+  { f: 'mds', t: 'knn', x: 'Isomap = kNN graf + nejkratší cesty + MDS.' },
+  { f: 'knn', t: 'tsne', x: 't-SNE i UMAP taky staví na grafu sousedů.' },
+  { f: 'self', t: 'joint', x: 'Entropie dvojice a po zjištění jedné veličiny.' },
+  { f: 'joint', t: 'mi', x: 'I = H(Y) − H(Y | X).' },
+  { f: 'mi', t: 'corr', x: 'MI vs. lineární korelace.' },
+  { f: 'ce', t: 'huf', x: 'Kód navržený pro Q stojí v průměru H×(P, Q) bitů; nejlepší je H(P).' }
+];
+function mapGeom(e) {
+  const A = MAPN[e.f], B = MAPN[e.t], hh = 23;
+  let p0, p3, c1, c2;
+  if (Math.abs(A.x - B.x) < 10) { const dn = B.y > A.y; p0 = [A.x, A.y + (dn ? hh : -hh)]; p3 = [B.x, B.y + (dn ? -hh : hh)]; c1 = p0; c2 = p3; }
+  else { const r = B.x > A.x ? 1 : -1; p0 = [A.x + r * HW, A.y]; p3 = [B.x - r * HW, B.y + (e.oy || 0)]; const mm = (p3[0] - p0[0]) / 2; c1 = [p0[0] + mm, p0[1]]; c2 = [p3[0] - mm, p3[1]]; }
+  const mid = [0, 1].map(k => (p0[k] + 3 * c1[k] + 3 * c2[k] + p3[k]) / 8);
+  return { d: `M${p0} C${c1} ${c2} ${p3}`, mid };
+}
+function mapSVG(sel) {
+  let inc = null;
+  if (sel) inc = sel[0] === 'L' ? MAPE.filter(e => e.n === +sel.slice(1)) : MAPE.filter(e => e.f === sel || e.t === sel);
+  const hot = inc ? new Set(inc.flatMap(e => [e.f, e.t])) : null;
+  let s = `<div class="svgw"><svg class="mm" viewBox="0 0 1000 680" role="img" aria-label="Mapa návazností kapitol">
+  <defs><marker id="mx" class="mkx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="mi" class="mki" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>`;
+  MAPC.forEach(c => { s += `<rect class="mcl" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="14"/><text class="mct" x="${c.x + 14}" y="${c.y + 24}">${c.t}<tspan class="mcs" dx="6">${c.s}</tspan></text>`; });
+  const badges = [];
+  MAPE.forEach(e => {
+    const g = mapGeom(e), on = inc && inc.includes(e), off = inc && !on;
+    s += `<path class="me ${e.n ? 'x' : 'i'}${on ? ' on' : ''}${off ? ' off' : ''}" d="${g.d}" marker-end="url(#${e.n ? 'mx' : 'mi'})"/>`;
+    if (e.n) badges.push(`<g class="mb${off ? ' off' : ''}${sel === 'L' + e.n ? ' sel' : ''}" data-a="msel" data-id="L${e.n}" role="button" tabindex="0" aria-label="Spojení ${e.n}"><circle cx="${g.mid[0]}" cy="${g.mid[1]}" r="12"/><text x="${g.mid[0]}" y="${g.mid[1] + 1}">${e.n}</text></g>`);
+  });
+  Object.entries(MAPN).forEach(([id, N]) => {
+    const cls = sel === id ? 'sel' : hot ? (hot.has(id) ? 'hl' : 'off') : '';
+    s += `<g class="mn ${cls}" data-a="msel" data-id="${id}" role="button" tabindex="0" aria-label="${N.l.join(', ')}"><rect x="${N.x - HW}" y="${N.y - 23}" width="${2 * HW}" height="46" rx="10"/><text class="t1" x="${N.x}" y="${N.y - 8}">${N.l[0]}</text><text class="t2" x="${N.x}" y="${N.y + 10}">${N.l[1]}</text></g>`;
+  });
+  return s + badges.join('') + '</svg></div>';
+}
+function mapView() {
+  const sel = V.sel;
+  let h = `<h1 class="mh">Jak kapitoly navazují</h1><p class="dim">Modré šipky s čísly jsou spojení mezi cvičeními, šedé návaznosti uvnitř cvičení. Klikni na uzel nebo číslo.</p>` + mapSVG(sel);
+  const btns = ms => [...new Set(ms)].map(id => `<button class="btn" data-a="mod" data-id="${id}">Procvičit: ${MODS[id].t}</button>`).join('');
+  if (sel) h += '<div class="mdet">';
+  if (sel && sel[0] === 'L') {
+    const e = MAPE.find(x => x.n === +sel.slice(1)), A = MAPN[e.f], B = MAPN[e.t];
+    h += `<h3>Spojení ${e.n}: ${A.l[0]} → ${B.l[0]}</h3><p>${e.x}</p><div class="bar">${btns([...A.m, ...B.m])}</div>`;
+  } else if (sel) {
+    const N = MAPN[sel], inn = MAPE.filter(e => e.t === sel), out = MAPE.filter(e => e.f === sel);
+    const li = (e, o) => `<li><b>${MAPN[o].l[0]}</b>${e.n ? ' (' + e.n + ')' : ''}: ${e.x}</li>`;
+    h += `<h3>${N.l[0]}</h3><p>${N.d}</p>`;
+    if (inn.length) h += `<p class="mlab">Staví na</p><ul>${inn.map(e => li(e, e.f)).join('')}</ul>`;
+    if (out.length) h += `<p class="mlab">Vede k</p><ul>${out.map(e => li(e, e.t)).join('')}</ul>`;
+    h += `<div class="bar">${btns(N.m)}</div>`;
+  }
+  h += (sel ? '</div>' : '') + '<h2>Hlavní spojení mezi cvičeními</h2><ol class="mlist">';
+  MAPE.filter(e => e.n).forEach(e => { h += `<li><button class="mli${sel === 'L' + e.n ? ' on' : ''}" data-a="msel" data-id="L${e.n}"><b>${e.n}. ${MAPN[e.f].l[0]} → ${MAPN[e.t].l[0]}:</b> ${e.x}</button></li>`; });
+  return h + '</ol><p class="dim">Zpětně k minulému testu: Pawlakova topologie je přesně dolní/horní aproximace z hrubých množin (cv3) a metriky z cv4 jsou to, z čeho cv5 dělá topologii.</p>';
+}
+function typeset(el) {
+  if (!window.renderMathInElement) return;
+  try { renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, output: 'mathml', ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'svg'] }); } catch (e) { console.error(e); }
+}
+function render(keepScroll) {
+  clearInterval(timer);
+  const y = window.scrollY;
+  let h = nav();
+  h += `<main>${V.v === 'home' ? home() : V.v === 'mod' ? modView() : V.v === 'cards' ? cardsView() : V.v === 'mock' ? mockView() : V.v === 'map' ? mapView() : cheatView()}</main>`;
+  const app = document.getElementById('app');
+  app.innerHTML = h; typeset(app);
+  if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  if (V.v === 'mock' && MOCK && MOCK.phase === 'work') timer = setInterval(tick, 1000);
+}
+function grade(k, okk) {
+  const s = PB[k]; if (s.grade) return; s.grade = okk ? 'ok' : 'bad';
+  const ms = MS(s.mod);
+  if (okk) { ms.ok++; ms.streak++; if (ms.streak >= NEED) ms.done = true; } else { ms.bad++; ms.streak = 0; ms.done = false; }
+  save();
+}
+function revealScroll(k) {
+  const el = document.querySelector(`#pb-${k} .step:last-of-type`);
+  if (el) { const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * .7) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, k = b.dataset.k;
+  if (a !== 'reset') resetArm = false;
+  switch (a) {
+    case 'go': V = { v: b.dataset.v }; render(); break;
+    case 'mod': V = { v: 'mod', id: b.dataset.id, tab: MS(b.dataset.id).seen ? 'pap' : 'rec' }; render(); break;
+    case 'tab': V.tab = b.dataset.t; render(); break;
+    case 'next': PB[k].shown++; render(true); revealScroll(k); break;
+    case 'all': PB[k].shown = PB[k].p.steps.length; render(true); break;
+    case 'ok': grade(k, true); render(true); break;
+    case 'bad': grade(k, false); render(true); break;
+    case 'new': delete PB['p' + b.dataset.id]; render(); break;
+    case 'mstart': {
+      const ids = MOCKSET(); MOCK = { start: Date.now(), phase: 'work', items: ids.map((id, i) => ({ id, k: 'm' + Date.now() + i })) };
+      MOCK.items.forEach(it => PB[it.k] = { p: gen(it.id), shown: 0, mode: 'grade', mod: it.id });
+      render(); break; }
+    case 'mcheck': MOCK.phase = 'check'; MOCK.end = Date.now(); render(); break;
+    case 'cflip': cardFlip = true; render(true); break;
+    case 'cok': CARDQ.shift(); cardFlip = false; render(true); break;
+    case 'cbad': { const c = CARDQ.shift(); CARDQ.splice(Math.min(3, CARDQ.length), 0, c); cardFlip = false; render(true); break; }
+    case 'crestart': CARDQ = null; render(); break;
+    case 'msel': V.sel = V.sel === b.dataset.id ? null : b.dataset.id; render(true); break;
+    case 'print': window.print(); break;
+    case 'reset': if (resetArm) { ST = { m: {} }; save(); resetArm = false; Object.keys(PB).forEach(x => delete PB[x]); } else resetArm = true; render(true); break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('button,input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (V.v === 'map' && (e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-a="msel"]')) { e.preventDefault(); e.target.closest('[data-a="msel"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
+  if (V.v !== 'mod' || V.tab !== 'pap') return;
+  const k = 'p' + V.id;
+  if ((e.key === ' ' || e.key === 'ArrowRight') && PB[k] && PB[k].shown < PB[k].p.steps.length) { e.preventDefault(); PB[k].shown++; render(true); revealScroll(k); }
+  else if (e.key === 'n' || e.key === 'N') { delete PB[k]; render(); }
+});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => render()); else render();
+</script>
+</body>
+</html>
+
+</body></html>
