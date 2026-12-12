@@ -1,22 +1,46 @@
-# Tabule – Kapitola 1: Oprava Bloku A + Re-kontrola B1–B3
+# 🎯 Tabule – Cvičení 9: Shlukování
 
-> Průběžný stav v [roadmap.md](roadmap.md). Odpovědi k B1–B3 pošli rovnou do chatu (pod 2 min).
+> Zdroj: [cv09.md](prednasky_cvika/md/cv09.md) · Tahák: [vlastnosti_jak_poznat.md](vlastnosti_jak_poznat.md#-10-shlukování-dendrogramy-dbscan-a-validace--kap-9) · Tracker: [roadmap.md](roadmap.md)
 
----
-
-## 1. Co sedí a kde byl zádrhel (A1–A3)
-
-- **A1:** Dolní závory $\{a, b, c\}$ ✅. Druhá půlka otázky: mezi $b$ a $c$ není hrana (neporovnatelné), takže množina $\{a, b, c\}$ nemá jeden největší prvek $\implies \inf(\{d, e\})$ **neexistuje**.
-- **A2:** $(\mathbb{Z}, \le)$ **je** svaz ($\inf = \min$, $\sup = \max$) ✅. Ale **není** úplný svaz: na číselné ose $\dots < -2 < -1 < 0 < 1 < 2 < \dots$ neexistuje největší ani nejmenší číslo ($\sup(\mathbb{Z})$ neexistuje). *(V $0$ a $1$ se nepotkává — to platí jen pro ohraničené svazy jako $\{0,1\}$.)*
-- **A3 (Proč v $D_n$ rozhoduje $p^2$):**
-  - Komplement $y$ k prvku $x$ v $D_n$ musí splnit dvě věci najednou: $\gcd(x, y) = 1$ (žádný společný prvočinitel) a $\operatorname{lcm}(x, y) = n$ (dohromady všechny prvočinitele $n$).
-  - **$18 = 2 \cdot 3^2$** (obsahuje čtverec $3^2$): vezmi $x = 3$. Aby $\operatorname{lcm}(3, y)$ mělo $3^2$, **musí** $y$ obsahovat $3^2$. Jenže pak mají $3$ a $y$ společného dělitele $3 \implies \gcd(3, y) = 3 \neq 1$. Rozpor $\implies$ **$3$ nemá komplement** $\implies D_{18}$ **NENÍ** Booleova algebra.
-  - **$42 = 2 \cdot 3 \cdot 7$** (každé prvočíslo jen jednou): pro každé $x$ dáš do $y = 42/x$ zbývající prvočísla $\implies$ nepřekrývají se ($\gcd = 1$) a složí $42$ ($\operatorname{lcm} = 42$) $\implies D_{42}$ **JE** Booleova algebra.
+## 📋 Postup (4 kroky)
+- [ ] **1/4 — Příklad 2:** Určení metody a metriky z dendrogramu *(rozehřátí, ~4 min)* ← **TEĎ**
+- [ ] **2/4 — Příklad 1:** Matice $L_1 / L_\infty$ + HAC dendrogramy *(~15 min)*
+- [ ] **3/4 — Příklad 3:** $k$-means a $k$-medoids *(~10 min)*
+- [ ] **4/4 — Příklad 4:** DBSCAN *(~6 min)*
 
 ---
 
-## 2. Rychlá re-kontrola Bloku A (~2 min, bez spoilerů)
+## 🔍 Krok 1 z 4: Příklad 2 — Dendrogramy A–D (~4 min)
 
-- **B1:** Proč v posetu $M$ neexistuje $\inf(\{d, e\})$, i když má $3$ dolní závory $\{a, b, c\}$? *(1 věta)*
-- **B2:** Je $(\mathbb{N}, \le)$ úplný svaz? *(ANO/NE + 1 věta proč)*
-- **B3:** Rozlož $20$ a $10$ na prvočísla. Který ze svazů $(D_{20}, \mid)$ a $(D_{10}, \mid)$ je Booleova algebra, a který $1$ prvek v tom druhém nemá komplement?
+### 📌 Zadání: 5 bodů v rovině
+- $\mathbf{x}_1 = (0, 0)$ · $\mathbf{x}_2 = (1, 2)$ · $\mathbf{x}_3 = (2, 0)$ · $\mathbf{x}_4 = (5, 1)$ · $\mathbf{x}_5 = (6, 3)$
+
+```text
+y
+3 |             5
+2 |   2
+1 |           4
+0 | 1   3
+  +----------------> x
+    0 1 2 3 4 5 6
+```
+
+### 🌲 Zadané dendrogramy A, B, C, D
+| Dendrogram | Pořadí listů zleva | Značky na ose $y$ | Popis sloučení a výšek |
+| :---: | :---: | :---: | :--- |
+| **A** | `1, 2, 3, 4, 5` | `0, 2, 6` | `{1, 2, 3}` sloučeny ve výšce `2`; `{4, 5}` sloučeny ve výšce `2`; finální sloučení `{1, 2, 3} ∪ {4, 5}` ve výšce `6`. |
+| **B** | `1, 3, 2, 4, 5` | `0, 2, 3, 4` | `{1, 3}` sloučeny ve výšce `2`; `{1, 3} ∪ {2}` ve výšce `3`; `{4, 5}` sloučeny ve výšce `3`; finální sloučení `{1, 2, 3} ∪ {4, 5}` ve výšce `4`. |
+| **C** | `1, 3, 2, 4, 5` | `0, 2, 3, 9` | `{1, 3}` sloučeny ve výšce `2`; `{1, 3} ∪ {2}` ve výšce `3`; `{4, 5}` sloučeny ve výšce `3`; finální sloučení `{1, 2, 3} ∪ {4, 5}` ve výšce `9`. |
+| **D** | `1, 2, 3, 4, 5` | `0, 2, 3` | `{1, 2, 3}` sloučeny ve výšce `2`; `{4, 5}` sloučeny ve výšce `2`; finální sloučení `{1, 2, 3} ∪ {4, 5}` ve výšce `3`. |
+
+> **Mini připomínka:**
+> - $L_1(\mathbf{x}, \mathbf{y}) = |x_1 - y_1| + |x_2 - y_2|$ *(Manhattan)*
+> - $L_\infty(\mathbf{x}, \mathbf{y}) = \max(|x_1 - y_1|, |x_2 - y_2|)$ *(Čebyšev)*
+> - **SL** = $\min$ vzdáleností mezi shluky · **CL** = $\max$ vzdáleností mezi shluky
+
+---
+
+### ✏️ Tvoje mikro-úkoly (odpověz sem do chatu)
+1. Spočti $L_1$ a $L_\infty$ pro 3 klíčové dvojice: `(1, 3)`, `(1, 2)`, `(4, 5)`. *(Odhalí, které 2 dendrogramy jsou $L_1$ a které $L_\infty$.)*
+2. Pro finální sloučení `{1, 2, 3}` a `{4, 5}` spočti vzdálenost nejbližší dvojice `(3, 4)` (SL) a nejvzdálenější dvojice `(1, 5)` (CL) v $L_1$ i $L_\infty$.
+3. Přiřaď ke každému písmenu `A, B, C, D` jednu kombinaci z `{SL, CL} × {L1, L∞}`.
