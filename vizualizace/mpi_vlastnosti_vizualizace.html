@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>MPI – Vlastnosti a jak je poznat (Vizuální přehled)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm 9mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --bg-soft: #f8fafc;
+    --ok-bg: #dcfce7;
+    --ok-fg: #166534;
+    --ok-bd: #86efac;
+    --warn-bg: #fef3c7;
+    --warn-fg: #92400e;
+    --warn-bd: #fcd34d;
+    --bad-bg: #fee2e2;
+    --bad-fg: #991b1b;
+    --bad-bd: #fca5a5;
+    --trick-bg: #e0e7ff;
+    --trick-fg: #3730a3;
+    --trick-bd: #a5b4fc;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Segoe UI Symbol', system-ui, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.32;
+    color: var(--ink);
+    background: #fff;
+  }
+  .m {
+    font-family: 'Cambria Math', 'Segoe UI Symbol', 'Times New Roman', serif;
+    font-size: 9.2pt;
+    white-space: nowrap;
+  }
+  .m sub, .m sup {
+    font-size: 68%;
+    line-height: 0;
+  }
+  .page {
+    width: 100%;
+    break-after: page;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0f172a;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border-left: 6px solid var(--acc, #3b82f6);
+  }
+  .hdr-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hdr-num {
+    background: var(--acc, #3b82f6);
+    color: #fff;
+    font-weight: 800;
+    font-size: 10pt;
+    padding: 2px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.4px;
+  }
+  .hdr h1 {
+    margin: 0;
+    font-size: 12.2pt;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+  }
+  .hdr-kap {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #e2e8f0;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .viz-row {
+    display: grid;
+    gap: 7px;
+  }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cols-4 { grid-template-columns: 1.28fr 0.9fr 0.9fr 0.92fr; }
+  .cols-2w { grid-template-columns: 1.25fr 1fr; }
+
+  .vcard {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg-soft);
+    padding: 5px 7px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .vcard-title {
+    width: 100%;
+    font-size: 7.7pt;
+    font-weight: 700;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .vcard svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  h2.sub {
+    margin: 2px 0 0;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-left: 3.5px solid var(--acc, #3b82f6);
+    padding-left: 7px;
+  }
+
+  table.ct {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.1pt;
+    line-height: 1.28;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  table.ct th {
+    background: #1e293b;
+    color: #f8fafc;
+    text-align: left;
+    padding: 4px 7px;
+    font-weight: 700;
+    font-size: 7.9pt;
+  }
+  table.ct td {
+    padding: 3.5px 7px;
+    border-top: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  table.ct tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  table.ct td:first-child {
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .w-20 { width: 20%; }
+  .w-22 { width: 22%; }
+  .w-42 { width: 42%; }
+  .w-40 { width: 40%; }
+  .tc { text-align: center !important; }
+
+  .b {
+    display: inline-block;
+    padding: 0.5px 5px;
+    border-radius: 4px;
+    font-size: 7.3pt;
+    font-weight: 700;
+    line-height: 1.25;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-bd); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+  .b-bad { background: var(--bad-bg); color: var(--bad-fg); border: 1px solid var(--bad-bd); }
+  .b-trick { background: var(--trick-bg); color: var(--trick-fg); border: 1px solid var(--trick-bd); }
+
+  .pill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .pill-box {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 8px;
+    background: #f8fafc;
+    font-size: 8pt;
+  }
+
+  .chk-list {
+    margin: 0;
+    padding: 5px 9px 5px 22px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #f8fafc;
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+  .chk-list li { margin-bottom: 2px; }
+  .chk-list li:last-child { margin-bottom: 0; }
+
+  .callout {
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 8.1pt;
+    line-height: 1.3;
+    border-left: 5px solid;
+  }
+  .callout strong.ctag {
+    text-transform: uppercase;
+    font-size: 7.3pt;
+    letter-spacing: 0.4px;
+    margin-right: 5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #fff;
+  }
+  .c-tip { background: #ecfdf5; border-color: #10b981; color: #064e3b; }
+  .c-tip .ctag { background: #059669; }
+  .c-warn { background: #fef2f2; border-color: #ef4444; color: #7f1d1d; }
+  .c-warn .ctag { background: #dc2626; }
+  .c-imp { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; }
+  .c-imp .ctag { background: #2563eb; }
+  .c-note { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+  .c-note .ctag { background: #d97706; }
+
+  .muted { color: var(--muted); font-size: 7.8pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page" style="--acc:#2563eb;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">01 / 10</span>
+      <h1>Hasseovy diagramy, Posety a Svazy</h1>
+    </div>
+    <span class="hdr-kap">Kap. 1</span>
+  </header>
+
+  <div class="viz-row cols-4">
+    <!-- Card 1: Poset & Zavory -->
+    <div class="vcard">
+      <div class="vcard-title"><span>Poset &amp; Závory (<span class="m">A ⊆ P</span>)</span><span class="b b-ok">OK</span></div>
+      <svg viewBox="0 0 215 132" font-family="Segoe UI, Cambria Math, sans-serif">
+        <ellipse cx="102" cy="68" rx="43" ry="29" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="142" y="96" font-size="9.5" font-weight="700" fill="#1d4ed8">A</text>
+        <line x1="102" y1="16" x2="72" y2="54" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="102" y1="16" x2="132" y2="54" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="72" y1="54" x2="102" y2="82" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="132" y1="54" x2="102" y2="82" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="102" y1="82" x2="102" y2="114" stroke="#64748b" stroke-width="1.6"/>
+        <circle cx="102" cy="16" r="6.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="72" cy="54" r="6.5" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="132" cy="54" r="6.5" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="102" cy="82" r="6.5" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="102" cy="114" r="6.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="112" y="19" font-size="8.3" font-weight="700" fill="#0f172a">horní závora = sup(A)</text>
+        <text x="5" y="57" font-size="7.8" font-weight="700" fill="#1e40af">max A (2×)</text>
+        <text x="149" y="57" font-size="7.8" font-weight="700" fill="#1e40af">největší ∄</text>
+        <text x="6" y="86" font-size="7.8" font-weight="700" fill="#1e40af">min = nejmenší</text>
+        <text x="112" y="117" font-size="8.3" font-weight="700" fill="#0f172a">dolní závora (mimo A)</text>
+      </svg>
+    </div>
+
+    <!-- Card 2: Motylek -->
+    <div class="vcard">
+      <div class="vcard-title"><span>Motýlek / X</span><span class="b b-bad">NENÍ svaz</span></div>
+      <svg viewBox="0 0 140 132" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="38" y1="24" x2="38" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+        <line x1="102" y1="24" x2="102" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+        <line x1="38" y1="24" x2="102" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+        <line x1="102" y1="24" x2="38" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="38" cy="24" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="102" cy="24" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="38" cy="96" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="102" cy="96" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="38" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#7f1d1d">d</text>
+        <text x="102" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#7f1d1d">e</text>
+        <text x="38" y="99" text-anchor="middle" font-size="9" font-weight="700" fill="#7f1d1d">b</text>
+        <text x="102" y="99" text-anchor="middle" font-size="9" font-weight="700" fill="#7f1d1d">c</text>
+        <text x="70" y="122" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">sup(b,c) ∄ (d ∥ e)</text>
+      </svg>
+    </div>
+
+    <!-- Card 3: N5 -->
+    <div class="vcard">
+      <div class="vcard-title"><span>Pentagon N<sub>5</sub></span><span class="b b-bad">NE mod.</span></div>
+      <svg viewBox="0 0 140 132" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="70" y1="15" x2="32" y2="45" stroke="#475569" stroke-width="1.7"/>
+        <line x1="32" y1="45" x2="32" y2="79" stroke="#dc2626" stroke-width="2.2"/>
+        <line x1="32" y1="79" x2="70" y2="107" stroke="#475569" stroke-width="1.7"/>
+        <line x1="70" y1="15" x2="108" y2="62" stroke="#475569" stroke-width="1.7"/>
+        <line x1="108" y1="62" x2="70" y2="107" stroke="#475569" stroke-width="1.7"/>
+        <circle cx="70" cy="15" r="8" fill="#fff" stroke="#0f172a" stroke-width="1.7"/>
+        <circle cx="32" cy="45" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="32" cy="79" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="108" cy="62" r="8" fill="#fff" stroke="#0f172a" stroke-width="1.7"/>
+        <circle cx="70" cy="107" r="8" fill="#fff" stroke="#0f172a" stroke-width="1.7"/>
+        <text x="70" y="18" text-anchor="middle" font-size="8.5" font-weight="700">1</text>
+        <text x="32" y="48" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">c</text>
+        <text x="32" y="82" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">a</text>
+        <text x="108" y="65" text-anchor="middle" font-size="8.5" font-weight="700">b</text>
+        <text x="70" y="110" text-anchor="middle" font-size="8.5" font-weight="700">0</text>
+        <text x="70" y="125" text-anchor="middle" font-size="8.3" font-weight="700" fill="#991b1b">a &lt; c, asym. větve</text>
+      </svg>
+    </div>
+
+    <!-- Card 4: M3 -->
+    <div class="vcard">
+      <div class="vcard-title"><span>Diamant M<sub>3</sub></span><span class="b b-warn">NE dist.</span></div>
+      <svg viewBox="0 0 140 132" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="70" y1="15" x2="28" y2="61" stroke="#475569" stroke-width="1.7"/>
+        <line x1="70" y1="15" x2="70" y2="61" stroke="#475569" stroke-width="1.7"/>
+        <line x1="70" y1="15" x2="112" y2="61" stroke="#475569" stroke-width="1.7"/>
+        <line x1="28" y1="61" x2="70" y2="107" stroke="#475569" stroke-width="1.7"/>
+        <line x1="70" y1="61" x2="70" y2="107" stroke="#475569" stroke-width="1.7"/>
+        <line x1="112" y1="61" x2="70" y2="107" stroke="#475569" stroke-width="1.7"/>
+        <circle cx="70" cy="15" r="8" fill="#fff" stroke="#0f172a" stroke-width="1.7"/>
+        <circle cx="28" cy="61" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <circle cx="70" cy="61" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <circle cx="112" cy="61" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <circle cx="70" cy="107" r="8" fill="#fff" stroke="#0f172a" stroke-width="1.7"/>
+        <text x="70" y="18" text-anchor="middle" font-size="8.5" font-weight="700">1</text>
+        <text x="28" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">a</text>
+        <text x="70" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">b</text>
+        <text x="112" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">c</text>
+        <text x="70" y="110" text-anchor="middle" font-size="8.5" font-weight="700">0</text>
+        <text x="70" y="125" text-anchor="middle" font-size="8.1" font-weight="700" fill="#92400e">modulární, ale a∧(b∨c)≠</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Jak poznat poset <span class="m">(P, ≤)</span> a číst Hasseův diagram</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Vlastnost / Pojem</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Poset</td><td>Relace je <strong>RE + AN + TR</strong>. V diagramu: žádné smyčky, žádné cykly, hrana <span class="m">a → b</span> jen pro přímé pokrytí <span class="m">a ⋖ b</span> (<span class="m">b</span> výše).</td><td><span class="b b-bad">PAST</span> Tranzitivní zkratka (např. <span class="m">1 → 4</span> přes <span class="m">2</span>) → špatně nakreslený diagram.</td></tr>
+      <tr><td>Minimální / Maximální <span class="m">v A ⊆ P</span></td><td>Koukej <strong>jen dovnitř <span class="m">A</span></strong>. Prvek, pod/nad kterým v <span class="m">A</span> už nic neleží.</td><td><span class="b b-warn">POZOR</span> Může jich být <strong>více</strong> (neporovnatelné špičky/dna).</td></tr>
+      <tr><td>Nejmenší / Největší <span class="m">v A ⊆ P</span></td><td>Koukej <strong>jen dovnitř <span class="m">A</span></strong>. Jeden prvek pod/nad <strong>všemi</strong> prvky <span class="m">A</span>.</td><td><span class="b b-warn">POZOR</span> Max <strong>1</strong> (často neexistuje). Existuje-li → rovnou <span class="m">inf(A) / sup(A)</span>.</td></tr>
+      <tr><td>Dolní / Horní závory <span class="m">A ⊆ P</span></td><td>Koukej <strong>do celého <span class="m">P</span></strong> (i mimo <span class="m">A</span>!). Všechny prvky pod/nad celým <span class="m">A</span>.</td><td><span class="b b-bad">PAST</span> Zapomenout na prvky z <span class="m">P \ A</span> nebo na samotné prvky z <span class="m">A</span>.</td></tr>
+      <tr><td><span class="m">inf(A) / sup(A)</span></td><td><strong>Největší</strong> dolní / <strong>nejmenší</strong> horní závora. <span class="b b-trick">TRIK</span> V <span class="m">(D<sub>n</sub>, |)</span>: <span class="m">inf = gcd, sup = lcm</span>.</td><td><span class="b b-bad">PAST</span> Remíza 2 neporovnatelných kandidátů → <span class="m">inf/sup</span> <strong>NEEXISTUJE</strong>! Nikdy nepíšeš 2 prvky.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Vlastnosti svazů z Hasseova diagramu</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Vlastnost</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Svaz</td><td>Pro <strong>každou dvojici</strong> <span class="m">{x,y}</span> existuje jediné <span class="m">inf</span> i jediné <span class="m">sup</span>.</td><td><span class="b b-bad">PAST</span> Tvar <strong>„motýlek / X“</strong> (2 body pod 2 body bez společného vítěze) → <strong>NENÍ svaz</strong>.</td></tr>
+      <tr><td>Podsvaz <span class="m">(S ⊆ L)</span></td><td><span class="m">S</span> uzavřené na operace původního svazu: <span class="m">inf<sub>S</sub> = inf<sub>L</sub></span> a <span class="m">sup<sub>S</sub> = sup<sub>L</sub></span> zůstanou v <span class="m">S</span>.</td><td><span class="b b-bad">PAST</span> <span class="m">S</span> samo vypadá jako svaz, ale bližší závora v <span class="m">L</span> leží mimo <span class="m">S</span> → <strong>NENÍ podsvaz</strong>.</td></tr>
+      <tr><td>Ohraničený svaz</td><td>Celý diagram má jediné dno <span class="m">0</span> (nejmenší) a jediný strop <span class="m">1</span> (největší).</td><td><span class="b b-warn">POZOR</span> Konečný <span class="m">D<sub>n</sub></span> má vždy <span class="m">0=1, 1=n</span>. Svaz ≠ ohraničený (<span class="m">(ℕ<sup>+</sup>, |)</span> nemá <span class="m">1</span>).</td></tr>
+      <tr><td>Úplný svaz</td><td><span class="m">inf</span> i <span class="m">sup</span> existuje pro <strong>každou</strong> <span class="m">S ⊆ L</span> (i <span class="m">∅</span>, i nekonečnou). <span class="b b-trick">TRIK</span> Každý konečný svaz <strong>JE úplný</strong>.</td><td><span class="b b-bad">PAST</span> Nekonečný svaz bez <span class="m">0</span> nebo <span class="m">1</span> (např. <span class="m">(ℕ<sup>+</sup>, |), (ℝ, ≤)</span>) → <strong>NENÍ úplný</strong>.</td></tr>
+      <tr><td>Modulární svaz</td><td>V diagramu <strong>NEEXISTUJE</strong> podsvaz <strong><span class="m">N<sub>5</sub></span></strong> (pentagon: asymetrické větve délky 2 a 3 mezi dnem a stropem).</td><td><span class="b b-bad">PAST</span> Stačí najít 5 prvků tvořících <span class="m">N<sub>5</sub></span> (i bez přímých hran, pokud platí <span class="m">∧,∨</span> v <span class="m">L</span>) → <strong>NENÍ modulární</strong>.</td></tr>
+      <tr><td>Distributivní svaz</td><td><strong>NEEXISTUJE</strong> podsvaz <strong><span class="m">N<sub>5</sub></span></strong> ani <strong><span class="m">M<sub>3</sub></span></strong> (diamant). <span class="b b-trick">TRIK</span> Každý řetězec i každé <span class="m">D<sub>n</sub></span> <strong>JE distributivní</strong>.</td><td><span class="b b-warn">POZOR</span> Nedistributivní svaz je buď nemodulární (<span class="m">N<sub>5</sub></span>), nebo modulární s <span class="m">M<sub>3</sub></span>.</td></tr>
+      <tr><td>Komplementární svaz</td><td>Ohraničený + pro každé <span class="m">a</span> existuje <span class="m">a′: a∧a′=0, a∨a′=1</span>. <span class="b b-trick">TRIK</span> <span class="m">D<sub>n</sub></span>: komp. <span class="m">⇔ n</span> <strong>bezčtvercové</strong> (žádné <span class="m">p<sup>2</sup>|n</span>).</td><td><span class="b b-ok">D<sub>30</sub></span> (<span class="m">2·3·5</span>) → ANO. <span class="b b-bad">D<sub>12</sub></span> (<span class="m">2<sup>2</sup>·3</span>) → NE (<span class="m">2</span> nemá komplement: <span class="m">gcd(2,3)=1</span>, ale <span class="m">lcm(2,3)=6 ≠ 12</span>).</td></tr>
+      <tr><td>Booleova algebra</td><td><strong>Distributivní + Komplementární</strong> (ohraničený) svaz. <span class="b b-trick">TRIK</span> Konečná: <span class="m">|B| = 2<sup>k</sup></span>, diagram = <span class="m">k</span>-krychle.</td><td><span class="b b-warn">POZOR</span> Atomy = prvky pokrývající přímo dno <span class="m">0</span>. Prvek <span class="m">0</span> sám atom <strong>NENÍ</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-tip">
+    <strong class="ctag">Tip · Rychlotest D<sub>n</sub></strong>
+    Každé <span class="m">D<sub>n</sub></span> je <span class="b b-ok">konečný úplný ohraničený distributivní svaz</span>. Jediná věc, co se láme, je <strong>komplementarita / Booleova algebra</strong>: rozlož <span class="m">n</span> na prvočísla — žádný exponent <span class="m">≥ 2 ⇒</span> <span class="b b-ok">Booleova algebra</span>!
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page" style="--acc:#0ea5e9;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">02 / 10</span>
+      <h1>Binární relace, ekvivalence a kongruence</h1>
+    </div>
+    <span class="hdr-kap">Kap. 1</span>
+  </header>
+
+  <div class="viz-row cols-2w">
+    <div class="vcard">
+      <div class="vcard-title"><span>Vizuální vzory: Matice <span class="m">M</span> &amp; Orientovaný graf</span><span class="muted">3×3 matice + 3 uzly</span></div>
+      <svg viewBox="0 0 360 156" font-family="Segoe UI, Cambria Math, sans-serif">
+        <defs>
+          <marker id="arrB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker>
+          <marker id="arrG" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#059669"/></marker>
+          <marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+        </defs>
+        <!-- Tile 1: RE -->
+        <g transform="translate(4,4)">
+          <rect width="112" height="70" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <text x="6" y="13" font-size="8.2" font-weight="700" fill="#0369a1">RE (diag = 1)</text>
+          <g transform="translate(7,19)" font-size="8" text-anchor="middle" font-weight="700">
+            <rect x="0" y="0" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="6.5" y="9.5">1</text>
+            <rect x="13" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="9.5" fill="#94a3b8">·</text>
+            <rect x="26" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="9.5" fill="#94a3b8">·</text>
+            <rect x="0" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="22.5" fill="#94a3b8">·</text>
+            <rect x="13" y="13" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="19.5" y="22.5">1</text>
+            <rect x="26" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="22.5" fill="#94a3b8">·</text>
+            <rect x="0" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="35.5" fill="#94a3b8">·</text>
+            <rect x="13" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="35.5" fill="#94a3b8">·</text>
+            <rect x="26" y="26" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="32.5" y="35.5">1</text>
+          </g>
+          <path d="M 65 33 C 56 19, 75 19, 70 33" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#arrG)"/>
+          <path d="M 91 33 C 82 19, 101 19, 96 33" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#arrG)"/>
+          <circle cx="68" cy="39" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+          <circle cx="94" cy="39" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+          <text x="80" y="62" text-anchor="middle" font-size="7" fill="#065f46">všude smyčka</text>
+        </g>
+
+        <!-- Tile 2: IR -->
+        <g transform="translate(124,4)">
+          <rect width="112" height="70" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <text x="6" y="13" font-size="8.2" font-weight="700" fill="#b91c1c">IR (diag = 0)</text>
+          <g transform="translate(7,19)" font-size="8" text-anchor="middle" font-weight="700">
+            <rect x="0" y="0" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="6.5" y="9.5">0</text>
+            <rect x="13" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="9.5" fill="#94a3b8">·</text>
+            <rect x="26" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="9.5" fill="#94a3b8">·</text>
+            <rect x="0" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="22.5" fill="#94a3b8">·</text>
+            <rect x="13" y="13" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="19.5" y="22.5">0</text>
+            <rect x="26" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="22.5" fill="#94a3b8">·</text>
+            <rect x="0" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="35.5" fill="#94a3b8">·</text>
+            <rect x="13" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="35.5" fill="#94a3b8">·</text>
+            <rect x="26" y="26" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="32.5" y="35.5">0</text>
+          </g>
+          <circle cx="66" cy="39" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+          <circle cx="94" cy="39" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+          <line x1="71" y1="39" x2="88" y2="39" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrB)"/>
+          <text x="80" y="62" text-anchor="middle" font-size="7" fill="#991b1b">žádné smyčky</text>
+        </g>
+
+        <!-- Tile 3: SY -->
+        <g transform="translate(244,4)">
+          <rect width="112" height="70" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <text x="6" y="13" font-size="8.2" font-weight="700" fill="#0369a1">SY (M = Mᵀ)</text>
+          <g transform="translate(7,19)" font-size="8" text-anchor="middle" font-weight="700">
+            <rect x="0" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="9.5" fill="#94a3b8">·</text>
+            <rect x="13" y="0" width="13" height="13" fill="#bae6fd" stroke="#94a3b8"/><text x="19.5" y="9.5">1</text>
+            <rect x="26" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="9.5">0</text>
+            <rect x="0" y="13" width="13" height="13" fill="#bae6fd" stroke="#94a3b8"/><text x="6.5" y="22.5">1</text>
+            <rect x="13" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="22.5" fill="#94a3b8">·</text>
+            <rect x="26" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="22.5">0</text>
+            <rect x="0" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="35.5">0</text>
+            <rect x="13" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="35.5">0</text>
+            <rect x="26" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="35.5" fill="#94a3b8">·</text>
+          </g>
+          <circle cx="64" cy="39" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+          <circle cx="96" cy="39" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+          <path d="M 69 35 Q 80 27 91 35" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#arrB)"/>
+          <path d="M 91 43 Q 80 51 69 43" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#arrB)"/>
+          <text x="56" y="64" text-anchor="middle" font-size="6.9" fill="#0369a1">obousměrné hrany</text>
+        </g>
+
+        <!-- Tile 4: AS -->
+        <g transform="translate(4,80)">
+          <rect width="112" height="70" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <text x="6" y="13" font-size="8.2" font-weight="700" fill="#7c2d12">AS (diag 0 + jednosm.)</text>
+          <g transform="translate(7,18)" font-size="8" text-anchor="middle" font-weight="700">
+            <rect x="0" y="0" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="6.5" y="9.5">0</text>
+            <rect x="13" y="0" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="19.5" y="9.5">1</text>
+            <rect x="26" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="9.5">0</text>
+            <rect x="0" y="13" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="6.5" y="22.5">0</text>
+            <rect x="13" y="13" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="19.5" y="22.5">0</text>
+            <rect x="26" y="13" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="32.5" y="22.5">1</text>
+            <rect x="0" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="35.5">0</text>
+            <rect x="13" y="26" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="19.5" y="35.5">0</text>
+            <rect x="26" y="26" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="32.5" y="35.5">0</text>
+          </g>
+          <circle cx="64" cy="38" r="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.3"/>
+          <circle cx="96" cy="38" r="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.3"/>
+          <line x1="70" y1="38" x2="89" y2="38" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arrB)"/>
+          <text x="56" y="64" text-anchor="middle" font-size="6.8" fill="#9a3412">bez smyček &amp; 2-cyklů</text>
+        </g>
+
+        <!-- Tile 5: AN -->
+        <g transform="translate(124,80)">
+          <rect width="112" height="70" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <text x="6" y="13" font-size="8.2" font-weight="700" fill="#1d4ed8">AN (smyčky OK!)</text>
+          <g transform="translate(7,18)" font-size="8" text-anchor="middle" font-weight="700">
+            <rect x="0" y="0" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="6.5" y="9.5">1</text>
+            <rect x="13" y="0" width="13" height="13" fill="#bae6fd" stroke="#94a3b8"/><text x="19.5" y="9.5">1</text>
+            <rect x="26" y="0" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="9.5">0</text>
+            <rect x="0" y="13" width="13" height="13" fill="#fecaca" stroke="#94a3b8"/><text x="6.5" y="22.5">0</text>
+            <rect x="13" y="13" width="13" height="13" fill="#bbf7d0" stroke="#94a3b8"/><text x="19.5" y="22.5">1</text>
+            <rect x="26" y="13" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="22.5">0</text>
+            <rect x="0" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="6.5" y="35.5">0</text>
+            <rect x="13" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="19.5" y="35.5">0</text>
+            <rect x="26" y="26" width="13" height="13" fill="#f8fafc" stroke="#94a3b8"/><text x="32.5" y="35.5" fill="#94a3b8">·</text>
+          </g>
+          <path d="M 62 32 C 53 18, 72 18, 67 32" fill="none" stroke="#059669" stroke-width="1.3" marker-end="url(#arrG)"/>
+          <circle cx="65" cy="38" r="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+          <circle cx="96" cy="38" r="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+          <line x1="71" y1="38" x2="89" y2="38" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arrB)"/>
+          <text x="56" y="64" text-anchor="middle" font-size="6.8" fill="#1e40af">bez 2-cyklů (smyčka OK)</text>
+        </g>
+
+        <!-- Tile 6: TR -->
+        <g transform="translate(244,80)">
+          <rect width="112" height="70" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <text x="6" y="13" font-size="8.2" font-weight="700" fill="#6d28d9">TR (M² ≤ M)</text>
+          <circle cx="24" cy="48" r="5.5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/>
+          <circle cx="56" cy="24" r="5.5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/>
+          <circle cx="88" cy="48" r="5.5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/>
+          <text x="24" y="51" text-anchor="middle" font-size="7.5" font-weight="700">x</text>
+          <text x="56" y="27" text-anchor="middle" font-size="7.5" font-weight="700">y</text>
+          <text x="88" y="51" text-anchor="middle" font-size="7.5" font-weight="700">z</text>
+          <line x1="29" y1="44" x2="50" y2="28" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrB)"/>
+          <line x1="62" y1="28" x2="82" y2="44" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrB)"/>
+          <line x1="30" y1="48" x2="81" y2="48" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrG)"/>
+          <text x="56" y="64" text-anchor="middle" font-size="7" font-weight="700" fill="#065f46">přímá zkratka x→z</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Kongruence: zachování operace</span><span class="b b-bad">1 protipříklad stačí</span></div>
+      <svg viewBox="0 0 265 156" font-family="Segoe UI, Cambria Math, sans-serif">
+        <rect x="8" y="10" width="92" height="58" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+        <text x="54" y="24" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">Třída C₁ ([a₁]ε)</text>
+        <circle cx="34" cy="45" r="10" fill="#fff" stroke="#2563eb" stroke-width="1.3"/><text x="34" y="48" text-anchor="middle" font-size="8.5" font-weight="700">a₁</text>
+        <circle cx="74" cy="45" r="10" fill="#fff" stroke="#2563eb" stroke-width="1.3"/><text x="74" y="48" text-anchor="middle" font-size="8.5" font-weight="700">a₂</text>
+
+        <rect x="8" y="80" width="92" height="58" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.4"/>
+        <text x="54" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730a3">Třída C₂ ([b₁]ε)</text>
+        <circle cx="34" cy="115" r="10" fill="#fff" stroke="#4f46e5" stroke-width="1.3"/><text x="34" y="118" text-anchor="middle" font-size="8.5" font-weight="700">b₁</text>
+        <circle cx="74" cy="115" r="10" fill="#fff" stroke="#4f46e5" stroke-width="1.3"/><text x="74" y="118" text-anchor="middle" font-size="8.5" font-weight="700">b₂</text>
+
+        <line x1="102" y1="38" x2="145" y2="38" stroke="#059669" stroke-width="1.5" marker-end="url(#arrG)"/>
+        <line x1="102" y1="108" x2="145" y2="50" stroke="#059669" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+        <rect x="148" y="10" width="110" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="203" y="25" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">🟢 KONGRUENCE</text>
+        <text x="203" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">a₁∘b₁  ~  a₂∘b₂</text>
+        <text x="203" y="57" text-anchor="middle" font-size="7.7" fill="#166534">padnou do STEJNÉ třídy</text>
+
+        <line x1="102" y1="52" x2="145" y2="106" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrR)"/>
+        <line x1="102" y1="120" x2="145" y2="120" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrR)"/>
+        <rect x="148" y="80" width="110" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="203" y="95" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">🔴 NENÍ KONGRUENCE</text>
+        <text x="203" y="112" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">a₁∘b₁  ≁  a₂∘b₂</text>
+        <text x="203" y="127" text-anchor="middle" font-size="7.7" fill="#991b1b">padnou do RŮZNÝCH tříd</text>
+        <text x="132" y="152" text-anchor="middle" font-size="7.6" fill="#475569">Ekvivalence ε rozbíjí X na disjunktní třídy X/ε</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Přehled 7 vlastností binární relace <span class="m">R</span> na <span class="m">X</span></h2>
+  <table class="ct">
+    <thead><tr><th class="w-20">Vlastnost</th><th>V párech</th><th>V matici relace <span class="m">M</span></th><th>V orientovaném grafu</th></tr></thead>
+    <tbody>
+      <tr><td>Reflexivní (RE)</td><td><span class="m">∀x: (x,x) ∈ R</span></td><td>Celá hlavní diagonála <span class="m">= 1</span></td><td>Smyčka v <strong>každém</strong> vrcholu</td></tr>
+      <tr><td>Ireflexivní (IR)</td><td><span class="m">∀x: (x,x) ∉ R</span></td><td>Celá hlavní diagonála <span class="m">= 0</span></td><td>Žádné smyčky</td></tr>
+      <tr><td>Symetrická (SY)</td><td><span class="m">(x,y) ∈ R ⇒ (y,x) ∈ R</span></td><td>Matice symetrická (<span class="m">M = M<sup>T</sup></span>)</td><td>Každá hrana mezi různými obousměrná</td></tr>
+      <tr><td>Asymetrická (AS)</td><td><span class="m">(x,y) ∈ R ⇒ (y,x) ∉ R</span></td><td>Diagonála <span class="m">0</span> + nikdy <span class="m">M<sub>ij</sub> = M<sub>ji</sub> = 1</span></td><td>Bez smyček a bez obousměrných hran</td></tr>
+      <tr><td>Antisymetrická (AN)</td><td><span class="m">(x,y),(y,x) ∈ R ⇒ x = y</span></td><td>Mimo diagonálu nikdy <span class="m">M<sub>ij</sub> = M<sub>ji</sub> = 1</span></td><td>Bez 2-cyklů (<strong>smyčky povoleny!</strong>)</td></tr>
+      <tr><td>Tranzitivní (TR)</td><td><span class="m">(x,y),(y,z) ∈ R ⇒ (x,z) ∈ R</span></td><td><span class="m">M<sup>2</sup> ≤ M</span> (booleovsky)</td><td>Každá cesta délky 2 má přímou zkratku</td></tr>
+      <tr><td>Úplná (ÚP)</td><td><span class="m">∀x,y: (x,y) ∈ R ∨ (y,x) ∈ R</span></td><td><span class="m">M<sub>ij</sub> = 1</span> nebo <span class="m">M<sub>ji</sub> = 1</span> (+ diag. <span class="m">1</span>)</td><td>Každá dvojice spojena alespoň 1 směrem</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Stavebnice kombinovaných relací</h2>
+  <div class="pill-grid">
+    <div class="pill-box"><span class="b b-ok">Tolerance</span> <strong>RE + SY</strong> — třídy podobnosti se mohou překrývat.</div>
+    <div class="pill-box"><span class="b b-ok">Ekvivalence ε</span> <strong>RE + SY + TR</strong> → dělí <span class="m">X</span> na disjunktní třídy <span class="m">[a]<sub>ε</sub></span> (faktorová <span class="m">X/ε</span>).</div>
+    <div class="pill-box"><span class="b b-ok">Poset</span> <strong>RE + AN + TR</strong> — částečné uspořádání (Hasseův diagram).</div>
+    <div class="pill-box"><span class="b b-warn">Kongruence na algebře</span> Ekvivalence + zachovává operace: <span class="m">(a<sub>1</sub>,a<sub>2</sub>),(b<sub>1</sub>,b<sub>2</sub>)∈ε ⇒ (a<sub>1</sub>∘b<sub>1</sub>, a<sub>2</sub>∘b<sub>2</sub>)∈ε</span>.</div>
+  </div>
+
+  <div class="callout c-warn">
+    <strong class="ctag">Past · Test vyvrácení kongruence</strong>
+    Vezmi 2 dvojice ze stejných tříd ekvivalence, proveď operaci → spadnou výsledky do <strong>různých</strong> tříd? <span class="b b-bad">NENÍ kongruence</span> (stačí 1 protipříklad).
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page" style="--acc:#8b5cf6;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">03 / 10</span>
+      <h1>Binární operace, Cayleyho tabulky a algebry</h1>
+    </div>
+    <span class="hdr-kap">Kap. 1</span>
+  </header>
+
+  <div class="viz-row cols-2">
+    <div class="vcard">
+      <div class="vcard-title"><span>Anatomie Cayleyho tabulky</span><span class="b b-trick">Okem z tabulky</span></div>
+      <svg viewBox="0 0 285 130" font-family="Segoe UI, Cambria Math, sans-serif">
+        <g transform="translate(8,8)">
+          <rect x="0" y="0" width="24" height="20" fill="#1e293b"/>
+          <text x="12" y="13" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">∘</text>
+          <rect x="24" y="0" width="24" height="20" fill="#dbeafe" stroke="#94a3b8"/><text x="36" y="13" text-anchor="middle" font-size="8.5" font-weight="700">e</text>
+          <rect x="48" y="0" width="24" height="20" fill="#e2e8f0" stroke="#94a3b8"/><text x="60" y="13" text-anchor="middle" font-size="8.5" font-weight="700">a</text>
+          <rect x="72" y="0" width="24" height="20" fill="#e2e8f0" stroke="#94a3b8"/><text x="84" y="13" text-anchor="middle" font-size="8.5" font-weight="700">b</text>
+          <rect x="96" y="0" width="24" height="20" fill="#fee2e2" stroke="#94a3b8"/><text x="108" y="13" text-anchor="middle" font-size="8.5" font-weight="700">z</text>
+
+          <rect x="0" y="20" width="24" height="20" fill="#dbeafe" stroke="#94a3b8"/><text x="12" y="33" text-anchor="middle" font-size="8.5" font-weight="700">e</text>
+          <rect x="24" y="20" width="24" height="20" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2"/><text x="36" y="33" text-anchor="middle" font-size="8.5" font-weight="700">e</text>
+          <rect x="48" y="20" width="24" height="20" fill="#dbeafe" stroke="#94a3b8"/><text x="60" y="33" text-anchor="middle" font-size="8.5">a</text>
+          <rect x="72" y="20" width="24" height="20" fill="#dbeafe" stroke="#94a3b8"/><text x="84" y="33" text-anchor="middle" font-size="8.5">b</text>
+          <rect x="96" y="20" width="24" height="20" fill="#fecaca" stroke="#94a3b8"/><text x="108" y="33" text-anchor="middle" font-size="8.5">z</text>
+
+          <rect x="0" y="40" width="24" height="20" fill="#e2e8f0" stroke="#94a3b8"/><text x="12" y="53" text-anchor="middle" font-size="8.5" font-weight="700">a</text>
+          <rect x="24" y="40" width="24" height="20" fill="#dbeafe" stroke="#94a3b8"/><text x="36" y="53" text-anchor="middle" font-size="8.5">a</text>
+          <rect x="48" y="40" width="24" height="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/><text x="60" y="53" text-anchor="middle" font-size="8.5" font-weight="700">a</text>
+          <rect x="72" y="40" width="24" height="20" fill="#fff" stroke="#94a3b8"/><text x="84" y="53" text-anchor="middle" font-size="8.5">e</text>
+          <rect x="96" y="40" width="24" height="20" fill="#fecaca" stroke="#94a3b8"/><text x="108" y="53" text-anchor="middle" font-size="8.5">z</text>
+
+          <rect x="0" y="60" width="24" height="20" fill="#e2e8f0" stroke="#94a3b8"/><text x="12" y="73" text-anchor="middle" font-size="8.5" font-weight="700">b</text>
+          <rect x="24" y="60" width="24" height="20" fill="#dbeafe" stroke="#94a3b8"/><text x="36" y="73" text-anchor="middle" font-size="8.5">b</text>
+          <rect x="48" y="60" width="24" height="20" fill="#fff" stroke="#94a3b8"/><text x="60" y="73" text-anchor="middle" font-size="8.5">e</text>
+          <rect x="72" y="60" width="24" height="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/><text x="84" y="73" text-anchor="middle" font-size="8.5" font-weight="700">b</text>
+          <rect x="96" y="60" width="24" height="20" fill="#fecaca" stroke="#94a3b8"/><text x="108" y="73" text-anchor="middle" font-size="8.5">z</text>
+
+          <rect x="0" y="80" width="24" height="20" fill="#fee2e2" stroke="#94a3b8"/><text x="12" y="93" text-anchor="middle" font-size="8.5" font-weight="700">z</text>
+          <rect x="24" y="80" width="24" height="20" fill="#fecaca" stroke="#94a3b8"/><text x="36" y="93" text-anchor="middle" font-size="8.5">z</text>
+          <rect x="48" y="80" width="24" height="20" fill="#fecaca" stroke="#94a3b8"/><text x="60" y="93" text-anchor="middle" font-size="8.5">z</text>
+          <rect x="72" y="80" width="24" height="20" fill="#fecaca" stroke="#94a3b8"/><text x="84" y="93" text-anchor="middle" font-size="8.5">z</text>
+          <rect x="96" y="80" width="24" height="20" fill="#fca5a5" stroke="#dc2626" stroke-width="1.2"/><text x="108" y="93" text-anchor="middle" font-size="8.5" font-weight="700">z</text>
+          <line x1="24" y1="20" x2="120" y2="100" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3 2"/>
+        </g>
+        <g transform="translate(136,12)" font-size="7.8">
+          <rect x="0" y="0" width="142" height="20" rx="4" fill="#dbeafe" stroke="#93c5fd"/><text x="6" y="13" font-weight="700" fill="#1e40af">e: řádek i sloupec = hlavička</text>
+          <rect x="0" y="25" width="142" height="20" rx="4" fill="#fee2e2" stroke="#fca5a5"/><text x="6" y="38" font-weight="700" fill="#991b1b">z: celý řádek i sloupec = z</text>
+          <rect x="0" y="50" width="142" height="20" rx="4" fill="#dcfce7" stroke="#86efac"/><text x="6" y="63" font-weight="700" fill="#166534">ID: hlavní diagonála = hlavička</text>
+          <rect x="0" y="75" width="142" height="20" rx="4" fill="#ede9fe" stroke="#c4b5fd"/><text x="6" y="88" font-weight="700" fill="#5b21b6">KO: symetrie dle hl. diagonály</text>
+          <text x="0" y="109" font-size="7.5" fill="#334155">Grupa = latinský čtverec (každý prvek 1×)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Žebříčky struktur (1 a 2 operace)</span><span class="b b-warn">AS z tabulky okem nejde</span></div>
+      <svg viewBox="0 0 285 130" font-family="Segoe UI, Cambria Math, sans-serif">
+        <text x="6" y="13" font-size="8" font-weight="700" fill="#4c1d95">1 operace (G, ∘):</text>
+        <g transform="translate(6,19)" font-size="7.4" text-anchor="middle" font-weight="700">
+          <rect x="0" y="0" width="46" height="24" rx="4" fill="#f1f5f9" stroke="#64748b"/><text x="23" y="10">Grupoid</text><text x="23" y="20" font-size="6.8" fill="#475569">UZ</text>
+          <text x="51" y="15" font-size="9">→</text>
+          <rect x="56" y="0" width="50" height="24" rx="4" fill="#e0e7ff" stroke="#6366f1"/><text x="81" y="10">Pologrupa</text><text x="81" y="20" font-size="6.8" fill="#3730a3">+AS</text>
+          <text x="111" y="15" font-size="9">→</text>
+          <rect x="116" y="0" width="46" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="139" y="10">Monoid</text><text x="139" y="20" font-size="6.8" fill="#1e40af">+e</text>
+          <text x="167" y="15" font-size="9">→</text>
+          <rect x="172" y="0" width="44" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="194" y="10">Grupa</text><text x="194" y="20" font-size="6.8" fill="#166534">+a⁻¹</text>
+          <text x="221" y="15" font-size="9">→</text>
+          <rect x="226" y="0" width="50" height="24" rx="4" fill="#bbf7d0" stroke="#15803d"/><text x="251" y="10">Abelova</text><text x="251" y="20" font-size="6.8" fill="#14532d">+KO</text>
+        </g>
+
+        <text x="6" y="59" font-size="8" font-weight="700" fill="#4c1d95">2 operace (R, +, ·):</text>
+        <g transform="translate(6,65)" font-size="7.3" text-anchor="middle" font-weight="700">
+          <rect x="0" y="0" width="58" height="26" rx="4" fill="#f1f5f9" stroke="#64748b"/><text x="29" y="10">Okruh</text><text x="29" y="20" font-size="6.3" fill="#475569">(+)Ab, (·)Pol, D</text>
+          <text x="63" y="16" font-size="9">→</text>
+          <rect x="68" y="0" width="60" height="26" rx="4" fill="#e0e7ff" stroke="#6366f1"/><text x="98" y="10">Unitární okr.</text><text x="98" y="20" font-size="6.3" fill="#3730a3">+1 ≠ 0</text>
+          <text x="133" y="16" font-size="9">→</text>
+          <rect x="138" y="0" width="68" height="26" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="172" y="10">Obor integrity</text><text x="172" y="20" font-size="6.3" fill="#92400e">KO + bez děl. 0</text>
+          <text x="211" y="16" font-size="9">→</text>
+          <rect x="216" y="0" width="60" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="246" y="10">Těleso / Pole</text><text x="246" y="20" font-size="6.3" fill="#166534">(R\{0},·) Ab. gr.</text>
+        </g>
+
+        <rect x="6" y="100" width="134" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="73" y="115" text-anchor="middle" font-size="7.6" font-weight="700" fill="#166534">ℤₙ: n prvočíslo ⇒ Těleso 🟢</text>
+        <rect x="145" y="100" width="134" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="212" y="115" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400e">ℤₙ: n složené ⇒ dělitelé 0 🟡</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Vlastnosti operace <span class="m">∘</span> (vzorec vs. Cayleyho tabulka)</h2>
+  <table class="ct">
+    <thead><tr><th class="w-20">Vlastnost</th><th class="w-40">Jak poznat ze vzorce</th><th>Jak poznat z Cayleyho tabulky</th></tr></thead>
+    <tbody>
+      <tr><td>Uzavřenost (UZ)</td><td>Výsledek <span class="m">a ∘ b</span> vždy <span class="m">∈ G</span> (pozor na dělení <span class="m">0</span>, odčítání v <span class="m">ℕ</span>).</td><td>Každé políčko uvnitř tabulky <span class="m">∈ G</span>.</td></tr>
+      <tr><td>Asociativita (AS)</td><td>Rozepsat <span class="m">(a∘b)∘c</span> a <span class="m">a∘(b∘c)</span> a porovnat.</td><td><span class="b b-warn">POZOR</span> Z tabulky okem nejde; platí u známých operací (<span class="m">+, ·,</span> matice).</td></tr>
+      <tr><td>Komutativita (KO)</td><td>Vzorec symetrický v <span class="m">a, b</span>.</td><td>Tabulka symetrická podle <strong>hlavní diagonály</strong>.</td></tr>
+      <tr><td>Idempotence (ID)</td><td><span class="m">a ∘ a = a</span> pro všechna <span class="m">a</span>.</td><td>Na hlavní diagonále stojí přesně hlavička.</td></tr>
+      <tr><td>Neutrální prvek <span class="m">(e)</span></td><td>Vyřešit <span class="m">a∘e = a</span> a <span class="m">e∘a = a</span> (nesmí záviset na <span class="m">a</span>!).</td><td>Řádek <span class="m">e</span> i sloupec <span class="m">e</span> přesně kopírují hlavičku.</td></tr>
+      <tr><td>Agresivní prvek <span class="m">(z)</span></td><td>Vyřešit <span class="m">a∘z = z</span> a <span class="m">z∘a = z</span>.</td><td>Celý řádek <span class="m">z</span> i celý sloupec <span class="m">z</span> obsahuje jen <span class="m">z</span>.</td></tr>
+      <tr><td>Inverzní prvek <span class="m">(a<sup>−1</sup>)</span></td><td>Vyřešit <span class="m">a∘x = e</span> a <span class="m">x∘a = e</span> (musí existovat a být <span class="m">∈ G</span>).</td><td>V řádku <span class="m">a</span> najdeš <span class="m">e</span> (symetricky ve sloupci); v grupě je každý prvek 1× v řádku i sloupci (<strong>latinský čtverec</strong>).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Typické chytáky struktur &amp; izomorfismus</h2>
+  <table class="ct">
+    <thead><tr><th class="w-20">Struktura / Chyták</th><th class="w-22">Co to je</th><th>Proč / Jak poznat</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">(ℤ<sub>n</sub>, +, ·)</span></td><td>Těleso <span class="m">⇔ n</span> <strong>prvočíslo</strong></td><td>Pro složené <span class="m">n</span> má dělitele nuly (v <span class="m">ℤ<sub>4</sub>: 2·2 = 0</span> <span class="b b-bad">PAST</span>).</td></tr>
+      <tr><td><span class="m">M<sub>2×2</sub>(ℝ)</span> s <span class="m">+, ·</span></td><td>Nekomutativní unitární okruh</td><td><span class="m">AB ≠ BA</span> + dělitelé nuly (<span class="m">det A = 0</span>) → <span class="b b-bad">NENÍ</span> obor integrity ani těleso.</td></tr>
+      <tr><td><span class="m">(ℚ<sup>+</sup>, :)</span></td><td>Grupoid (jen UZ)</td><td>Dělení není asociativní: <span class="m">(8:4):2 = 1 ≠ 8:(4:2) = 4</span> <span class="b b-bad">PAST</span>.</td></tr>
+      <tr><td>Izomorfismus konečných grup</td><td>Stejné <span class="m">|G|</span>, KO a <strong>počty prvků dle řádu</strong></td><td><span class="m">ℤ<sub>8</sub><sup>*</sup></span> vs. <span class="m">(ℤ<sub>4</sub>,+)</span>: oba <span class="m">|G|=4</span>, ale v <span class="m">ℤ<sub>8</sub><sup>*</sup></span> vše <span class="m">x<sup>2</sup>=1</span> (max řád 2), v <span class="m">ℤ<sub>4</sub></span> má <span class="m">[1]</span> řád 4 → <span class="b b-bad">NEIZOMORFNÍ</span>.</td></tr>
+      <tr><td>Vektorový prostor <span class="m">GF(2)<sup>n</sup></span></td><td>Dimenze <span class="m">= n</span>, počet vektorů <span class="m">= 2<sup>n</sup></span></td><td>Sčítání = bitový <strong>XOR</strong> po složkách. Každý vektor sám sobě opačný.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-imp">
+    <strong class="ctag">Důležité · Zkratka pro (ℤ<sub>n</sub>, +, ·)</strong>
+    <span class="m">n</span> prvočíslo <span class="m">⇒</span> <span class="b b-ok">Těleso</span>. &nbsp; <span class="m">n</span> složené <span class="m">⇒</span> <span class="b b-warn">Komutativní unitární okruh s děliteli nuly</span> (nikdy obor integrity!).
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page" style="--acc:#10b981;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">04 / 10</span>
+      <h1>FCA, uzávěrové systémy, koncepty a asociační pravidla</h1>
+    </div>
+    <span class="hdr-kap">Kap. 2</span>
+  </header>
+
+  <div class="viz-row cols-3">
+    <div class="vcard">
+      <div class="vcard-title"><span>Formální koncept <span class="m">(A, B)</span></span><span class="b b-ok">Max obdélník ×</span></div>
+      <svg viewBox="0 0 185 130" font-family="Segoe UI, Cambria Math, sans-serif">
+        <g transform="translate(8,8)" font-size="7.5" text-anchor="middle">
+          <rect x="20" y="0" width="22" height="15" fill="#e2e8f0" stroke="#94a3b8"/><text x="31" y="10" font-weight="700">b₁</text>
+          <rect x="42" y="0" width="22" height="15" fill="#bbf7d0" stroke="#16a34a"/><text x="53" y="10" font-weight="700" fill="#166534">b₂</text>
+          <rect x="64" y="0" width="22" height="15" fill="#bbf7d0" stroke="#16a34a"/><text x="75" y="10" font-weight="700" fill="#166534">b₃</text>
+          <rect x="86" y="0" width="22" height="15" fill="#e2e8f0" stroke="#94a3b8"/><text x="97" y="10" font-weight="700">b₄</text>
+
+          <rect x="0" y="15" width="20" height="16" fill="#bbf7d0" stroke="#16a34a"/><text x="10" y="26" font-weight="700" fill="#166534">a₁</text>
+          <rect x="20" y="15" width="22" height="16" fill="#fff" stroke="#cbd5e1"/><text x="31" y="26">×</text>
+          <rect x="42" y="15" width="22" height="16" fill="#dcfce7" stroke="#16a34a"/><text x="53" y="26" font-weight="700" fill="#166534">×</text>
+          <rect x="64" y="15" width="22" height="16" fill="#dcfce7" stroke="#16a34a"/><text x="75" y="26" font-weight="700" fill="#166534">×</text>
+          <rect x="86" y="15" width="22" height="16" fill="#fff" stroke="#cbd5e1"/>
+
+          <rect x="0" y="31" width="20" height="16" fill="#bbf7d0" stroke="#16a34a"/><text x="10" y="42" font-weight="700" fill="#166534">a₂</text>
+          <rect x="20" y="31" width="22" height="16" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="42" y="31" width="22" height="16" fill="#dcfce7" stroke="#16a34a"/><text x="53" y="42" font-weight="700" fill="#166534">×</text>
+          <rect x="64" y="31" width="22" height="16" fill="#dcfce7" stroke="#16a34a"/><text x="75" y="42" font-weight="700" fill="#166534">×</text>
+          <rect x="86" y="31" width="22" height="16" fill="#fff" stroke="#cbd5e1"/><text x="97" y="42">×</text>
+
+          <rect x="0" y="47" width="20" height="16" fill="#e2e8f0" stroke="#94a3b8"/><text x="10" y="58" font-weight="700">a₃</text>
+          <rect x="20" y="47" width="22" height="16" fill="#fff" stroke="#cbd5e1"/><text x="31" y="58">×</text>
+          <rect x="42" y="47" width="22" height="16" fill="#fff" stroke="#cbd5e1"/><text x="53" y="58">×</text>
+          <rect x="64" y="47" width="22" height="16" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="86" y="47" width="22" height="16" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="42" y="15" width="44" height="32" fill="none" stroke="#15803d" stroke-width="2"/>
+        </g>
+        <rect x="122" y="10" width="56" height="58" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+        <text x="150" y="25" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">A↑ = B</text>
+        <text x="150" y="39" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">B↓ = A</text>
+        <text x="150" y="53" text-anchor="middle" font-size="7.2" fill="#047857">antitonní</text>
+        <text x="150" y="63" text-anchor="middle" font-size="7.2" fill="#047857">A↑↓ = A</text>
+
+        <rect x="8" y="80" width="170" height="42" rx="5" fill="#fff" stroke="#cbd5e1"/>
+        <text x="93" y="95" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Konceptuální svaz:</text>
+        <text x="93" y="108" text-anchor="middle" font-size="7.7" fill="#059669">↑ extent (A) roste (⊆)</text>
+        <text x="93" y="118" text-anchor="middle" font-size="7.7" fill="#d97706">↓ intent (B) roste (⊇)</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Uzávěrový systém <span class="m">𝒞 ⊆ 2<sup>X</sup></span></span><span class="b b-bad">∅ nemusí ∈ 𝒞!</span></div>
+      <svg viewBox="0 0 185 130" font-family="Segoe UI, Cambria Math, sans-serif">
+        <rect x="52" y="8" width="80" height="22" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="92" y="22" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">(1) X ∈ 𝒞 vždy!</text>
+
+        <rect x="14" y="42" width="60" height="22" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="44" y="56" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">A ∈ 𝒞</text>
+        <rect x="110" y="42" width="60" height="22" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="140" y="56" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">B ∈ 𝒞</text>
+
+        <line x1="56" y1="64" x2="82" y2="82" stroke="#2563eb" stroke-width="1.4"/>
+        <line x1="128" y1="64" x2="102" y2="82" stroke="#2563eb" stroke-width="1.4"/>
+        <rect x="42" y="82" width="100" height="22" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+        <text x="92" y="96" text-anchor="middle" font-size="8.3" font-weight="700" fill="#3730a3">(2) A ∩ B ∈ 𝒞 (průniky)</text>
+
+        <rect x="14" y="109" width="156" height="17" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="92" y="121" text-anchor="middle" font-size="7.7" font-weight="700" fill="#991b1b">🔴 Prázdná množina ∅ v 𝒞 být NEMUSÍ</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Rymon tree &amp; Apriori</span><span class="b b-trick">Prořezání</span></div>
+      <svg viewBox="0 0 185 130" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="92" y1="18" x2="38" y2="48" stroke="#64748b" stroke-width="1.4"/>
+        <line x1="92" y1="18" x2="92" y2="48" stroke="#64748b" stroke-width="1.4"/>
+        <line x1="92" y1="18" x2="146" y2="48" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+        <line x1="38" y1="64" x2="26" y2="96" stroke="#64748b" stroke-width="1.4"/>
+        <line x1="38" y1="64" x2="64" y2="96" stroke="#64748b" stroke-width="1.4"/>
+
+        <rect x="74" y="5" width="36" height="16" rx="4" fill="#e2e8f0" stroke="#475569"/>
+        <text x="92" y="16" text-anchor="middle" font-size="8" font-weight="700">∅</text>
+
+        <rect x="18" y="48" width="40" height="16" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+        <text x="38" y="59" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400e">{a} s=3</text>
+
+        <rect x="72" y="48" width="40" height="16" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+        <text x="92" y="59" text-anchor="middle" font-size="7.6" font-weight="700" fill="#166534">{b} s=2</text>
+
+        <rect x="126" y="48" width="44" height="16" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+        <text x="148" y="59" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991b1b">{c} s&lt;μ</text>
+        <line x1="126" y1="48" x2="170" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="148" y="77" text-anchor="middle" font-size="7.2" font-weight="700" fill="#dc2626">PROŘEZAT</text>
+
+        <rect x="6" y="96" width="42" height="16" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="27" y="107" text-anchor="middle" font-size="7.4" font-weight="700" fill="#166534">{a,b} s=3</text>
+
+        <rect x="52" y="96" width="38" height="16" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+        <text x="71" y="107" text-anchor="middle" font-size="7.4">{a,c}</text>
+
+        <text x="93" y="125" text-anchor="middle" font-size="7.3" font-weight="700" fill="#92400e">🟡 Neuzavřený {a} → uzávěr {a,b} se stejnou supp!</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Přehled FCA, uzávěrových operátorů a asociačních pravidel</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Pojem / Vlastnost</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Izotonní vs. Antitonní</td><td>Izotonní: <span class="m">x ≤ y ⇒ f(x) ≤ f(y)</span>. Antitonní: obrací směr (<span class="m">≤ ⇒ ≥</span>).</td><td><span class="b b-warn">POZOR</span> Šipky <span class="m">↑, ↓</span> jsou <strong>antitonní</strong> (větší množina objektů má menší/stejné společné atributy).</td></tr>
+      <tr><td>Uzávěrový operátor <span class="m">cl</span></td><td>3 axiomy: <strong>Extenzivita</strong> (<span class="m">Y ⊆ cl(Y)</span>), <strong>Monotonie</strong> (<span class="m">Y⊆Z ⇒ cl(Y)⊆cl(Z)</span>), <strong>Idempotence</strong> (<span class="m">cl(cl(Y))=cl(Y)</span>).</td><td><span class="b b-trick">TRIK</span> Složeniny <span class="m">A↑↓</span> a <span class="m">B↓↑</span> jsou <strong>vždy</strong> uzávěrové operátory.</td></tr>
+      <tr><td>Uzávěrový systém <span class="m">𝒞 ⊆ 2<sup>X</sup></span></td><td>(1) <strong><span class="m">X ∈ 𝒞</span></strong>, (2) <strong>libovolný průnik</strong> prvků <span class="m">𝒞</span> je v <span class="m">𝒞</span> (v konečném stačí všechny dvojice <span class="m">A ∩ B ∈ 𝒞</span>).</td><td><span class="b b-bad">PAST</span> Prázdná množina <span class="m">∅</span> v <span class="m">𝒞</span> být <strong>NEMUSÍ</strong>!</td></tr>
+      <tr><td>Uzavřená množina</td><td><span class="m">A↑↓ = A</span> (nebo <span class="m">B↓↑ = B</span>, resp. <span class="m">cl(Y) = Y</span>).</td><td><span class="b b-bad">PAST</span> Pokud se po cestě tam a zpět množina zvětší → nebyla uzavřená.</td></tr>
+      <tr><td>Formální koncept <span class="m">(A, B)</span></td><td><span class="m">A↑ = B</span> <strong>zároveň</strong> <span class="m">B↓ = A</span>. V tabulce <span class="m">I</span>: maximální obdélník plný křížků.</td><td><span class="b b-warn">POZOR</span> V konceptuálním svazu jde <strong>extent nahoru</strong> (<span class="m">⊆</span>), <strong>intent dolů</strong> (<span class="m">⊇</span>).</td></tr>
+      <tr><td>Síla asoc. pravidla <span class="m">X ⇒ Y</span></td><td><span class="m">lift &gt; 1</span> pozitivní vazba, <span class="m">= 1</span> nezávislost, <span class="m">&lt; 1</span> negativní vazba. <span class="m">conf = 1</span> → 100% implikace.</td><td><span class="b b-bad">PAST</span> <span class="m">X ∩ Y = ∅</span> povinně! Prázdná <span class="m">X</span> nebo <span class="m">Y</span> se v definici nebere.</td></tr>
+      <tr><td>Rymon tree &amp; Apriori</td><td>V Rymon tree: neuzavřený itemset má níže nadmnožinu (svůj uzávěr) se <strong>stejnou <span class="m">supp</span></strong>. <span class="m">supp &lt; μ</span> → proříznout podstrom.</td><td><span class="b b-trick">TRIK</span> Prořezání v Apriori: nadmnožina nemůže mít nikdy větší <span class="m">supp</span> než podmnožina (antitonie podpory).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pill-box" style="display:flex; justify-content:space-between; align-items:center;">
+    <span><strong>Škála Liftu (<span class="m">X ⇒ Y</span>):</strong></span>
+    <span class="b b-bad">lift &lt; 1: negativní vazba</span>
+    <span class="b b-warn">lift = 1: nezávislost</span>
+    <span class="b b-ok">lift &gt; 1: pozitivní vazba</span>
+    <span><span class="m">conf = 1 ⇒ 100%</span> implikace</span>
+  </div>
+
+  <div class="callout c-tip">
+    <strong class="ctag">Tip · Rychlá kontrola 𝒞₁, 𝒞₂, 𝒞₃</strong>
+    (1) Je tam celé <span class="m">X</span>? Ne <span class="m">⇒</span> <span class="b b-bad">konec</span>. &nbsp; (2) Vezmi každé 2 množiny v <span class="m">𝒞</span>, udělej <span class="m">A ∩ B</span> — chybí výsledek v <span class="m">𝒞</span>? <span class="m">⇒</span> <span class="b b-bad">není uzávěrový systém</span>.
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page" style="--acc:#f59e0b;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">05 / 10</span>
+      <h1>Fuzzy množiny a Rough sets</h1>
+    </div>
+    <span class="hdr-kap">Kap. 3</span>
+  </header>
+
+  <div class="viz-row cols-2">
+    <div class="vcard">
+      <div class="vcard-title"><span>Fuzzy funkce příslušnosti <span class="m">μ<sub>A</sub>(x)</span></span><span class="b b-bad">Nosič ostře &gt; 0!</span></div>
+      <svg viewBox="0 0 280 125" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="26" y1="100" x2="270" y2="100" stroke="#334155" stroke-width="1.4"/>
+        <line x1="26" y1="100" x2="26" y2="12" stroke="#334155" stroke-width="1.4"/>
+        <text x="15" y="22" font-size="8" font-weight="700">1</text>
+        <text x="15" y="58" font-size="8" font-weight="700" fill="#d97706">α</text>
+        <text x="15" y="103" font-size="8" font-weight="700">0</text>
+        <line x1="26" y1="20" x2="264" y2="20" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+        <line x1="26" y1="55" x2="264" y2="55" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 2"/>
+        <polygon points="48,100 90,20 148,20 198,100" fill="#fde68a" fill-opacity="0.45" stroke="#b45309" stroke-width="2"/>
+        <path d="M 162,100 L 190,46 L 234,46 L 260,100" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="272" y="40" text-anchor="end" font-size="7.4" font-weight="700" fill="#475569">subnormální (h&lt;1)</text>
+        <line x1="90" y1="20" x2="148" y2="20" stroke="#059669" stroke-width="3.2"/>
+        <text x="119" y="14" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">Jádro (μ = 1), h(A)=1</text>
+        <line x1="72" y1="55" x2="170" y2="55" stroke="#d97706" stroke-width="2.6"/>
+        <circle cx="72" cy="55" r="2.8" fill="#d97706"/>
+        <circle cx="170" cy="55" r="2.8" fill="#d97706"/>
+        <text x="121" y="67" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400e">α-řez A<tspan baseline-shift="sub" font-size="5.6">α</tspan> (μ ≥ α, crisp!)</text>
+        <line x1="48" y1="100" x2="198" y2="100" stroke="#dc2626" stroke-width="2.4"/>
+        <circle cx="48" cy="100" r="3.4" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="198" cy="100" r="3.4" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="124" y="114" text-anchor="middle" font-size="7.8" font-weight="700" fill="#991b1b">Nosič supp(A): μ &gt; 0 (hrana ○ nepatří!)</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Rough set mřížka <span class="m">(U, R<sub>B</sub>)</span></span><span class="b b-ok">Přesná ⇔ BN = ∅</span></div>
+      <svg viewBox="0 0 280 125" font-family="Segoe UI, Cambria Math, sans-serif">
+        <g transform="translate(10,10)">
+          <rect x="0" y="0" width="32" height="24" fill="#f1f5f9" stroke="#64748b"/>
+          <rect x="32" y="0" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="64" y="0" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="96" y="0" width="32" height="24" fill="#f1f5f9" stroke="#64748b"/>
+          <rect x="0" y="24" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="32" y="24" width="32" height="24" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+          <rect x="64" y="24" width="32" height="24" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+          <rect x="96" y="24" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="0" y="48" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="32" y="48" width="32" height="24" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+          <rect x="64" y="48" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="96" y="48" width="32" height="24" fill="#f1f5f9" stroke="#64748b"/>
+          <rect x="0" y="72" width="32" height="24" fill="#f1f5f9" stroke="#64748b"/>
+          <rect x="32" y="72" width="32" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <rect x="64" y="72" width="32" height="24" fill="#f1f5f9" stroke="#64748b"/>
+          <rect x="96" y="72" width="32" height="24" fill="#f1f5f9" stroke="#64748b"/>
+          <ellipse cx="58" cy="46" rx="44" ry="34" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+          <text x="64" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">X</text>
+        </g>
+        <g transform="translate(148,14)" font-size="7.7">
+          <rect x="0" y="0" width="11" height="11" fill="#bbf7d0" stroke="#16a34a"/><text x="16" y="9" font-weight="700" fill="#166534">B<tspan baseline-shift="sub" font-size="5.6">*</tspan> X (celé uvnitř X)</text>
+          <rect x="0" y="18" width="11" height="11" fill="#fef3c7" stroke="#d97706"/><text x="16" y="27" font-weight="700" fill="#92400e">BN<tspan baseline-shift="sub" font-size="5.6">B</tspan>(X) (škrtnou X)</text>
+          <rect x="0" y="36" width="11" height="11" fill="#fff" stroke="#1d4ed8" stroke-dasharray="2 1"/><text x="16" y="45" font-weight="700" fill="#1e3a8a">B* X = B<tspan baseline-shift="sub" font-size="5.6">*</tspan> X ∪ BN</text>
+          <rect x="0" y="54" width="11" height="11" fill="#f1f5f9" stroke="#64748b"/><text x="16" y="63" fill="#475569">vně (U \ B* X)</text>
+          <rect x="0" y="73" width="124" height="28" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+          <text x="62" y="85" text-anchor="middle" font-size="7.3" font-weight="700" fill="#065f46">Přesná ⇔ B<tspan baseline-shift="sub" font-size="5.4">*</tspan>X = B*X</text>
+          <text x="62" y="96" text-anchor="middle" font-size="7.3" font-weight="700" fill="#065f46">⇔ α<tspan baseline-shift="sub" font-size="5.4">B</tspan>=1 ⇔ ρ<tspan baseline-shift="sub" font-size="5.4">B</tspan>=0</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Fuzzy množiny</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Vlastnost / Množina</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Normální fuzzy množina</td><td>Výška <span class="m">h(A) = sup<sub>x∈U</sub> μ<sub>A</sub>(x) = 1</span> (dosahuje <span class="m">1</span>).</td><td><span class="b b-warn">POZOR</span> <span class="m">h(A) &lt; 1</span> → <strong>subnormální</strong>.</td></tr>
+      <tr><td>Nosič <span class="m">supp(A)</span></td><td><span class="m">{x ∈ U | μ<sub>A</sub>(x) &gt; 0}</span> (<strong>ostře</strong> <span class="m">&gt; 0</span>).</td><td><span class="b b-bad">PAST</span> Hranice s <span class="m">μ<sub>A</sub>(x) = 0</span> do nosiče nepatří!</td></tr>
+      <tr><td>Jádro</td><td><span class="m">{x ∈ U | μ<sub>A</sub>(x) = 1}</span>.</td><td><span class="b b-warn">POZOR</span> Pro subnormální množinu je jádro prázdné.</td></tr>
+      <tr><td><span class="m">α</span>-řez <span class="m">A<sub>α</sub></span></td><td><span class="m">{x ∈ U | μ<sub>A</sub>(x) ≥ α}</span> (<strong>neostře</strong> <span class="m">≥</span>). Je to <strong>klasická</strong> (crisp) množina.</td><td><span class="b b-bad">PAST</span> Nezapisuj tam stupně příslušnosti – výsledek je jen množina prvků z <span class="m">U</span>.</td></tr>
+      <tr><td>t-norma vs. t-konorma</td><td>Obě kom., asoc., monotónní. <strong>t-norma (AND):</strong> neutrální <strong><span class="m">1</span></strong> (<span class="m">min, ab, max(0,a+b−1)</span>). <strong>t-konorma (OR):</strong> neutrální <strong><span class="m">0</span></strong> (<span class="m">max, a+b−ab, min(1,a+b)</span>).</td><td><span class="b b-bad">PAST</span> Záměna neutrálního prvku (AND: <span class="m">C(a,1)=a</span>; OR: <span class="m">D(a,0)=a</span>).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Rough sets <span class="m">(U, R<sub>B</sub>)</span> a rozhodovací tabulky</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Vlastnost</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Přesná vs. Hrubá <span class="m">X</span></td><td><span class="b b-ok">Přesná</span> <span class="m">B<sub>*</sub>X = B<sup>*</sup>X ⇔ BN<sub>B</sub>(X) = ∅ ⇔ α<sub>B</sub>(X) = 1 ⇔ ρ<sub>B</sub>(X) = 0</span>. Jinak <span class="b b-warn">hrubá</span> (<span class="m">ρ<sub>B</sub>(X) &gt; 0</span>).</td><td><span class="b b-bad">PAST</span> <span class="m">B<sub>*</sub>X</span> bere třídy <strong>celé uvnitř</strong> <span class="m">X</span>; <span class="m">B<sup>*</sup>X</span> bere třídy, které <span class="m">X</span> <strong>aspoň škrtnou</strong> (<span class="m">∩ ≠ ∅</span>).</td></tr>
+      <tr><td>Konzistentní systém</td><td><span class="m">γ<sub>C</sub>(D) = 1</span> (každá třída <span class="m">U/R<sub>C</sub></span> má jednotné <span class="m">D</span>).</td><td><span class="b b-bad">PAST</span> 2 řádky se stejnými <span class="m">C</span>, ale různým <span class="m">D</span> → oba jdou do <span class="m">BN</span>, <span class="m">γ<sub>C</sub>(D) &lt; 1</span>.</td></tr>
+      <tr><td>Redukt <span class="m">(RED ⊆ C)</span></td><td><span class="m">γ<sub>RED</sub>(D) = γ<sub>C</sub>(D)</span> <strong>A</strong> je <strong>minimální inkluzí</strong> (vyhození čehokoli sníží <span class="m">γ</span>). V DNF = jednotlivé konjunkce.</td><td><span class="b b-bad">PAST</span> Nadmnožina s vyhoditelným atributem NENÍ redukt (jen super-redukt).</td></tr>
+      <tr><td>Jádro <span class="m">(CORE)</span></td><td>Průnik všech reduktů = atributy, bez nichž <span class="m">γ</span> klesne. <span class="b b-trick">TRIK</span> Jednoprvkové klauzule (<span class="m">|m<sub>ij</sub>|=1</span>) v matici rozlišitelnosti!</td><td><span class="b b-warn">POZOR</span> Může být <span class="m">∅</span>, když jsou dva disjunktní redukty.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-note">
+    <strong class="ctag">Pozn. · QuickReduct stop podmínka</strong>
+    Přidávej atribut s nejvyšším nárůstem <span class="m">γ</span>. Končíš ve chvíli, kdy <span class="m">γ<sub>RED</sub>(D) = γ<sub>C</sub>(D)</span> (pro nekonzistentní tabulku tedy nemusí být <span class="m">1</span>, stačí rovnost <span class="m">γ<sub>C</sub>(D)</span>!).
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page" style="--acc:#ef4444;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">06 / 10</span>
+      <h1>Metriky, ultrametriky a podobnosti</h1>
+    </div>
+    <span class="hdr-kap">Kap. 4</span>
+  </header>
+
+  <div class="viz-row cols-2w">
+    <div class="vcard">
+      <div class="vcard-title"><span>Jednotkové koule <span class="m">K(0, 1)</span> v <span class="m">ℝ²</span></span><span class="muted">konvexní = metrika</span></div>
+      <svg viewBox="0 0 330 112" font-family="Segoe UI, Cambria Math, sans-serif">
+        <g transform="translate(33,50)">
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="#cbd5e1"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#cbd5e1"/>
+          <path d="M 0,-22 Q 4,-4 22,0 Q 4,4 0,22 Q -4,4 -22,0 Q -4,-4 0,-22 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="0" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#991b1b">🔴 L<tspan baseline-shift="sub" font-size="5.8">1/2</tspan></text>
+          <text x="0" y="48" text-anchor="middle" font-size="6.8" fill="#991b1b">nekonvexní!</text>
+        </g>
+        <g transform="translate(99,50)">
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="#cbd5e1"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#cbd5e1"/>
+          <polygon points="0,-22 22,0 0,22 -22,0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="0" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">🟢 L₁</text>
+          <text x="0" y="48" text-anchor="middle" font-size="6.8" fill="#166534">kosočtverec</text>
+        </g>
+        <g transform="translate(165,50)">
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="#cbd5e1"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#cbd5e1"/>
+          <circle cx="0" cy="0" r="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="0" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">🟢 L₂</text>
+          <text x="0" y="48" text-anchor="middle" font-size="6.8" fill="#166534">kruh</text>
+        </g>
+        <g transform="translate(231,50)">
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="#cbd5e1"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#cbd5e1"/>
+          <rect x="-21" y="-21" width="42" height="42" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="0" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">🟢 L<tspan baseline-shift="sub" font-size="5.8">∞</tspan></text>
+          <text x="0" y="48" text-anchor="middle" font-size="6.8" fill="#166534">čtverec [-1,1]²</text>
+        </g>
+        <g transform="translate(297,50)">
+          <rect x="-25" y="-25" width="50" height="50" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <line x1="-25" y1="0" x2="25" y2="0" stroke="#94a3b8"/><line x1="0" y1="-25" x2="0" y2="25" stroke="#94a3b8"/>
+          <circle cx="0" cy="0" r="3" fill="#166534"/>
+          <text x="0" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">🟢 d<tspan baseline-shift="sub" font-size="5.8">diskr</tspan></text>
+          <text x="0" y="48" text-anchor="middle" font-size="6.8" fill="#166534">celá ℝ² (r&lt;1:{0})</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Ultrametrika &amp; Kosinová past</span><span class="b b-bad">a ≤ b = c</span></div>
+      <svg viewBox="0 0 245 112" font-family="Segoe UI, Cambria Math, sans-serif">
+        <defs><marker id="arU" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker></defs>
+        <g transform="translate(6,6)">
+          <rect width="114" height="58" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+          <text x="57" y="13" text-anchor="middle" font-size="7.8" font-weight="700" fill="#065f46">🟢 Ultrametrika: b = c</text>
+          <polygon points="40,48 74,48 57,21" fill="none" stroke="#059669" stroke-width="1.7"/>
+          <text x="57" y="55" text-anchor="middle" font-size="7" font-weight="700" fill="#065f46">a = 1</text>
+          <text x="41" y="34" text-anchor="end" font-size="7" font-weight="700" fill="#065f46">c=3</text>
+          <text x="73" y="34" text-anchor="start" font-size="7" font-weight="700" fill="#065f46">b=3</text>
+        </g>
+        <g transform="translate(126,6)">
+          <rect width="114" height="58" rx="5" fill="#fef2f2" stroke="#ef4444"/>
+          <text x="57" y="13" text-anchor="middle" font-size="7.8" font-weight="700" fill="#991b1b">🔴 1, 2, 3 (b ≠ c!)</text>
+          <polygon points="30,48 88,48 48,23" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+          <text x="59" y="55" text-anchor="middle" font-size="7" font-weight="700" fill="#991b1b">c = 3</text>
+          <text x="33" y="34" text-anchor="end" font-size="7" font-weight="700" fill="#991b1b">a=1</text>
+          <text x="73" y="34" text-anchor="start" font-size="7" font-weight="700" fill="#991b1b">b=2</text>
+        </g>
+        <g transform="translate(6,70)">
+          <rect width="234" height="36" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+          <line x1="14" y1="26" x2="62" y2="12" stroke="#2563eb" stroke-width="2" marker-end="url(#arU)"/>
+          <line x1="14" y1="26" x2="108" y2="0" transform="translate(0,4)" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arU)"/>
+          <text x="58" y="29" font-size="7.2" font-weight="700" fill="#1e40af">u</text>
+          <text x="95" y="14" font-size="7.2" font-weight="700" fill="#991b1b">2u</text>
+          <text x="172" y="15" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400e">🔴 Kosinus: cos(u, 2u) = 1</text>
+          <text x="172" y="28" text-anchor="middle" font-size="7.3" fill="#78350f">porušuje totožnost (u ≠ 2u)!</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Klasifikace funkcí vzdálenosti <span class="m">d(x, y)</span> a podobnosti <span class="m">s(x, y)</span></h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Typ funkce</th><th class="w-42">Co platí / Jak poznat</th><th>Příklad / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Metrika</td><td>Nezápornost (<span class="m">d ≥ 0</span>) + Totožnost (<span class="m">d=0 ⇔ x=y</span>) + Symetrie + Trojúhelníková nerovnost (<span class="m">d(x,y) ≤ d(x,z)+d(z,y)</span>).</td><td><span class="b b-ok">OK</span> <span class="m">L<sub>1</sub>, L<sub>2</sub>, L<sub>∞</sub>, d<sub>J</sub>, d<sub>H</sub>, d<sub>Lev</sub>, d<sub>LCS</sub>, d<sub>G</sub></span> (neorientovaný graf).</td></tr>
+      <tr><td>Pseudometrika</td><td>Vše jako metrika, ale <strong>povoluje <span class="m">d(x,y) = 0</span> pro <span class="m">x ≠ y</span></strong>.</td><td><span class="b b-warn">POZOR</span> <span class="m">d((x<sub>1</sub>,x<sub>2</sub>),(y<sub>1</sub>,y<sub>2</sub>)) = |x<sub>1</sub>−y<sub>1</sub>|</span> (stejné <span class="m">x<sub>1</sub> ⇒ d = 0</span>).</td></tr>
+      <tr><td>Quasimetrika</td><td><strong>Porušuje symetrii</strong> (<span class="m">d(x,y) ≠ d(y,x)</span>).</td><td><span class="b b-warn">POZOR</span> Nejkratší cesta v <strong>orientovaném</strong> grafu, <span class="m">D<sub>KL</sub></span>.</td></tr>
+      <tr><td>Nepodobnost (Dissimilarity)</td><td>Nezáporná, totožnost, symetrie, ale <strong>porušuje trojúhelníkovou nerovnost</strong>.</td><td><span class="b b-bad">PAST</span> Frakční <span class="m">L<sub>p</sub></span> (<span class="m">0 &lt; p &lt; 1</span>, např. <span class="m">p = 0,5</span>), nebo <span class="m">L<sub>2</sub><sup>2</sup></span>.</td></tr>
+      <tr><td>Ultrametrika</td><td>Silná troj. nerovnost: <span class="m">d(x,y) ≤ max(d(x,z), d(y,z))</span>. <span class="b b-trick">TRIK</span> Seřaď 3 vzdálenosti <span class="m">a ≤ b ≤ c ⇒</span> <strong>musí platit <span class="m">b = c</span></strong>!</td><td><span class="b b-ok">OK</span> Diskrétní metrika, kophenetická vzdálenost dendrogramu bez inverzí. <span class="b b-bad">PAST</span> Různé 3 délky <span class="m">1, 2, 3</span> → NENÍ ultrametrika.</td></tr>
+      <tr><td>Míra podobnosti <span class="m">s(x,y)</span></td><td>Symetrie + <span class="m">s(x,y)=s(x,x) ⇔ x=y</span> + <span class="m">s(x,y) ≤ s(x,x)</span> + <span class="m">s(x,x) ≥ 0</span>.</td><td><span class="b b-bad">PAST</span> Může být <span class="m">&lt; 0</span> pro <span class="m">x ≠ y</span> (kosinus, Pearson <span class="m">∈ [−1,1]</span>). Kosinus porušuje totožnost pro rovnoběžné vektory různé délky!</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-tip">
+    <strong class="ctag">Tip · Rychlotest trojúhelníku u ultrametriky</strong>
+    Vezmi libovolné 3 body, spočti 3 vzdálenosti <span class="m">a ≤ b ≤ c</span>. Platí <span class="m">b = c</span>? Pokud ne (<span class="m">a ≤ b &lt; c</span>) <span class="m">⇒</span> <span class="b b-bad">okamžitě není ultrametrika</span>.
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page" style="--acc:#06b6d4;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">07 / 10</span>
+      <h1>Topologické prostory</h1>
+    </div>
+    <span class="hdr-kap">Kap. 5</span>
+  </header>
+
+  <div class="viz-row cols-3">
+    <div class="vcard">
+      <div class="vcard-title"><span><span class="m">int, cl, ∂A</span> &amp; Pawlak</span><span class="b b-trick">Překlad do RS</span></div>
+      <svg viewBox="0 0 185 112" font-family="Segoe UI, Cambria Math, sans-serif">
+        <ellipse cx="68" cy="54" rx="58" ry="38" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 2"/>
+        <ellipse cx="68" cy="54" rx="44" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+        <ellipse cx="68" cy="54" rx="31" ry="17" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="68" y="57" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">int(A) = R<tspan baseline-shift="sub" font-size="5.5">*</tspan></text>
+        <text x="68" y="13" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400e">cl(A) = R*</text>
+        <text x="154" y="42" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400e">Hranice ∂A</text>
+        <text x="154" y="54" text-anchor="middle" font-size="7.5" fill="#92400e">= cl \ int</text>
+        <text x="154" y="66" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400e">= BN<tspan baseline-shift="sub" font-size="5.4">R</tspan></text>
+        <text x="92" y="105" text-anchor="middle" font-size="7.2" fill="#334155">Pawlak souvislý ⇔ jen 1 třída ekv.</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Spojité <span class="m">f: X → Y</span></span><span class="b b-bad">VZORY, ne obrazy!</span></div>
+      <svg viewBox="0 0 185 112" font-family="Segoe UI, Cambria Math, sans-serif">
+        <defs>
+          <marker id="arC1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+          <marker id="arC2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#059669"/></marker>
+        </defs>
+        <ellipse cx="42" cy="56" rx="34" ry="38" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+        <ellipse cx="143" cy="56" rx="34" ry="38" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+        <text x="42" y="14" text-anchor="middle" font-size="8.3" font-weight="700">X (τ<tspan baseline-shift="sub" font-size="5.6">X</tspan>)</text>
+        <text x="143" y="14" text-anchor="middle" font-size="8.3" font-weight="700">Y (τ<tspan baseline-shift="sub" font-size="5.6">Y</tspan>)</text>
+
+        <circle cx="42" cy="58" r="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="42" y="61" text-anchor="middle" font-size="6.9" font-weight="700" fill="#166534">f⁻¹(V)∈τ<tspan baseline-shift="sub" font-size="5">X</tspan></text>
+
+        <circle cx="143" cy="58" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="143" y="61" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e40af">V ∈ τ<tspan baseline-shift="sub" font-size="5.2">Y</tspan></text>
+
+        <path d="M 60 36 Q 92 25 125 36" fill="none" stroke="#475569" stroke-width="1.3" marker-end="url(#arC1)"/>
+        <text x="92" y="27" text-anchor="middle" font-size="8" font-weight="700">f</text>
+        <line x1="86" y1="20" x2="99" y2="32" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="92" y="44" text-anchor="middle" font-size="6.8" fill="#dc2626">ne f(U)!</text>
+
+        <path d="M 124 66 Q 92 84 63 66" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arC2)"/>
+        <text x="92" y="88" text-anchor="middle" font-size="7.8" font-weight="700" fill="#065f46">🟢 f⁻¹(V) ∈ τ<tspan baseline-shift="sub" font-size="5.4">X</tspan></text>
+        <text x="92" y="105" text-anchor="middle" font-size="7.1" fill="#475569">(stačí ověřit pro bázi τ<tspan baseline-shift="sub" font-size="5">Y</tspan>)</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Axiomy <span class="m">T₀, T₁, T₂</span></span><span class="b b-trick">Konečné = P(X)</span></div>
+      <svg viewBox="0 0 185 112" font-family="Segoe UI, Cambria Math, sans-serif">
+        <g transform="translate(6,6)">
+          <text x="0" y="10" font-size="7.8" font-weight="700" fill="#0369a1">T₀:</text>
+          <ellipse cx="44" cy="9" rx="18" ry="8" fill="#dbeafe" stroke="#2563eb"/>
+          <circle cx="38" cy="9" r="2.3" fill="#0f172a"/><text x="31" y="11" font-size="6.8">x</text>
+          <circle cx="72" cy="9" r="2.3" fill="#0f172a"/><text x="78" y="11" font-size="6.8">y</text>
+          <text x="96" y="11" font-size="7.1" fill="#334155">aspoň 1 U oddělí</text>
+        </g>
+        <g transform="translate(6,28)">
+          <text x="0" y="10" font-size="7.8" font-weight="700" fill="#0369a1">T₁:</text>
+          <ellipse cx="42" cy="9" rx="16" ry="8" fill="#dbeafe" stroke="#2563eb"/>
+          <ellipse cx="64" cy="9" rx="16" ry="8" fill="#e0e7ff" fill-opacity="0.65" stroke="#4f46e5"/>
+          <circle cx="34" cy="9" r="2.3" fill="#0f172a"/>
+          <circle cx="72" cy="9" r="2.3" fill="#0f172a"/>
+          <text x="96" y="11" font-size="7.1" fill="#334155">U∋x (∉y), V∋y (∉x)</text>
+        </g>
+        <g transform="translate(6,50)">
+          <text x="0" y="10" font-size="7.8" font-weight="700" fill="#059669">T₂:</text>
+          <ellipse cx="36" cy="9" rx="14" ry="8" fill="#bbf7d0" stroke="#16a34a"/>
+          <ellipse cx="70" cy="9" rx="14" ry="8" fill="#bbf7d0" stroke="#16a34a"/>
+          <circle cx="36" cy="9" r="2.3" fill="#0f172a"/>
+          <circle cx="70" cy="9" r="2.3" fill="#0f172a"/>
+          <text x="96" y="11" font-size="7.1" font-weight="700" fill="#065f46">U ∩ V = ∅ (disjunktní)</text>
+        </g>
+        <rect x="6" y="71" width="173" height="35" rx="5" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+        <text x="92" y="85" text-anchor="middle" font-size="7.5" font-weight="700" fill="#155e75">Pro konečné X se hroutí do jednoho:</text>
+        <text x="92" y="98" text-anchor="middle" font-size="8" font-weight="700" fill="#0e7490">Metriz. ⇔ T₂ ⇔ T₁ ⇔ τ = 𝒫(X)</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Základní charakteristiky v <span class="m">(X, τ)</span></h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Vlastnost / Pojem</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Je <span class="m">τ</span> topologie?</td><td>(1) <span class="m">∅ ∈ τ</span> a <span class="m">X ∈ τ</span>, (2) libovolné <span class="m">⋃ U<sub>i</sub> ∈ τ</span>, (3) konečný <span class="m">⋂ U<sub>i</sub> ∈ τ</span>.</td><td><span class="b b-bad">PAST</span> Chybí <span class="m">∅</span> nebo <span class="m">X</span>, nebo vypadne sjednocení/průnik dvou množin → <strong>NENÍ topologie</strong>.</td></tr>
+      <tr><td>Otevřená / Uzavřená / Clopen</td><td>Otevřená: <span class="m">A ∈ τ</span>. Uzavřená: <span class="m">X \ A ∈ τ</span>. <strong>Clopen:</strong> platí obojí.</td><td><span class="b b-warn">POZOR</span> Množina nemusí být ani otevřená, ani uzavřená! (Např. <span class="m">(0,1]</span> v <span class="m">ℝ</span>).</td></tr>
+      <tr><td><span class="m">int(A), cl(A), ∂A</span></td><td><span class="m">int(A)</span> = největší otevřená <span class="m">⊆ A</span>. <span class="m">cl(A)</span> = nejmenší uzavřená <span class="m">⊇ A</span>. <span class="m">∂A = cl(A) \ int(A)</span>.</td><td><span class="b b-trick">TRIK</span> V Pawlakově topologii: <span class="m">int = R<sub>*</sub>, cl = R<sup>*</sup>, ∂ = BN<sub>R</sub></span>.</td></tr>
+      <tr><td>Hromadný vs. Izolovaný <span class="m">(konečné X)</span></td><td><span class="m">V<sub>x</sub> = ⋂{U∈τ : x∈U}</span>. <strong>Hromadný</strong> (<span class="m">x∈A′</span>, nemusí <span class="m">∈A</span>): <span class="m">(V<sub>x</sub>\{x}) ∩ A ≠ ∅</span>. <strong>Izolovaný</strong> (<span class="m">x∈A</span>): <span class="m">V<sub>x</sub> ∩ A = {x}</span>.</td><td><span class="b b-bad">PAST</span> V konečném prostoru může být bod <strong>mimo <span class="m">A</span></strong> hromadný (např. <span class="m">V<sub>b</sub>={a,b}, A={a} ⇒ b∈A′</span>).</td></tr>
+      <tr><td>Souvislý prostor</td><td>Jediné clopen množiny jsou <span class="m">∅</span> a <span class="m">X</span> (nejde rozdělit na 2 neprázdné disjunktní otevřené).</td><td><span class="b b-trick">TRIK</span> Pawlakova topologie: souvislá <span class="m">⇔</span> jen <strong>1</strong> třída ekvivalence (<span class="m">≥ 2</span> třídy → <span class="b b-bad">nesouvislá</span>).</td></tr>
+      <tr><td>Spojité zobrazení <span class="m">f: X → Y</span></td><td>Pro každou <span class="m">V ∈ τ<sub>Y</sub></span> (stačí báze) musí <strong>vzor</strong> <span class="m">f<sup>−1</sup>(V) ∈ τ<sub>X</sub></span>.</td><td><span class="b b-bad">PAST</span> Kontroluj <strong>VZORY</strong> <span class="m">f<sup>−1</sup>(V)</span>, nikdy ne obrazy <span class="m">f(U)</span>!</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Oddělovací axiomy a metrizovatelnost &nbsp; <span class="muted">(Metrizovatelný ⇒ T₂ ⇒ T₁ ⇒ T₀ — selže-li nižší, selžou i vyšší!)</span></h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Axiom / Vlastnost</th><th class="w-42">Obecný test (<span class="m">∀ x ≠ y</span>)</th><th>Rychlý test pro konečné <span class="m">X</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">T<sub>0</sub></span> (Kolmogorov)</td><td><span class="m">∃ U ∈ τ</span> obsahující <strong>právě jeden</strong> z <span class="m">x, y</span>.</td><td>Všechna minimální okolí <span class="m">V<sub>x</sub></span> jsou navzájem různá.</td></tr>
+      <tr><td><span class="m">T<sub>1</sub></span> (Fréchet)</td><td><span class="m">∃ U, V ∈ τ: x∈U, y∉U</span> a <span class="m">y∈V, x∉V</span> (<span class="m">⇔</span> každé <span class="m">{x}</span> uzavřené).</td><td>Jedině <strong>diskrétní</strong> topologie <span class="m">τ = 𝒫(X)</span>!</td></tr>
+      <tr><td><span class="m">T<sub>2</sub></span> (Hausdorff)</td><td><span class="m">∃ U, V ∈ τ: x∈U, y∈V, U ∩ V = ∅</span>.</td><td>Jedině <strong>diskrétní</strong> topologie <span class="m">τ = 𝒫(X)</span>!</td></tr>
+      <tr><td>Metrizovatelný</td><td>Nutná podmínka: musí být <span class="m">T<sub>2</sub></span>.</td><td><strong>Metrizovatelný <span class="m">⇔ T<sub>2</sub> ⇔ T<sub>1</sub> ⇔ τ = 𝒫(X)</span></strong> (diskrétní!).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-warn">
+    <strong class="ctag">Past · Pawlakova topologie</strong>
+    Obsahuje-li jakákoliv třída ekvivalence <span class="m">≥ 2</span> prvky <span class="m">⇒</span> <span class="b b-bad">NENÍ ani T<sub>0</sub></span> (ani <span class="m">T<sub>1</sub>, T<sub>2</sub></span>, ani metrizovatelná). Pro body z jedné třídy platí <span class="m">V<sub>x</sub> = V<sub>y</sub></span>.
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page" style="--acc:#6366f1;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">08 / 10</span>
+      <h1>Prokletí dimenzionality a redukce dimenze</h1>
+    </div>
+    <span class="hdr-kap">Kap. 6–7</span>
+  </header>
+
+  <div class="viz-row cols-3">
+    <div class="vcard">
+      <div class="vcard-title"><span>Objem koule <span class="m">V(K<sub>D</sub>(1))</span></span><span class="b b-trick">Max D = 5</span></div>
+      <svg viewBox="0 0 185 104" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="22" y1="84" x2="176" y2="84" stroke="#334155" stroke-width="1.2"/>
+        <line x1="22" y1="84" x2="22" y2="10" stroke="#334155" stroke-width="1.2"/>
+        <text x="18" y="87" text-anchor="end" font-size="6.8">0</text>
+        <text x="18" y="20" text-anchor="end" font-size="6.8">5.26</text>
+        <polyline fill="none" stroke="#4f46e5" stroke-width="2"
+          points="32,59 42,44.8 52,31.6 62,22.4 72,18.2 82,19.4 92,25.0 102,33.2 112,42.8 122,52.1 132,60.5 142,67.2 152,72.6 162,76.5 172,79.2"/>
+        <line x1="72" y1="18.2" x2="72" y2="84" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <circle cx="72" cy="18.2" r="3.5" fill="#dc2626"/>
+        <text x="72" y="94" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dc2626">D=5</text>
+        <text x="106" y="18" font-size="7.4" font-weight="700" fill="#dc2626">Peak D=5 (5.26)</text>
+        <text x="155" y="66" font-size="7.2" font-weight="700" fill="#4338ca">→ 0</text>
+        <text x="32" y="94" text-anchor="middle" font-size="6.8">1</text>
+        <text x="122" y="94" text-anchor="middle" font-size="6.8">10</text>
+        <text x="172" y="94" text-anchor="middle" font-size="6.8">15</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Slupka &amp; Úhly vektorů</span><span class="b b-bad">[0,1]ᴰ ≠ 90°!</span></div>
+      <svg viewBox="0 0 185 104" font-family="Segoe UI, Cambria Math, sans-serif">
+        <defs><marker id="arV" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#1e293b"/></marker></defs>
+        <circle cx="38" cy="48" r="31" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+        <circle cx="38" cy="48" r="21" fill="#fff" stroke="#94a3b8" stroke-dasharray="2 2"/>
+        <text x="38" y="46" text-anchor="middle" font-size="6.8" font-weight="700" fill="#92400e">hmota</text>
+        <text x="38" y="55" text-anchor="middle" font-size="6.8" font-weight="700" fill="#92400e">ve slupce</text>
+        <text x="38" y="94" text-anchor="middle" font-size="6.9" font-weight="700" fill="#b45309">1−(1−ε/r)ᴰ → 1</text>
+
+        <g transform="translate(76,6)">
+          <rect width="105" height="42" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+          <line x1="10" y1="33" x2="10" y2="11" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arV)"/>
+          <line x1="10" y1="33" x2="31" y2="33" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arV)"/>
+          <path d="M 10 25 L 18 25 L 18 33" fill="none" stroke="#059669" stroke-width="1.1"/>
+          <text x="68" y="18" text-anchor="middle" font-size="7.3" font-weight="700" fill="#065f46">S<tspan baseline-shift="super" font-size="5.2">D−1</tspan></text>
+          <text x="68" y="31" text-anchor="middle" font-size="7.3" font-weight="700" fill="#065f46">90° (cos → 0)</text>
+        </g>
+        <g transform="translate(76,53)">
+          <rect width="105" height="44" rx="4" fill="#fef2f2" stroke="#ef4444"/>
+          <line x1="10" y1="35" x2="25" y2="14" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arV)"/>
+          <line x1="10" y1="35" x2="31" y2="33" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arV)"/>
+          <text x="68" y="18" text-anchor="middle" font-size="7.1" font-weight="700" fill="#991b1b">[0,1]ᴰ (1. ortant)</text>
+          <text x="68" y="32" text-anchor="middle" font-size="7.1" font-weight="700" fill="#991b1b">≈41° (cos → 0,75)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Výběr metody redukce</span><span class="b b-ok">Rozhodovák</span></div>
+      <svg viewBox="0 0 185 104" font-family="Segoe UI, Cambria Math, sans-serif" font-size="7.1">
+        <rect x="4" y="6" width="84" height="27" rx="4" fill="#eff6ff" stroke="#3b82f6"/><text x="46" y="17" text-anchor="middle" font-weight="700" fill="#1e40af">Jen matice Δ</text><text x="46" y="27" text-anchor="middle" font-weight="700">→ MDS</text>
+        <rect x="96" y="6" width="85" height="27" rx="4" fill="#ecfdf5" stroke="#10b981"/><text x="138" y="17" text-anchor="middle" font-weight="700" fill="#065f46">X ≥ 0, témata</text><text x="138" y="27" text-anchor="middle" font-weight="700">→ NMF</text>
+        <rect x="4" y="39" width="84" height="27" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="46" y="50" text-anchor="middle" font-weight="700" fill="#92400e">Swiss Roll</text><text x="46" y="60" text-anchor="middle" font-weight="700">→ Isomap</text>
+        <rect x="96" y="39" width="85" height="27" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="138" y="50" text-anchor="middle" font-weight="700" fill="#991b1b">2D shluky (koukání)</text><text x="138" y="60" text-anchor="middle" font-weight="700">→ t-SNE / UMAP</text>
+        <rect x="4" y="72" width="84" height="27" rx="4" fill="#e0e7ff" stroke="#6366f1"/><text x="46" y="83" text-anchor="middle" font-weight="700" fill="#3730a3">Max rozptyl, lin.</text><text x="46" y="93" text-anchor="middle" font-weight="700">→ PCA (centrovat!)</text>
+        <rect x="96" y="72" width="85" height="27" rx="4" fill="#f1f5f9" stroke="#64748b"/><text x="138" y="83" text-anchor="middle" font-weight="700" fill="#334155">Obří D, rychle L₂</text><text x="138" y="93" text-anchor="middle" font-weight="700">→ JL projekce</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Geometrie při <span class="m">D → ∞</span></h2>
+  <table class="ct">
+    <thead><tr><th class="w-20">Jev</th><th class="w-42">Chování / Jak poznat</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Objem <span class="m">K<sub>D</sub>(1)</span></td><td>Roste do celočíselného maxima <strong><span class="m">D = 5</span></strong>, pak <span class="m">V(K<sub>D</sub>(r)) → 0</span>.</td><td><span class="b b-bad">PAST</span> Hyperkrychle <span class="m">C<sub>D</sub>(r) = [−r, r]<sup>D</sup></span> má hranu <strong><span class="m">2r</span></strong> (ne <span class="m">r</span>!), <span class="m">V = (2r)<sup>D</sup></span>.</td></tr>
+      <tr><td>Slupka</td><td>Podíl vnější slupky <span class="m">1 − (1 − ε/r)<sup>D</sup> → 1</span> (hmota je u stěn a v rozích).</td><td><span class="b b-trick">TRIK</span> Stejný vzorec pro kouli i krychli.</td></tr>
+      <tr><td>Koncentrace vzdáleností</td><td><span class="m">d<sub>max</sub>/d<sub>min</sub> → 1, σ/μ → 0</span> (všechny dvojice skoro stejně daleko).</td><td><span class="b b-warn">POZOR</span> Platí pro pevné <span class="m">N</span>; frakční <span class="m">p &lt; 1</span> může zvýšit kontrast, ale není metrika.</td></tr>
+      <tr><td>Směry náh. vektorů</td><td>Na sféře <span class="m">S<sup>D−1</sup></span>: <span class="m">cos → 0</span> (téměř kolmé, <span class="m">90°</span>). V krychli <span class="m">[0,1]<sup>D</sup></span>: <strong><span class="m">cos → 0,75</span></strong> (<span class="m">≈ 41°</span>)!</td><td><span class="b b-bad">PAST</span> V <span class="m">[0,1]<sup>D</sup></span> <strong>NEJSOU</strong> kolmé, protože leží v 1. ortantu (<span class="m">𝔼[X<sub>i</sub>] = 1/2</span>).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Matice &amp; Výběr metody redukce dimenze</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Pojem / Metoda</th><th class="w-40">Jak poznat (vlastnost / scénář použití)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Gramova matice <span class="m">(XX<sup>T</sup> / X<sup>T</sup>X)</span></td><td>Vždy <strong>symetrická</strong> a <strong>pozitivně semidefinitní</strong> (<span class="m">λ<sub>i</sub> ≥ 0</span>), <span class="m">G<sub>ii</sub> = ‖x<sub>i</sub>‖<sub>2</sub><sup>2</sup></span>.</td><td><span class="b b-bad">PAST</span> V klasickém MDS (<span class="m">B = −½ J Δ<sup>(2)</sup> J</span>): má-li <span class="m">B</span> záporné <span class="m">λ</span> → vzdálenosti nejsou eukleidovské.</td></tr>
+      <tr><td>PCA</td><td>Lineární data, max rozptyl / min chyba rekonstrukce, ortogonální směry.</td><td><span class="b b-bad">PAST</span> Musíš <strong>centrovat</strong> data; nezaručuje oddělení tříd ani zachování všech vzdáleností.</td></tr>
+      <tr><td>Náhodná projekce (JL)</td><td>Extrémně velké <span class="m">D</span>, chceš rychlost bez kovariance a přibližné <span class="m">L<sub>2</sub></span> vzdálenosti.</td><td><span class="b b-warn">POZOR</span> <span class="m">d</span> roste jako <span class="m">ln N / ε<sup>2</sup></span>; poloviční <span class="m">ε ⇒ 4×</span> větší <span class="m">d</span>.</td></tr>
+      <tr><td>NMF <span class="m">(X ≈ WH)</span></td><td>Vstup <span class="m">X ≥ 0</span>, chceš aditivní interpretovatelné části/témata.</td><td><span class="b b-bad">PAST</span> Komponenty <strong>nejsou ortogonální</strong>, ani jednoznačné, ani seřazené dle rozptylu.</td></tr>
+      <tr><td>MDS (klas./metr./nemetr.)</td><td>Na vstupu máš <strong>jen matici vzdáleností/nepodobností</strong> <span class="m">Δ</span>.</td><td><span class="b b-trick">TRIK</span> Klasické (strain) pro <span class="m">L<sub>2</sub></span> = totéž co PCA. Nemetrické zachovává jen <strong>pořadí</strong>.</td></tr>
+      <tr><td>Isomap</td><td>Zakřivená varieta (<em>Swiss Roll</em>), chceš geodetické vzdálenosti po povrchu.</td><td><span class="b b-bad">PAST</span> Citlivý na zkratkové hrany a nesouvislost grafu sousedů.</td></tr>
+      <tr><td>t-SNE / UMAP</td><td>2D/3D vizualizace <strong>lokálních sousedností</strong>.</td><td><span class="b b-bad">PAST</span> Mezery mezi shluky, velikosti shluků ani hustoty <strong>NEJSOU</strong> věrné původním datům!</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-imp">
+    <strong class="ctag">Důležité · Rychlá volba metody</strong>
+    Nemáš souřadnice (jen vzdálenosti) <span class="m">→</span> <strong>MDS</strong>. &nbsp; Máš <span class="m">X ≥ 0</span> a chceš témata <span class="m">→</span> <strong>NMF</strong>. &nbsp; Svinutá plocha <span class="m">→</span> <strong>Isomap</strong>. &nbsp; Jen 2D shluky na koukání <span class="m">→</span> <strong>t-SNE / UMAP</strong>.
+  </div>
+</section>
+
+<!-- ==================== PAGE 9 ==================== -->
+<section class="page" style="--acc:#14b8a6;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">09 / 10</span>
+      <h1>Entropie, KL-divergence a vzájemná informace</h1>
+    </div>
+    <span class="hdr-kap">Kap. 8</span>
+  </header>
+
+  <div class="viz-row cols-3">
+    <div class="vcard">
+      <div class="vcard-title"><span>Vennův I-diagram</span><span class="b b-ok">Řetízkové prav.</span></div>
+      <svg viewBox="0 0 185 118" font-family="Segoe UI, Cambria Math, sans-serif">
+        <rect x="6" y="4" width="173" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="92" y="15" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Sjednocení = H(X, Y)</text>
+        <circle cx="66" cy="45" r="27" fill="#bfdbfe" fill-opacity="0.65" stroke="#2563eb" stroke-width="1.5"/>
+        <circle cx="118" cy="45" r="27" fill="#fde68a" fill-opacity="0.65" stroke="#d97706" stroke-width="1.5"/>
+        <text x="53" y="47" text-anchor="middle" font-size="7.3" font-weight="700" fill="#1e40af">H(X|Y)</text>
+        <text x="92" y="47" text-anchor="middle" font-size="7.9" font-weight="700" fill="#065f46">I(X;Y)</text>
+        <text x="131" y="47" text-anchor="middle" font-size="7.3" font-weight="700" fill="#92400e">H(Y|X)</text>
+
+        <rect x="6" y="81" width="84" height="31" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+        <text x="48" y="94" text-anchor="middle" font-size="7.4" font-weight="700" fill="#065f46">X ⊥ Y (nezávislé)</text>
+        <text x="48" y="106" text-anchor="middle" font-size="7.3" fill="#047857">I = 0, H(Y|X)=H(Y)</text>
+
+        <rect x="95" y="81" width="84" height="31" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+        <text x="137" y="94" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1e40af">Y = f(X) (determ.)</text>
+        <text x="137" y="106" text-anchor="middle" font-size="7.3" fill="#1d4ed8">H(Y|X)=0, I=H(Y)</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Křivka <span class="m">H(p)</span> &amp; MI vs. <span class="m">r</span></span><span class="b b-trick">Nelineární I&gt;0</span></div>
+      <svg viewBox="0 0 185 118" font-family="Segoe UI, Cambria Math, sans-serif">
+        <text x="48" y="12" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f766e">H(p) ∈ [0, 1]</text>
+        <line x1="12" y1="68" x2="88" y2="68" stroke="#334155" stroke-width="1.1"/>
+        <line x1="12" y1="68" x2="12" y2="18" stroke="#334155" stroke-width="1.1"/>
+        <path d="M 12,68 Q 50,-16 88,68" fill="#ccfbf1" fill-opacity="0.55" stroke="#0d9488" stroke-width="1.8"/>
+        <circle cx="50" cy="26" r="2.7" fill="#0d9488"/>
+        <text x="50" y="22" text-anchor="middle" font-size="7" font-weight="700" fill="#0f766e">max=1 (p=0.5)</text>
+        <text x="12" y="78" text-anchor="middle" font-size="6.8">0</text>
+        <text x="88" y="78" text-anchor="middle" font-size="6.8">1</text>
+
+        <rect x="98" y="6" width="81" height="72" rx="4" fill="#fffbeb" stroke="#f59e0b"/>
+        <text x="138" y="17" text-anchor="middle" font-size="7.4" font-weight="700" fill="#92400e">Y = X² na {−1,0,1}</text>
+        <line x1="108" y1="54" x2="168" y2="54" stroke="#94a3b8"/>
+        <line x1="138" y1="22" x2="138" y2="62" stroke="#94a3b8"/>
+        <circle cx="118" cy="30" r="3.2" fill="#dc2626"/>
+        <circle cx="138" cy="54" r="3.2" fill="#dc2626"/>
+        <circle cx="158" cy="30" r="3.2" fill="#dc2626"/>
+        <text x="138" y="72" text-anchor="middle" font-size="7.3" font-weight="700" fill="#991b1b">r = 0, ale I &gt; 0!</text>
+
+        <text x="92" y="96" text-anchor="middle" font-size="7.2" font-weight="700" fill="#334155">Škálování Y′=10Y: H se NEMĚNÍ, Var ×100</text>
+        <text x="92" y="108" text-anchor="middle" font-size="7.2" fill="#b91c1c">P(x)&gt;0 a Q(x)=0 ⇒ D<tspan baseline-shift="sub" font-size="5.2">KL</tspan> = +∞</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Prefixový / Huffmanův strom</span><span class="b b-ok">Jen v listech</span></div>
+      <svg viewBox="0 0 185 118" font-family="Segoe UI, Cambria Math, sans-serif">
+        <line x1="86" y1="18" x2="42" y2="50" stroke="#475569" stroke-width="1.5"/>
+        <line x1="86" y1="18" x2="128" y2="50" stroke="#475569" stroke-width="1.5"/>
+        <line x1="128" y1="50" x2="104" y2="82" stroke="#475569" stroke-width="1.5"/>
+        <line x1="128" y1="50" x2="152" y2="82" stroke="#475569" stroke-width="1.5"/>
+        <text x="58" y="31" font-size="8" font-weight="700">0</text>
+        <text x="112" y="31" font-size="8" font-weight="700">1</text>
+        <text x="110" y="66" font-size="8" font-weight="700">0</text>
+        <text x="144" y="66" font-size="8" font-weight="700">1</text>
+
+        <circle cx="86" cy="18" r="6" fill="#e2e8f0" stroke="#475569"/>
+        <circle cx="128" cy="50" r="6.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="139" y="52" font-size="7" font-weight="700" fill="#dc2626">🔴 zde NE</text>
+
+        <rect x="24" y="48" width="34" height="17" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+        <text x="41" y="59" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">A: 0</text>
+
+        <rect x="86" y="82" width="36" height="17" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+        <text x="104" y="93" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">B: 10</text>
+
+        <rect x="135" y="82" width="36" height="17" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+        <text x="153" y="93" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">C: 11</text>
+
+        <text x="92" y="112" text-anchor="middle" font-size="7.6" font-weight="700" fill="#065f46">H(X) ≤ L &lt; H(X) + 1</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Přehled entropie, KL-divergence, vzájemné informace a kódování</h2>
+  <table class="ct">
+    <thead><tr><th class="w-22">Pojem / Vlastnost</th><th class="w-42">Jak poznat (rychlý test)</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Meze <span class="m">H(X)</span></td><td><span class="m">0 ≤ H(X) ≤ log<sub>2</sub> m</span>. <span class="m">H = 0 ⇔</span> jistota (<span class="m">p = 1</span>). <span class="m">H = log<sub>2</sub> m ⇔</span> rovnoměrné rozdělení.</td><td><span class="b b-bad">PAST</span> Škálování (<span class="m">Y′ = 10Y</span>) <strong>nemění</strong> <span class="m">H</span>, ale <span class="m">Var</span> násobí <span class="m">100×</span>! Sloučení hodnot <span class="m">H</span> snižuje.</td></tr>
+      <tr><td>Nezávislost <span class="m">X ⊥ Y</span></td><td><span class="m">p(x,y) = p<sub>X</sub>(x)p<sub>Y</sub>(y)</span> všude <span class="m">⇔ I(X;Y)=0 ⇔ NMI=0 ⇔ H(Y|X)=H(Y)</span>.</td><td><span class="b b-bad">PAST</span> Stačí 1 buňka, kde <span class="m">p(x,y) ≠ p<sub>X</sub>(x)p<sub>Y</sub>(y)</span> → <strong>NEJSOU</strong> nezávislé.</td></tr>
+      <tr><td>Deterministická vazba</td><td><span class="m">Y = f(X) ⇔ H(Y|X)=0 ⇔ I(X;Y)=H(Y)</span>. Bijekce <span class="m">⇔ NMI(X,Y) = 1</span>.</td><td><span class="b b-warn">POZOR</span> <span class="m">H(Y|X=x)</span> může být pro konkrétní <span class="m">x</span> větší než <span class="m">H(Y)</span>, v průměru ale <span class="m">H(Y|X) ≤ H(Y)</span>.</td></tr>
+      <tr><td><span class="m">D<sub>KL</sub>(P ∥ Q)</span></td><td><span class="m">≥ 0</span> (<span class="m">= 0 ⇔ P = Q</span>). <strong>NENÍ metrika</strong> (asymetrická, bez trojúhelníkové nerovnosti).</td><td><span class="b b-bad">PAST</span> Pokud někde <span class="m">P(x) &gt; 0</span> a <span class="m">Q(x) = 0 ⇒ D<sub>KL</sub> = +∞</span>.</td></tr>
+      <tr><td>MI vs. Pearson <span class="m">r</span></td><td><span class="m">r = 0</span> hlásí jen nepřítomnost <strong>lineární</strong> vazby; <span class="m">I(X;Y)</span> chytí i <strong>nelineární</strong> (<span class="m">Y=X<sup>2</sup></span> na <span class="m">{−1,0,1}</span>: <span class="m">r=0, I&gt;0</span>).</td><td><span class="b b-warn">POZOR</span> MI je vždy <span class="m">≥ 0</span>, nerozlišuje znaménko vazby a horní mez je <span class="m">min(H(X), H(Y))</span>.</td></tr>
+      <tr><td>Prefixový / Huffmanův kód</td><td>Žádné kódové slovo není prefixem jiného (kódy jen v <strong>listech</strong> stromu). <span class="m">H(X) ≤ L &lt; H(X) + 1</span>.</td><td><span class="b b-bad">PAST</span> Kód ve vnitřním uzlu stromu porušuje prefixovou vlastnost.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-tip">
+    <strong class="ctag">Tip · Kontrola řetízkového pravidla</strong>
+    Vždy ověř <span class="m">H(X, Y) = H(X) + H(Y | X) = H(Y) + H(X | Y)</span> a <span class="m">I(X; Y) = H(X) + H(Y) − H(X, Y)</span>. Když sečteš sloupcové/řádkové entropie špatně, tohle tě okamžitě chytí.
+  </div>
+</section>
+
+<!-- ==================== PAGE 10 ==================== -->
+<section class="page" style="--acc:#ec4899;">
+  <header class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-num">10 / 10</span>
+      <h1>Shlukování, dendrogramy, DBSCAN a validace</h1>
+    </div>
+    <span class="hdr-kap">Kap. 9</span>
+  </header>
+
+  <div class="viz-row cols-3">
+    <div class="vcard">
+      <div class="vcard-title"><span>Dendrogramy: SL / CL</span><span class="b b-bad">Centroid ≠ UM</span></div>
+      <svg viewBox="0 0 185 96" font-family="Segoe UI, Cambria Math, sans-serif">
+        <g transform="translate(6,8)">
+          <text x="24" y="8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#065f46">Single (SL)</text>
+          <path d="M 8,66 L 8,54 L 20,54 L 20,66 M 14,54 L 14,38 L 36,38 L 36,66" fill="none" stroke="#059669" stroke-width="1.6"/>
+          <text x="24" y="77" text-anchor="middle" font-size="6.8" fill="#065f46">nízká příčka</text>
+        </g>
+        <g transform="translate(66,8)">
+          <text x="24" y="8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1e40af">Complete (CL)</text>
+          <path d="M 8,66 L 8,54 L 20,54 L 20,66 M 14,54 L 14,16 L 36,16 L 36,66" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="24" y="77" text-anchor="middle" font-size="6.8" fill="#1e40af">vysoká příčka</text>
+        </g>
+        <g transform="translate(126,8)">
+          <text x="26" y="8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#991b1b">Inverze 🔴</text>
+          <path d="M 8,66 L 8,36 L 22,36 L 22,66" fill="none" stroke="#475569" stroke-width="1.4"/>
+          <path d="M 15,36 L 15,50 L 40,50 L 40,66" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="26" y="77" text-anchor="middle" font-size="6.8" font-weight="700" fill="#991b1b">klesá → NE UM</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>DBSCAN (<span class="m">MinPts = 4</span>)</span><span class="b b-bad">Počítá se i x!</span></div>
+      <svg viewBox="0 0 185 96" font-family="Segoe UI, Cambria Math, sans-serif">
+        <circle cx="54" cy="48" r="28" fill="#dcfce7" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <circle cx="102" cy="48" r="24" fill="#fef3c7" fill-opacity="0.4" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <circle cx="38" cy="40" r="3.6" fill="#16a34a"/>
+        <circle cx="48" cy="60" r="3.6" fill="#16a34a"/>
+        <circle cx="62" cy="36" r="3.6" fill="#16a34a"/>
+        <circle cx="54" cy="48" r="4.5" fill="#15803d" stroke="#fff" stroke-width="1"/>
+        <circle cx="77" cy="48" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1"/>
+        <circle cx="154" cy="32" r="4.5" fill="#dc2626"/>
+        <text x="54" y="13" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534">🟢 Core (|N<tspan baseline-shift="sub" font-size="5.2">ε</tspan>|=5 ≥ 4)</text>
+        <text x="106" y="84" text-anchor="middle" font-size="7.3" font-weight="700" fill="#92400e">🟡 Border (&lt;4, u Core)</text>
+        <text x="154" y="48" text-anchor="middle" font-size="7.3" font-weight="700" fill="#991b1b">🔴 Noise</text>
+      </svg>
+    </div>
+
+    <div class="vcard">
+      <div class="vcard-title"><span>Směr validačních indexů</span><span class="b b-bad">Pozor na DB!</span></div>
+      <svg viewBox="0 0 185 96" font-family="Segoe UI, Cambria Math, sans-serif">
+        <rect x="6" y="8" width="173" height="40" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+        <text x="92" y="23" text-anchor="middle" font-size="8.2" font-weight="700" fill="#166534">↑ VYŠŠÍ = LEPŠÍ</text>
+        <text x="92" y="38" text-anchor="middle" font-size="7.4" font-weight="700" fill="#065f46">SI, Dunn, CH | RI, F₁, Jaccard, NMI, ARI</text>
+
+        <rect x="6" y="54" width="173" height="34" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="92" y="69" text-anchor="middle" font-size="8.4" font-weight="700" fill="#991b1b">↓ NIŽŠÍ = LEPŠÍ (→ 0)</text>
+        <text x="92" y="81" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7f1d1d">Davies–Bouldin (DB) ⚡ jediný z velkých!</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sub">Jak poznat z dendrogramu metriku a linkage (Cv. 9 Př. 2)</h2>
+  <ol class="chk-list">
+    <li><strong>Metrika (<span class="m">L<sub>1</sub></span> vs. <span class="m">L<sub>∞</sub></span>):</strong> Spočti vzdálenosti nejbližších dvojic v <span class="m">L<sub>1</sub></span> i <span class="m">L<sub>∞</sub></span> (platí <span class="m">L<sub>∞</sub> ≤ L<sub>2</sub> ≤ L<sub>1</sub></span>) a srovnej je se <strong>spodními výškami sloučení</strong> na ose <span class="m">y</span>.</li>
+    <li><strong>Linkage (Single vs. Complete):</strong> Koukej na <strong>finální sloučení</strong> hlavních shluků (horní příčka): <span class="b b-ok">Single (SL)</span> <span class="m">min</span> vzdálenost → <strong>nízká</strong> příčka, sklony k <strong>řetízkování</strong> (nekonvexní tvary). <span class="b b-ok">Complete (CL)</span> <span class="m">max</span> vzdálenost → <strong>vysoká</strong> příčka, preferuje <strong>kompaktní</strong> shluky.</li>
+    <li><strong>Ultrametrika z dendrogramu:</strong> Výšky sloučení neklesající a <span class="m">&gt; 0</span> → <span class="b b-ok">indukuje ultrametriku</span> (SL, CL, AL, Ward, ME zaručují; <span class="b b-bad">Centroid</span> může mít inverzi → <strong>NE</strong>!).</li>
+  </ol>
+
+  <h2 class="sub">DBSCAN klasifikace bodu <span class="m">N<sub>ε</sub>(x) = {y : d(x, y) ≤ ε}</span></h2>
+  <table class="ct">
+    <thead><tr><th class="w-20">Typ bodu</th><th class="w-40">Jak poznat</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Jádrový (Core)</td><td><span class="m">|N<sub>ε</sub>(x)| ≥ MinPts</span></td><td><span class="b b-bad">PAST</span> Do <span class="m">N<sub>ε</sub>(x)</span> se počítá <strong>i samotný bod <span class="m">x</span></strong>!</td></tr>
+      <tr><td>Hraniční (Border)</td><td><span class="m">|N<sub>ε</sub>(x)| &lt; MinPts</span>, ale v <span class="m">N<sub>ε</sub>(x)</span> leží aspoň 1 jádrový bod.</td><td><span class="b b-warn">POZOR</span> Přiřazení hraničního bodu může záviset na pořadí zpracování.</td></tr>
+      <tr><td>Šum (Noise)</td><td>Ani jedno (není jádrový ani v okolí jádrového).</td><td><span class="b b-warn">POZOR</span> Nepatří do žádného shluku.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Validační indexy (směr „lepší“)</h2>
+  <table class="ct">
+    <thead><tr><th style="width:12%;">Kategorie</th><th style="width:24%;">Index</th><th class="tc" style="width:12%;">Rozsah</th><th class="tc" style="width:16%;">Co je lepší?</th><th>Past / Red flag</th></tr></thead>
+    <tbody>
+      <tr><td>Interní</td><td>Silhouette (<span class="m">SI</span>)</td><td class="tc"><span class="m">[−1, 1]</span></td><td class="tc"><strong>Vyšší</strong> (<span class="m">→ 1</span>)</td><td><span class="b b-bad">PAST</span> <span class="m">SI &lt; 0</span>: bod blíž cizímu shluku; špatně hodnotí nekonvexní tvary.</td></tr>
+      <tr><td>Interní</td><td>Dunn (<span class="m">DI</span>)</td><td class="tc"><span class="m">[0, ∞)</span></td><td class="tc"><strong>Vyšší</strong></td><td><span class="b b-warn">POZOR</span> Citlivý na jediný outlier (<span class="m">min</span> vzdálenost / <span class="m">max</span> průměr).</td></tr>
+      <tr><td>Interní</td><td>Calinski–Harabasz (<span class="m">CH</span>)</td><td class="tc"><span class="m">[0, ∞)</span></td><td class="tc"><strong>Vyšší</strong></td><td><span class="b b-warn">POZOR</span> Preferuje kulové (konvexní) shluky.</td></tr>
+      <tr><td>Interní</td><td>Davies–Bouldin (<span class="m">DB</span>)</td><td class="tc"><span class="m">[0, ∞)</span></td><td class="tc"><span class="b b-bad">NIŽŠÍ (→ 0)!</span></td><td><span class="b b-trick">TRIK</span> Jediný z velkých interních indexů, kde je <strong>menší = lepší</strong>.</td></tr>
+      <tr><td>Externí</td><td>RI, Prec, Rec, <span class="m">F<sub>1</sub></span>, FM, Jaccard, ACC, NMI</td><td class="tc"><span class="m">[0, 1]</span></td><td class="tc"><strong>Vyšší</strong> (<span class="m">→ 1</span>)</td><td><span class="b b-bad">PAST</span> <strong>Purity</strong> <span class="m">∈ (0, 1]</span> roste s počtem shluků (pro <span class="m">K=n</span> dá <span class="m">1,0</span>).</td></tr>
+      <tr><td>Externí</td><td>ARI</td><td class="tc"><span class="m">≤ 1</span></td><td class="tc"><strong>Vyšší</strong> (<span class="m">→ 1</span>)</td><td><span class="b b-warn">POZOR</span> <span class="m">0</span> = náhodné rozdělení; může být i <strong>záporný</strong>!</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-warn">
+    <strong class="ctag">Past · Dvě pasti z testu Kap. 9</strong>
+    (1) U DBSCAN nezapomeň započítat <strong>bod sám do sebe</strong> při kontrole <span class="m">MinPts</span>. &nbsp; (2) U Davies–Bouldin (<span class="m">DB</span>) je lepší <strong>nižší</strong> hodnota, ne vyšší!
+  </div>
+</section>
+
+</body>
+</html>

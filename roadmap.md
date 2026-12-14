@@ -9,9 +9,9 @@
 ---
 
 ## 🔥 Aktuální fokus
-1. **Kapitola 1 – Opravný blok A** (poset/svaz + $D_n$ komplementarita) v [tabule.md](tabule.md) (cca 3 min).
-2. Po potvrzení přepnout Poset/Svaz/Booleovu v Kap. 1 na `[x] 🟢` a přejít na Blok B ($\mathbb{Z}_n$, matice, $\mathrm{GF}(2)^3$).
-3. Pak dál na Kapitolu 2 (FCA).
+1. **Priorita 🔴 (od základů):** Kap. 6 (Prokletí dimenzionality) a Kap. 7 (Redukce dimenze) — vysvětlit z prvních principů (~15 min / kap.).
+2. **Priorita 🟡 (oprava pastí):** Kap. 1 ($\sup/\inf$, $D_n$, $\mathbb{Z}_n$, matice), Kap. 5 ($\operatorname{cl}/\partial$).
+3. **Dotažení cvičení:** Kap. 3, 4, 8, 9 (základy už sedí).
 
 ---
 
@@ -20,14 +20,14 @@
 | Kap. | Téma | Stav | Teorie | Cvičení | Materiály |
 | :-: | :--- | :-: | :-: | :-: | :--- |
 | 1 | Algebry a uspořádané množiny | 🟡 | 1/5 | 1/8 | [Přednáška](prednasky_cvika/md/01_algebry_usporadane_mnoziny.md) · [Cvičení](prednasky_cvika/md/cv01.md) |
-| 2 | FCA, uzávěry a asociační pravidla | ⬜ | 0/4 | 0/5 | [Přednáška](prednasky_cvika/md/02_fca_asociacni_pravidla.md) · [Cvičení](prednasky_cvika/md/cv02.md) |
-| 3 | Fuzzy množiny a Rough sets | ⬜ | 0/4 | 0/4 | [Přednáška](prednasky_cvika/md/03_fuzzy_rough_sets.md) · [Cvičení](prednasky_cvika/md/cv03.md) |
-| 4 | Metriky, ultrametriky a podobnost | ⬜ | 0/4 | 0/5 | [Přednáška](prednasky_cvika/md/04_metriky_podobnost.md) · [Cvičení](prednasky_cvika/md/cv04.md) |
-| 5 | Metrické a topologické prostory | ⬜ | 0/4 | 0/5 | [Přednáška](prednasky_cvika/md/05_metricke_topologicke_prostory.md) · [Cvičení](prednasky_cvika/md/cv05.md) |
-| 6 | Prokletí dimenzionality | ⬜ | 0/4 | 0/4 | [Přednáška](prednasky_cvika/md/06_prokleti_dimenzionality.md) · [Cvičení](prednasky_cvika/md/cv06.md) |
-| 7 | Metody redukce dimenze | ⬜ | 0/5 | 0/8 | [Přednáška](prednasky_cvika/md/07_redukce_dimenze.md) · [Cvičení](prednasky_cvika/md/cv07.md) |
-| 8 | Entropie a vzájemná informace | ⬜ | 0/5 | 0/8 | [Přednáška](prednasky_cvika/md/08_entropie_vzajemna_informace.md) · [Cvičení](prednasky_cvika/md/cv08.md) |
-| 9 | Shlukování a jeho kvalita | ⬜ | 0/5 | 0/4 | [Přednáška](prednasky_cvika/md/09_shlukovani.md) · [Cvičení](prednasky_cvika/md/cv09.md) |
+| 2 | FCA, uzávěry a asociační pravidla | 🟡 | 2/4 | 3/5 | [Přednáška](prednasky_cvika/md/02_fca_asociacni_pravidla.md) · [Cvičení](prednasky_cvika/md/cv02.md) |
+| 3 | Fuzzy množiny a Rough sets | 🟡 | 1/4 | 0/4 | [Přednáška](prednasky_cvika/md/03_fuzzy_rough_sets.md) · [Cvičení](prednasky_cvika/md/cv03.md) |
+| 4 | Metriky, ultrametriky a podobnost | 🟡 | 0/4 | 0/5 | [Přednáška](prednasky_cvika/md/04_metriky_podobnost.md) · [Cvičení](prednasky_cvika/md/cv04.md) |
+| 5 | Metrické a topologické prostory | 🟡 | 0/4 | 0/5 | [Přednáška](prednasky_cvika/md/05_metricke_topologicke_prostory.md) · [Cvičení](prednasky_cvika/md/cv05.md) |
+| 6 | Prokletí dimenzionality | 🔴 | 0/4 | 0/4 | [Přednáška](prednasky_cvika/md/06_prokleti_dimenzionality.md) · [Cvičení](prednasky_cvika/md/cv06.md) |
+| 7 | Metody redukce dimenze | 🔴 | 0/5 | 0/8 | [Přednáška](prednasky_cvika/md/07_redukce_dimenze.md) · [Cvičení](prednasky_cvika/md/cv07.md) |
+| 8 | Entropie a vzájemná informace | 🟡 | 0/5 | 0/8 | [Přednáška](prednasky_cvika/md/08_entropie_vzajemna_informace.md) · [Cvičení](prednasky_cvika/md/cv08.md) |
+| 9 | Shlukování a jeho kvalita | 🟡 | 0/5 | 0/4 | [Přednáška](prednasky_cvika/md/09_shlukovani.md) · [Cvičení](prednasky_cvika/md/cv09.md) |
 
 ---
 
@@ -57,16 +57,16 @@
 > [Přednáška 2](prednasky_cvika/md/02_fca_asociacni_pravidla.md) · [Cvičení 2](prednasky_cvika/md/cv02.md) · Mezery z minula viz [vynechana_temata.md](vynechana_temata.md) (uzávěrové systémy $C_1$–$C_3$, intenty v Rymon tree).
 
 **Teorie**
-- [ ] ⬜ Formální kontext $K=(G,M,I)$, derivační operátory $(\cdot)^\uparrow$ a $(\cdot)^\downarrow$, Galoisova konexe
-- [ ] ⬜ Uzávěrový operátor $\operatorname{cl}$, uzávěrový systém a dualita
+- [x] 🟢 Formální kontext $K=(G,M,I)$, derivační operátory $(\cdot)^\uparrow$ a $(\cdot)^\downarrow$, Galoisova konexe
+- [x] 🟢 Uzávěrový operátor $\operatorname{cl}$, uzávěrový systém a dualita
 - [ ] ⬜ Formální koncept (extent, intent), konceptuální svaz a Základní věta konceptuálních svazů
-- [ ] ⬜ Asociační pravidla (support, confidence, lift), Apriori, Rymon tree a vazba na FCA
+- [ ] 🟡 Asociační pravidla (support, confidence, lift), Apriori, Rymon tree a vazba na FCA
 
 **Cvičení**
-- [ ] ⬜ Příklad 1: Test uzávěrových systémů $\mathcal{C}_1, \mathcal{C}_2, \mathcal{C}_3$ a výpočet $\operatorname{cl}_C(Y)$
-- [ ] ⬜ Příklad 2: Formální kontext nákupních košíků ($(\cdot)^\uparrow$, $(\cdot)^\downarrow$, uzavřenost)
+- [x] 🟢 Příklad 1: Test uzávěrových systémů $\mathcal{C}_1, \mathcal{C}_2, \mathcal{C}_3$ a výpočet $\operatorname{cl}_C(Y)$
+- [x] 🟢 Příklad 2: Formální kontext nákupních košíků ($(\cdot)^\uparrow$, $(\cdot)^\downarrow$, uzavřenost)
 - [ ] ⬜ Příklad 3: Nalezení všech formálních konceptů a vlastnosti konceptuálního svazu ($N_5, M_3$)
-- [ ] ⬜ Příklad 4: Výpočet support, confidence a lift pro asociační pravidla
+- [x] 🟢 Příklad 4: Výpočet support, confidence a lift pro asociační pravidla
 - [ ] ⬜ Příklad 5: Apriori, Rymon tree (pruning, intenty) a pravidla při $\mu \ge 0{,}4$
 
 ---
@@ -76,8 +76,8 @@
 
 **Teorie**
 - [ ] ⬜ Fuzzy množina $\mu_A(x)$, charakteristiky (jádro, nosič, výška), $\alpha$-řez, Zadehův princip extenze
-- [ ] ⬜ Fuzzy operace (Zadehovy min/max, součinové, Łukasiewiczovy t-normy a t-konormy)
-- [ ] ⬜ Informační a rozhodovací systém, relace nerozlišitelnosti, dolní/horní aproximace ($\underline{B}(X), \overline{B}(X)$), hraniční oblast, přesnost a hrubost
+- [ ] 🟡 Fuzzy operace (Zadehovy min/max, součinové, Łukasiewiczovy t-normy a t-konormy)
+- [x] 🟢 Informační a rozhodovací systém, relace nerozlišitelnosti, dolní/horní aproximace ($\underline{B}(X), \overline{B}(X)$), hraniční oblast, přesnost a hrubost
 - [ ] ⬜ Pozitivní oblast $\operatorname{POS}_B(D)$, míra závislosti $\gamma_B(D)$, redukt a jádro (matice/funkce rozlišitelnosti, QuickReduct)
 
 **Cvičení**
@@ -92,9 +92,9 @@
 > [Přednáška 4](prednasky_cvika/md/04_metriky_podobnost.md) · [Cvičení 4](prednasky_cvika/md/cv04.md) · Mezery z minula viz [vynechana_temata.md](vynechana_temata.md) (pseudometrika, geodetická vzdálenost, RBF přepočet).
 
 **Teorie**
-- [ ] ⬜ Axiomy metriky, pseudometrika, ultrametrika (silná trojúhelníková nerovnost, rovnoramenné trojúhelníky)
+- [ ] 🟡 Axiomy metriky, pseudometrika, ultrametrika (silná trojúhelníková nerovnost, rovnoramenné trojúhelníky)
 - [ ] ⬜ Vzdálenosti na vektorech ($L_1, L_2, L_p, L_\infty$), v grafech (geodetická) a na slovech (Hammingova, Levenshteinova, LCS)
-- [ ] ⬜ Míry podobnosti a nepodobnosti (kosinová, Pearsonova korelace, Jaccardův index, Růžičkova, Sørensen–Diceova)
+- [ ] 🟡 Míry podobnosti a nepodobnosti (kosinová, Pearsonova korelace, Jaccardův index, Růžičkova, Sørensen–Diceova)
 - [ ] ⬜ Převody mezi podobností $s$ a vzdáleností $d$ ($1-s$, $\sqrt{1-s}$, $1/(1+d)$, RBF $\exp(-d^2/(2\sigma^2))$)
 
 **Cvičení**
@@ -111,8 +111,8 @@
 
 **Teorie**
 - [ ] ⬜ Otevřená/uzavřená koule, sféra, topologický prostor, otevřená/uzavřená/obojetná množina, báze topologie
-- [ ] ⬜ Vnitřek ($\operatorname{int}$), uzávěr ($\operatorname{cl}$), hranice ($\partial$), hromadný a izolovaný bod, souvislost prostoru
-- [ ] ⬜ Indukovaná metrická topologie, oddělovací axiomy $T_0, T_1, T_2$ a metrizovatelnost
+- [ ] 🟡 Vnitřek ($\operatorname{int}$), uzávěr ($\operatorname{cl}$), hranice ($\partial$), hromadný a izolovaný bod, souvislost prostoru
+- [ ] 🟡 Indukovaná metrická topologie, oddělovací axiomy $T_0, T_1, T_2$ a metrizovatelnost
 - [ ] ⬜ Pawlakova topologie (rough sets) a spojité zobrazení mezi topologickými prostory
 
 **Cvičení**
@@ -128,10 +128,10 @@
 > [Přednáška 6](prednasky_cvika/md/06_prokleti_dimenzionality.md) · [Cvičení 6](prednasky_cvika/md/cv06.md)
 
 **Teorie**
-- [ ] ⬜ Eulerova gama funkce $\Gamma(z)$, objem $D$-dimenzionální koule $V_D(r)$ a hyperkrychle, limitní chování pro $D \to \infty$
+- [ ] 🔴 Eulerova gama funkce $\Gamma(z)$, objem $D$-dimenzionální koule $V_D(r)$ a hyperkrychle, limitní chování pro $D \to \infty$
 - [ ] ⬜ Koncentrace objemu u povrchu (tenká slupka) a prázdné rohy hyperkrychle
 - [ ] ⬜ Koncentrace normy (shell phenomenon) a kvazi-ortogonalita náhodných vektorů
-- [ ] ⬜ Koncentrace vzdáleností ($d_{\max}/d_{\min} \to 1$) a dopady na kNN / vzorkování prostoru
+- [ ] 🔴 Koncentrace vzdáleností ($d_{\max}/d_{\min} \to 1$) a dopady na kNN / vzorkování prostoru
 
 **Cvičení**
 - [ ] ⬜ Příklad 1: Objem $D$-koule, gama funkce a podíl objemu ve vrstvě u povrchu
@@ -146,10 +146,10 @@
 
 **Teorie**
 - [ ] ⬜ Spektrální rozklad, SVD ($X = U\Sigma V^T$), Gramovy matice $XX^T$ a $X^T X$, Eckartova–Youngova věta
-- [ ] ⬜ PCA: centrování, kovarianční matice, hlavní komponenty a vysvětlený podíl rozptylu
+- [ ] 🔴 PCA: centrování, kovarianční matice, hlavní komponenty a vysvětlený podíl rozptylu
 - [ ] ⬜ Náhodné projekce a Johnsonovo–Lindenstraussovo lemma
 - [ ] ⬜ Nezáporná maticová faktorizace (NMF) a klasické/metrické/nemetrické MDS (dvojí centrování)
-- [ ] ⬜ Nelineární metody: geodetická vzdálenost (Isomap), t-SNE (pravděpodobnosti sousedství), UMAP (vážený graf)
+- [ ] 🔴 Nelineární metody: geodetická vzdálenost (Isomap), t-SNE (pravděpodobnosti sousedství), UMAP (vážený graf)
 
 **Cvičení**
 - [ ] ⬜ Příklad 1: Centrování datové matice $X$, výběrová kovarianční matice a její spektrální rozklad
@@ -167,9 +167,9 @@
 > [Přednáška 8](prednasky_cvika/md/08_entropie_vzajemna_informace.md) · [Cvičení 8](prednasky_cvika/md/cv08.md)
 
 **Teorie**
-- [ ] ⬜ Vlastní informace $\iota(p) = -\log_2 p$ a Shannonova entropie $H(X)$ (meze, binární entropie $h(p)$, nezávislost na škále)
+- [ ] 🟡 Vlastní informace $\iota(p) = -\log_2 p$ a Shannonova entropie $H(X)$ (meze, binární entropie $h(p)$, nezávislost na škále)
 - [ ] ⬜ Sdružená entropie $H(X,Y)$, podmíněná entropie $H(Y \mid X)$ a řetízkové pravidlo
-- [ ] ⬜ Křížová entropie $H(P, Q)$ a Kullbackova–Leiblerova divergence $D_{\mathrm{KL}}(P \parallel Q)$ (asymetrie, Gibbsova nerovnost)
+- [ ] 🔴 Křížová entropie $H(P, Q)$ a Kullbackova–Leiblerova divergence $D_{\mathrm{KL}}(P \parallel Q)$ (asymetrie, Gibbsova nerovnost)
 - [ ] ⬜ Vzájemná informace $I(X;Y)$, informační zisk (IG) a normalizovaná vzájemná informace ($\mathrm{NMI}$)
 - [ ] ⬜ Bezztrátová komprese: Shannonova věta pro délku kódu a Huffmanovo kódování
 
@@ -189,10 +189,10 @@
 > [Přednáška 9](prednasky_cvika/md/09_shlukovani.md) · [Cvičení 9](prednasky_cvika/md/cv09.md)
 
 **Teorie**
-- [ ] ⬜ Rozdělovací metody: $k$-means (Lloydův algoritmus, účelová funkce SSE) a $k$-medoids (PAM)
-- [ ] ⬜ Hierarchické shlukování: single, complete, average linkage, dendrogram a vazba na ultrametriku
+- [ ] 🟡 Rozdělovací metody: $k$-means (Lloydův algoritmus, účelová funkce SSE) a $k$-medoids (PAM)
+- [ ] 🟡 Hierarchické shlukování: single, complete, average linkage, dendrogram a vazba na ultrametriku
 - [ ] ⬜ Fuzzy $c$-means a pravděpodobnostní shlukování (EM algoritmus pro GMM)
-- [ ] ⬜ Hustotní a grafové metody: DBSCAN (jádrový/hraniční/šumový bod) a spektrální shlukování (Laplacián grafu)
+- [ ] 🔴 Hustotní a grafové metody: DBSCAN (jádrový/hraniční/šumový bod) a spektrální shlukování (Laplacián grafu)
 - [ ] ⬜ Validace shlukování: interní indexy (Silhouette, Davies–Bouldin, Dunn) a externí indexy (RI, ARI, NMI, FM)
 
 **Cvičení**
@@ -211,9 +211,22 @@
 | 1 | Zaměnění svazu a ohraničenosti („nemá největší prvek $\implies$ není svaz“) | Svaz vyžaduje $\inf/\sup$ jen pro každou **dvojici**; největší prvek vyžaduje až **ohraničený / úplný** svaz | 🔴 |
 | 1 | Obrácená komplementarita $D_{12}$ vs. $D_{30}$ | $D_n$ je Booleova $\iff n$ bezčtvercové ($30=2\cdot3\cdot5$ ano; $12=2^2\cdot3$ ne, $2$ nemá komplement) | 🔴 |
 | 1 | Matice $M_{2\times2}(\mathbb{R})$ komutativní, $\mathbb{Z}_4$ vs. $\mathbb{Z}_5$, $|\mathrm{GF}(2)^3|=3$ | $AB \neq BA$ + dělitelé nuly; $\mathbb{Z}_n$ těleso $\iff n$ prvočíslo; dimenze $=3$, počet vektorů $=2^3=8$ | 🔴 |
+| 2 | Uzávěrový systém $C$: průnik musí zůstat v $C$, ne jen v $X$ | Vždy zkontroluj $Y \cap Z \in C$ (např. $\{1,2\}\cap\{1,3\}=\{1\}\notin C \implies$ není uzávěrový systém) | 🟢 |
+| 4 | Ultrametrika zapsána s ostrým $<$ místo $\le$ | Silná trojúhelníková nerovnost je $d(x,z) \le \max(d(x,y), d(y,z))$ (rovnost je povolena!) | 🟡 |
+| 5 | V $\operatorname{cl}((0,2])$ a $\partial(0,2]$ chyběl otevřený krajní bod $0$ | Každé okolí bodu $0$ zasáhne do $(0,2]$ $\implies 0 \in \operatorname{cl}(A) = [0,2]$ a $\partial A = \operatorname{cl}(A)\setminus\operatorname{int}(A) = \{0,2\}$ | 🔴 |
+| 5 | Konečná topologie: $\operatorname{int}(A) \not\subseteq A$, $\operatorname{cl}$ bráno z $\tau$ místo $\mathcal{F}$, přehlédnuté $T_0$ a $f^{-1}(V)=\emptyset \in \tau$ | $\operatorname{int}(A)$ = největší z $\tau$ **uvnitř** $A$; $\operatorname{cl}(A)$ = nejmenší z $\mathcal{F}$ **nad** $A$; $T_0 \iff$ všechna $V_x$ různá; u spojitosti kontroluj **vzory** $f^{-1}(V)$ | 🔴 |
+| 6 | Poměr $d_{\min}/d_{\max} \to 0$ a neznámé $V_D(1)$ | Ve vysokých dimenzích $V_D(1) \to 0$ a vzdálenosti splývají: $d_{\min}/d_{\max} \to 1$ (ne $0$) | 🔴 |
+| 7 | Nejasný cíl PCA a rozdíl oproti t-SNE/UMAP | PCA = lineární projekce maximalizující **rozptyl** (globální); t-SNE/UMAP = nelineární, zachovávají **lokální sousednosti** | 🔴 |
+| 8 | Jistá událost $H(X)$ a symetrie $D_{\mathrm{KL}}$ | Jistá událost = žádná nejistota $\implies H(X) = 0$; $D_{\mathrm{KL}}(P\parallel Q) \neq D_{\mathrm{KL}}(Q\parallel P)$ (nesymetrická!) | 🔴 |
 
 ---
 
 ## ✅ Log pokroku (Wins)
+- **2026-12-14:** Kap. 3 Rough sets ($B_*X, B^*X, \operatorname{BN}, \alpha_B$) + lichoběžníková $\mu_A(x)$ **100 % 🟢**!
+- **2026-12-14:** Kap. 2 uzávěrový systém $\mathcal{C}$ a výpočet $\operatorname{cl}_{\mathcal{C}}(Y)$ (včetně pasti $\operatorname{cl}_{\mathcal{C}}(\emptyset) = \{1\}$) **100 % 🟢**!
+- **2026-12-14:** Kap. 2 mini-test: šipky $(\cdot)^\uparrow, (\cdot)^\downarrow$, uzavřenost a $\operatorname{supp}/\operatorname{conf}/\operatorname{lift}$ (vč. negativní vazby $8/9$) **100 % 🟢**; zbývá doťuknout uzávěrový systém $\mathcal{C}$.
+- **2026-12-13:** Dokončen kompletní průlet všech 9 kapitol! Vzorec $H(X)$ pro minci ✅, citlivost $k$-means na outliery ✅, hierarchické shlukování & dendrogram ✅.
+- **2026-12-13:** Průlet Kap. 3 & 5: Zadehova fuzzy logika + intuice dolní/horní aproximace **100 % ✅**, $\operatorname{int}(A)$ a $T_2$ ✅.
+- **2026-12-13:** Průlet Kap. 2 & 4: support vs. confidence 🟢, kosinová podobnost kolmých vektorů ($0$) 🟢, ultrametrika skoro 🟢 (jen $\le$).
 - **2026-12-11:** Kap. 1 Úloha 3 ($a*b=a+b-3 \implies$ Abelovská grupa) **100 % 🟢**; navíc správně horní/dolní závory v posetu a součet v $\mathrm{GF}(2)^3$.
 - **2026-12-11:** Vytvořen kompletní tracker `roadmap.md` a všech 18 přednášek + cvičení v čistém Markdownu ([prednasky_cvika/INDEX.md](prednasky_cvika/INDEX.md)).
